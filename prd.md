@@ -1,8 +1,8 @@
 # PRODUCT REQUIREMENTS DOCUMENT (PRD)
 # Web Promosi & Kalkulator Estimasi Interaktif — Irawan Labs
 
-> **Dokumen Resmi ZettBOT** | Versi: `1.2.3` (Implemented & Live via Clasp + GitHub + Vercel)  
-> **Status:** Aktif & Terverifikasi (`v1.2.3`)  
+> **Dokumen Resmi ZettBOT** | Versi: `1.2.4` (Implemented & Live via Clasp + GitHub + Vercel)  
+> **Status:** Aktif & Terverifikasi (`v1.2.4`)  
 > **Brand:** Irawan Labs  
 > **Platform:** Vercel Edge (Frontend SPA) + Google Apps Script API + Google Sheets + Google Drive  
 
@@ -229,7 +229,7 @@ ZONA BAWAH: MASTER CONTEXT & LOGIKA SISTEM TERKINI (LIVING CONTEXT)
 
 ### 1. Status Arsitektur & Lingkungan Aktif
 - **Brand Aktif:** Irawan Labs
-- **Status Fase:** Implementasi **v1.2.3** selesai dan lolos verifikasi sintaks V8, audit 180 kunci `I18N` 6 bahasa, audit keamanan allowlist `doPost(e)`, serta simulasi E2E Safe Migration 9 tab + Autentikasi Admin SHA-256 + CRUD + Hybrid Upload Laptop/HP Anti-Gagal (`Code.gs`, `setup.gs`, `Index.html`).
+- **Status Fase:** Implementasi **v1.2.4** selesai dan lolos verifikasi sintaks V8, audit 180 kunci `I18N` 6 bahasa, audit keamanan allowlist `doPost(e)`, serta simulasi E2E Safe Migration 9 tab + Autentikasi Admin SHA-256 + CRUD + Hybrid Upload Laptop/HP Anti-Gagal (`Code.gs`, `setup.gs`, `Index.html`).
 - **Arsitektur File & Hosting Ganda:** Monolith Google Apps Script (`Code.gs`, `setup.gs`, `Index.html`, `appsscript.json`) terhubung via `clasp` v3.4.1 (`.clasp.json`, `.claspignore`), sekaligus tersinkronisasi ke GitHub (`deniirawan260785/IrawanLabs`) dan di-deploy sebagai frontend mandiri cepat di **Vercel** (`vercel.json` mem-build hanya `dist/index.html` sehingga `.gs` & dokumentasi tidak pernah terekspos publik).
 - **Jembatan API Vercel <-> Google Apps Script (`v1.2.2`):** Saat `Index.html` dibuka dari domain Vercel (`irawanlabs.vercel.app`), `installExternalGasBridge()` otomatis mem-polyfill `window.google.script.run` ke endpoint JSON CORS-friendly `doPost(e)` pada Google Apps Script menggunakan *strict allowlist* 17 aksi RPC (fungsi internal `setupDatabase` / `setupAdminAccount` diblokir total dari HTTP; seluruh operasi tulis tetap terproteksi token sesi SHA-256 + `LockService`).
 - **Koneksi Cloud Aktif:**
@@ -267,6 +267,7 @@ ZONA BAWAH: MASTER CONTEXT & LOGIKA SISTEM TERKINI (LIVING CONTEXT)
 - **Generator Kode Sekuensial Anti-Tabrakan:** `EST-YYYYMM-XXX`, `RES-YYYYMM-XXX`, `PRJ-YYYYMM-XXX`, `TST-YYYYMM-XXX` seluruhnya dihitung di backend memakai `LockService` + `MAX + 1`.
 
 ### 4. Log Pembaruan Resmi
+- `v1.2.4` (2026-12-02): Menyempurnakan **Sidebar Kiri** ke proporsi desktop ringkas (~`500px`, `lg:top-3`, logo `w-14 h-14`, menu desktop `38px`) agar 100% utuh anti-terpotong sampai guliran terbawah; menerapkan **Opsi B Dual Sticky Top Bar** (`#main-sticky-top.is-pf-sticky` menyatukan header `Portfolio & Profil` + bilah kuning mustard `INTRO..CONTACT` + `Admin Edit`, `body { overflow-x: clip }`, `scroll-mt-36`); serta menyembunyikan kotak pencarian (`#topbar-search-wrap`) khusus saat berada di menu **Portfolio** — di-deploy serentak ke Apps Script, GitHub, dan Vercel (`https://irawanlabs.vercel.app`).
 - `v1.2.3` (2026-12-02): Merapikan **Sidebar Kiri** pada `Index.html` agar 100% **fit tanpa scrollbar vertikal** di desktop (`sidebar-no-scroll`, `lg:overflow-visible`, proporsi logo `w-16 h-16` & spacing kompak, tinggi tombol tetap `>= 44px`), menyeragamkan subjudul brand menjadi **`Web Apps Developer`** di seluruh 6 bahasa, dan memindahkan menu **`Portfolio`** ke posisi ke-2 tepat di bawah **Beranda** dan di atas **Studi Kasus**, lalu di-deploy serentak ke Apps Script, GitHub, dan Vercel (`https://irawanlabs.vercel.app`).
 - `v1.2.2` (2026-12-02): Menambahkan jembatan JSON API CORS-friendly `doPost(e)` ber-allowlist ketat di `Code.gs` + `installExternalGasBridge()` di `Index.html` agar tampilan SPA berjalan 100% live tanpa banner Google Apps Script pada domain mandiri Vercel (`https://irawanlabs.vercel.app`), menambahkan `.gitignore` & `vercel.json` (output `dist/index.html` aman tanpa mengekspos `.gs`), push repositori ke GitHub (`deniirawan260785/IrawanLabs`), dan deploy produksi ke Vercel.
 - `v1.2.1` (2026-12-01): Memperbaiki kegagalan upload foto (`DriveApp` permission) pada seluruh 3 modal Portfolio (**Foto Profil**, **Thumbnail Karya**, **Foto Klien Testimoni**) melalui arsitektur **Hybrid Upload Laptop / HP Anti-Gagal** (Dual-Canvas HD Google Drive + fallback otomatis Data URI terkompresi aman `<= 38.000` char via `sanitizeImageSource_()` & `isSafeImageSrc()`, batas file mentah 20 MB, pratinjau langsung + tombol hapus foto) serta penambahan menu **`Irawan Labs Admin > 3. Aktifkan Izin Upload Google Drive (Opsional HD)`** (`aktifkanIzinGoogleDrive()`) di `setup.gs`.
