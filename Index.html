@@ -319,15 +319,24 @@
     }
 
     /* === SIDEBAR NAV ITEMS === */
+    .sidebar-no-scroll {
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+
+    .sidebar-no-scroll::-webkit-scrollbar {
+      display: none;
+    }
+
     .side-nav-item {
       display: flex;
       align-items: center;
-      gap: 0.75rem;
+      gap: 0.7rem;
       width: 100%;
-      min-height: 48px;
-      padding: 0.65rem 1rem;
-      border-radius: 18px;
-      font-size: 0.9rem;
+      min-height: 44px;
+      padding: 0.5rem 0.9rem;
+      border-radius: 16px;
+      font-size: 0.88rem;
       font-weight: 700;
       color: var(--text-main);
       text-decoration: none;
@@ -932,11 +941,11 @@
       <!-- LEFT SIDEBAR SAGE-TEAL (Desktop Sticky + Mobile Slide-Out Drawer)  -->
       <!-- ================================================================== -->
       <aside id="app-sidebar"
-        class="clay-sidebar fixed lg:sticky top-3 left-3 bottom-3 lg:top-6 lg:bottom-auto z-50 lg:z-20 w-[268px] lg:w-[244px] shrink-0 p-4 sm:p-5 flex flex-col justify-between gap-5 -translate-x-[120%] lg:translate-x-0 transition-transform duration-200 ease-out overflow-y-auto max-h-[calc(100vh-24px)] lg:max-h-[calc(100vh-48px)]"
+        class="clay-sidebar sidebar-no-scroll fixed lg:sticky top-3 left-3 bottom-3 lg:top-6 lg:bottom-auto z-50 lg:z-20 w-[268px] lg:w-[244px] shrink-0 p-3.5 sm:p-4 flex flex-col justify-between gap-3.5 -translate-x-[120%] lg:translate-x-0 transition-transform duration-200 ease-out overflow-y-auto lg:overflow-visible max-h-[calc(100vh-24px)] lg:max-h-none"
         aria-label="Navigasi Utama" data-i18n-aria="ariaMainNav">
         <div>
           <!-- Mobile Close Row -->
-          <div class="flex lg:hidden items-center justify-between mb-3">
+          <div class="flex lg:hidden items-center justify-between mb-2.5">
             <span class="text-xs font-extrabold uppercase tracking-wider text-muted" data-i18n="menuLabel">Menu</span>
             <button id="btn-close-sidebar" type="button" aria-label="Tutup menu" class="clay-circle-btn !w-10 !h-10">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
@@ -948,26 +957,26 @@
           </div>
 
           <!-- Brand Medallion (Logo Resmi Irawan Labs) -->
-          <div class="flex flex-col items-center text-center pt-1 pb-5 border-b border-soft">
-            <div class="w-20 h-20 rounded-full flex items-center justify-center clay-pill p-1.5 mb-3">
+          <div class="flex flex-col items-center text-center pt-0.5 pb-3.5 border-b border-soft">
+            <div class="w-16 h-16 rounded-full flex items-center justify-center clay-pill p-1.5 mb-2">
               <span class="w-full h-full rounded-full overflow-hidden flex items-center justify-center shadow-md" style="background-color:#08192D;">
                 <img
                   src="data:image/jpeg;base64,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"
                   alt="Logo Irawan Labs"
-                  width="68"
-                  height="68"
+                  width="56"
+                  height="56"
                   class="w-full h-full object-cover"
                 >
               </span>
             </div>
-            <h2 id="nav-brand-name" class="text-lg font-extrabold tracking-tight text-main leading-tight">
+            <h2 id="nav-brand-name" class="text-base font-extrabold tracking-tight text-main leading-tight">
               <span class="inline-block w-24 h-5 clay-skeleton align-middle"></span>
             </h2>
-            <p class="text-xs font-semibold text-muted mt-1" data-i18n="brandSubtitle">Aplikasi Operasional Kustom</p>
+            <p class="text-[11px] font-bold text-muted mt-0.5 tracking-wide" data-i18n="brandSubtitle">Web Apps Developer</p>
           </div>
 
           <!-- Vertical Menu Navigation -->
-          <nav class="mt-4 space-y-1.5" id="sidebar-nav-list">
+          <nav class="mt-3 space-y-1" id="sidebar-nav-list">
             <a href="#beranda" data-nav-target="beranda" class="side-nav-item is-active">
               <span class="w-8 h-8 rounded-xl tile-sage flex items-center justify-center text-white shrink-0">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
@@ -977,6 +986,18 @@
                 </svg>
               </span>
               <span data-i18n="navHome">Beranda</span>
+            </a>
+
+            <a href="#portfolio" id="nav-btn-portfolio" data-nav-target="portfolio" class="side-nav-item">
+              <span class="w-8 h-8 rounded-xl flex items-center justify-center shrink-0 shadow-sm"
+                style="background: linear-gradient(145deg, #F5B727, #DDA015); color: #141414;">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+                  <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+                </svg>
+              </span>
+              <span data-i18n="navPortfolio">Portfolio</span>
             </a>
 
             <a href="#studi-kasus" data-nav-target="studi-kasus" class="side-nav-item">
@@ -1017,36 +1038,24 @@
               </span>
               <span data-i18n="navGuarantee">Garansi &amp; SLA</span>
             </a>
-
-            <a href="#portfolio" id="nav-btn-portfolio" data-nav-target="portfolio" class="side-nav-item">
-              <span class="w-8 h-8 rounded-xl flex items-center justify-center shrink-0 shadow-sm"
-                style="background: linear-gradient(145deg, #F5B727, #DDA015); color: #141414;">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"
-                  stroke-linecap="round" stroke-linejoin="round">
-                  <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
-                  <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
-                </svg>
-              </span>
-              <span data-i18n="navPortfolio">Portfolio</span>
-            </a>
           </nav>
         </div>
 
         <!-- Bottom Sidebar Promo Card (Persis Kartu "Go Premium" Peach di Gambar) -->
-        <div class="clay-peach p-4 text-center">
-          <div class="w-11 h-11 mx-auto rounded-2xl tile-amber flex items-center justify-center text-white mb-2.5">
-            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+        <div class="clay-peach p-3.5 text-center">
+          <div class="w-9 h-9 mx-auto rounded-xl tile-amber flex items-center justify-center text-white mb-2">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
               stroke-linecap="round" stroke-linejoin="round">
               <polygon
                 points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2">
               </polygon>
             </svg>
           </div>
-          <p class="text-sm font-extrabold text-main" data-i18n="sidePromoTitle">No Per-Seat Fee</p>
-          <p class="text-xs text-muted mt-1 leading-relaxed" data-i18n="sidePromoDesc">Investasi sekali bayar, bebas
+          <p class="text-[13px] font-extrabold text-main leading-tight" data-i18n="sidePromoTitle">No Per-Seat Fee</p>
+          <p class="text-[11px] text-muted mt-1 leading-snug" data-i18n="sidePromoDesc">Investasi sekali bayar, bebas
             biaya langganan bulanan.</p>
           <a href="#cek-harga"
-            class="side-nav-jump clay-btn clay-btn-coral w-full !min-h-[44px] !py-2 !px-3 mt-3 text-xs"
+            class="side-nav-jump clay-btn clay-btn-coral w-full !min-h-[44px] !py-2 !px-3 mt-2.5 text-xs"
             data-i18n="sidePromoCta">
             Hitung Budget
           </a>
@@ -2291,7 +2300,7 @@
           "titleLang": "Pilih Bahasa",
           "titleTheme": "Ubah Tema Terang atau Gelap",
           "titleRefresh": "Segarkan Data Terbaru",
-          "brandSubtitle": "Aplikasi Operasional Kustom",
+          "brandSubtitle": "Web Apps Developer",
           "navHome": "Beranda",
           "navCases": "Studi Kasus",
           "navCalculator": "Estimasi Biaya",
@@ -2473,7 +2482,7 @@
           "titleLang": "Select Language",
           "titleTheme": "Switch Light or Dark Theme",
           "titleRefresh": "Refresh Live Data",
-          "brandSubtitle": "Custom Operational Web Apps",
+          "brandSubtitle": "Web Apps Developer",
           "navHome": "Overview",
           "navCases": "Case Studies",
           "navCalculator": "Cost Estimator",
@@ -2655,7 +2664,7 @@
           "titleLang": "选择语言",
           "titleTheme": "切换浅色或深色主题",
           "titleRefresh": "刷新最新数据",
-          "brandSubtitle": "定制企业运营网页系统",
+          "brandSubtitle": "Web Apps Developer",
           "navHome": "首页概览",
           "navCases": "客户案例",
           "navCalculator": "预算估算",
@@ -2837,7 +2846,7 @@
           "titleLang": "言語を選択",
           "titleTheme": "ライト／ダークテーマを切り替え",
           "titleRefresh": "最新データを再読み込み",
-          "brandSubtitle": "業務Webアプリ受託開発",
+          "brandSubtitle": "Web Apps Developer",
           "navHome": "ホーム",
           "navCases": "導入事例",
           "navCalculator": "お見積り試算",
@@ -3019,7 +3028,7 @@
           "titleLang": "Chọn ngôn ngữ",
           "titleTheme": "Chuyển đổi giao diện Sáng hoặc Tối",
           "titleRefresh": "Làm mới dữ liệu mới nhất",
-          "brandSubtitle": "Ứng dụng Web Vận hành Tùy chỉnh",
+          "brandSubtitle": "Web Apps Developer",
           "navHome": "Tổng quan",
           "navCases": "Dự án tiêu biểu",
           "navCalculator": "Ước tính chi phí",
@@ -3201,7 +3210,7 @@
           "titleLang": "언어 선택",
           "titleTheme": "라이트 또는 다크 테마 전환",
           "titleRefresh": "최신 데이터 새로고침",
-          "brandSubtitle": "맞춤형 운영 웹 앱 개발",
+          "brandSubtitle": "Web Apps Developer",
           "navHome": "개요",
           "navCases": "도입 사례",
           "navCalculator": "견적 계산기",
