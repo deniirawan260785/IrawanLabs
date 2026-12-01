@@ -1,0 +1,6 @@
+# Abaikan seluruh file dokumentasi, skrip lokal, dan konfigurasi non-Apps Script
+**/**
+!Code.gs
+!setup.gs
+!Index.html
+!appsscript.json

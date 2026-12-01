@@ -1,0 +1,277 @@
+# PRODUCT REQUIREMENTS DOCUMENT (PRD)
+# Web Promosi & Kalkulator Estimasi Interaktif — Irawan Labs
+
+> **Dokumen Resmi ZettBOT** | Versi: `1.2.2` (Implemented & Live via Clasp + GitHub + Vercel)  
+> **Status:** Aktif & Terverifikasi (`v1.2.2`)  
+> **Brand:** Irawan Labs  
+> **Platform:** Vercel Edge (Frontend SPA) + Google Apps Script API + Google Sheets + Google Drive  
+
+---
+
+================================================================================
+ZONA ATAS: SPESIFIKASI KEBUTUHAN PRODUK (BLUEPRINT AWAL)
+================================================================================
+
+## 1. Nama Projek & Problem Statement
+
+- **Nama Projek:** Web Promosi Jasa Pembuatan Aplikasi Operasional & Kalkulator Estimasi **Irawan Labs**
+- **Latar Belakang Masalah (Problem Statement):**
+  Banyak pemilik bisnis UMKM hingga manajer operasional masih mengandalkan spreadsheet manual yang rawan rusak (rumus tertimpa, bentrok edit antar-shift, rekap memakan waktu berjam-jam) atau terbebani biaya langganan SaaS per-pengguna (*per-seat fee*) yang terus membengkak. Di sisi lain, saat calon klien tertarik membuat sistem web operasional kustom, mereka sering ragu karena tidak ada transparansi kisaran biaya, durasi pengerjaan, perlindungan kerahasiaan data (NDA), dan batasan garansi.
+- **Solusi yang Dibangun:**
+  Single-Page Application (SPA) promosi berkonversi tinggi milik **Irawan Labs** yang memadukan:
+  1. Penjelasan nilai jual instan (*no per-seat fee*, 100% sesuai SOP, NDA, garansi bug 3 bulan, selesai 2–6 hari kerja).
+  2. Bukti nyata lintas industri melalui 3 studi kasus NDA berformat perbandingan langsung (*Kondisi Manual Lama* vs *Sistem Web Kustom*).
+  3. **Kalkulator Estimasi Budget Interaktif** berbasis data dinamis Google Sheets (skala Rp200.000 – Rp1.000.000) dengan validasi ketergantungan modul, paket preset cepat, pencatatan prospek otomatis (`RiwayatEstimasi` berkode unik `EST-YYYYMM-XXX`), dan generator pesan WhatsApp terstruktur.
+  4. Blok Garansi, SLA, & Batasan Kerja Anti-Sengketa.
+
+---
+
+## 2. Peran Pengguna
+
+| Peran | Tujuan Utama | Akses & Interaksi |
+| :--- | :--- | :--- |
+| **Calon Klien (Pemilik Bisnis / Manajer Operasional)** | Memahami keunggulan sistem web kustom, membandingkan studi kasus industri serupa, mensimulasikan estimasi biaya & durasi kerja secara mandiri, lalu berkonsultasi via WhatsApp. | Akses publik Web App (HP & PC), tanpa perlu login. |
+| **Admin / Pemilik Jasa (Irawan Labs)** | Mengubah harga modul, menambah/mengubah studi kasus NDA, mengatur paket preset, mengganti nomor WhatsApp & profil brand, serta memantau riwayat simulasi prospek. | Akses langsung melalui Google Sheets (5 tab terstruktur) + 1 fungsi *refresh cache* di Apps Script bila dibutuhkan. |
+
+---
+
+## 3. Arsitektur & Lingkungan Kerja
+
+- **Lingkungan Hosting & Eksekusi:** Google Apps Script Web App (`Execute as: Me`, `Who has access: Anyone`). Dilengkapi `XFrameOptionsMode.ALLOWALL` agar dapat diakses langsung via tautan Web App maupun ditanam (*embed*) di domain sendiri (Google Sites / GitHub Pages / domain kustom `irawanlabs.com`) tanpa terhalang *iframe block*.
+- **Pola Arsitektur:** **Monolith Ringkas (3 berkas utama)** — dipilih agar sangat mudah di-*copy-paste*, dipasang, dan dirawat di editor Google Apps Script:
+  1. `Code.gs` — Backend controller (`doGet`, pengambilan data & cache server, pencarian/filter studi kasus di backend, pencatatan prospek dengan `LockService`, dan utilitas pembersih cache).
+  2. `setup.gs` — Script inisialisasi & *Safe Migration* (idempoten, non-destruktif) untuk membuat otomatis 5 tab Google Sheets beserta header kolom dan contoh data awal.
+  3. `Index.html` — Antarmuka SPA Mobile-First bergaya **Liquid Glass**, Tailwind CSS (CDN), ikon SVG vektor inline, dan Vanilla JavaScript modern tanpa framework berat.
+- **Strategi Kinerja & Caching Ganda:**
+  - **Server-Side Cache:** Menggunakan `CacheService.getScriptCache()` dengan durasi **6 jam (21.600 detik)** pada fungsi `getPricingAndPortfolioData()` agar pemuatan cepat dan hemat kuota API Google Sheets.
+  - **Client-Side In-Memory Cache:** Data dari backend disimpan dalam objek state memori browser klien saat pertama dimuat sehingga perpindahan tab/filter dan navigasi antar-bagian berlangsung instan (0 detik) tanpa panggilan ulang server. Tersedia tombol kecil **Segarkan Data** jika pengguna/admin ingin menarik data terbaru.
+- **Standar Keamanan & Integritas Kode:**
+  - **Index-Based Column Mapping:** Seluruh pembacaan baris Google Sheets wajib memakai konstanta indeks kolom 0-based (`COL_*`), kebal terhadap perubahan huruf/spasi label header oleh admin.
+  - **Anti-Dummy di Frontend:** Seluruh data modul, harga, studi kasus, paket preset, nomor WhatsApp, dan teks konfigurasi brand 100% ditarik dari Google Sheets.
+  - **Anti-Nested Template Literals:** Perenderan DOM dinamis di frontend menggunakan string concatenation klasik (`+` dan `'...'`) beserta fungsi *HTML escaping* untuk mencegah crash parser dan serangan XSS.
+
+---
+
+## 4. Alur Kerja Aplikasi (User Flow)
+
+1. **Inisialisasi Halaman & Skeleton Loader:**
+   - Calon klien membuka Web App dari HP atau Laptop.
+   - Kerangka halaman bergaya *Liquid Glass* langsung tampil disertai *frosted skeleton loader* sementara klien memanggil `google.script.run.getPricingAndPortfolioData()`.
+2. **Eksplorasi Hero & Nilai Jual (`#beranda`):**
+   - Data profil **Irawan Labs** tampil utuh: Headline efisiensi & 100% SOP, subheadline *No Per-Seat Fee*, 3 lencana kepercayaan (*100% NDA Protected & Data Terisolasi*, *Garansi Bebas Bug 3 Bulan*, *Selesai 2–6 Hari Kerja*), dan tombol kapsul kaca utama yang menggulir mulus ke `#cek-harga`.
+3. **Meninjau Studi Kasus Komparatif (`#studi-kasus`):**
+   - Calon klien dapat menyaring kategori industri (Semua / Logistik / Gudang / Properti — mendukung filter backend on-demand & cache lokal).
+   - Pada setiap kartu studi kasus, pengguna memakai *Liquid Glass Segmented Control* untuk membandingkan **"Kondisi Manual Lama"** (aksen merah lembut) vs **"Sistem Web Kustom"** (aksen hijau lembut) atau melihat berdampingan di layar lebar, lengkap dengan lencana NDA dan metrik hasil nyata.
+4. **Simulasi Budget di Kalkulator Interaktif (`#cek-harga`):**
+   - **Cara Cepat (Preset):** Calon klien klik salah satu paket preset dinamis (*Paket Kasir/UMKM*, *Paket Operasional Gudang*, *Paket Absensi & Shift Staf*) -> sakelar geser (*glass toggle*) modul terkait otomatis menyala serentak.
+   - **Cara Kustom (Toggle Modul):** Calon klien menyalakan/mematikan sakelar kaca pada 6 modul. Total harga (Rp200.000 – Rp1.000.000) dan estimasi durasi kerja (2–6 hari kerja) langsung terhitung seketika.
+   - **Catatan Opsional:** Calon klien dapat mengisi kolom singkat opsional (Nama / Bidang Usaha) agar diskusi WA lebih cepat.
+5. **Konversi WhatsApp & Auto-Log Prospek (`RiwayatEstimasi`):**
+   - Calon klien menekan **"Konsultasikan Rincian Ini via WhatsApp"**.
+   - Frontend mengirim payload simulasi ke backend `saveEstimationLead(payload)`.
+   - Backend mengunci proses dengan `LockService`, menghasilkan kode referensi urut otomatis `EST-YYYYMM-XXX` (berdasarkan angka urut tertinggi `MAX + 1`, bukan jumlah baris), menyimpan baris baru ke tab `RiwayatEstimasi`, dan mengembalikan URL WhatsApp yang sudah terformat rapi dengan `encodeURIComponent`.
+   - Frontend membuka tautan WhatsApp di tab baru sekaligus menampilkan kartu konfirmasi kaca berisi Kode Estimasi (`EST-YYYYMM-XXX`) dan tombol cadangan **"Buka WhatsApp Sekarang"** agar aman dari pemblokir pop-up browser HP.
+6. **Membaca Jaminan Anti-Sengketa (`#garansi`):**
+   - Calon klien meninjau 4 kartu kejelasan batas kerja (Garansi Bebas Bug 3 Bulan, Batasan Scope & Revisi, SLA 2–6 Hari Kerja, Kepemilikan Aset 100%).
+
+---
+
+## 5. Desain Basis Data (Google Sheets — 5 Tab Tanpa Underscore)
+
+Seluruh nama tab mematuhi standar **tanpa karakter underscore (`_`)** menggunakan format PascalCase.
+
+### A. Tab `Modul`
+Menyimpan daftar modul kalkulator estimasi. Total seluruh 6 modul = **Rp1.000.000** (rentang Rp200.000 – Rp1.000.000).
+
+| Indeks | Kolom | Nama Header | Tipe Data | Contoh Data Baris Awal |
+| :---: | :---: | :--- | :--- | :--- |
+| `0` | A | `id` | String (Unik) | `MOD-01`, `MOD-02`, `MOD-03`, `MOD-04`, `MOD-05`, `MOD-06` |
+| `1` | B | `nama_modul` | String | `Form Input & Validasi Mobile` |
+| `2` | C | `harga_dasar` | Number (IDR) | `200000` |
+| `3` | D | `deskripsi_singkat` | String | `Dasar sistem input mobile anti-salah format dan anti-rumus rusak.` |
+| `4` | E | `hari_kerja` | Number (Hari) | `2` |
+| `5` | F | `wajib` | Boolean | `TRUE` (hanya untuk `MOD-01`), `FALSE` (lainnya) |
+| `6` | G | `butuh_modul_id` | String | Kosong atau `MOD-01` (untuk `MOD-04` PDF & `MOD-05` Approval) |
+| `7` | H | `ikon_key` | String | `form`, `roles`, `dashboard`, `pdf`, `audit`, `whatsapp` |
+
+**Rincian 6 Baris Data Awal Tab `Modul`:**
+1. `MOD-01` | Form Input & Validasi Mobile | **Rp200.000** | 2 hari | Wajib: `TRUE` | Prasyarat: `-` | Ikon: `form`
+2. `MOD-02` | Multi-Level Role Access (Operator, Supervisor, Owner) | **Rp150.000** | 1 hari | Wajib: `FALSE` | Prasyarat: `-` | Ikon: `roles`
+3. `MOD-03` | Dashboard Monitoring & Rekap Real-time | **Rp175.000** | 1 hari | Wajib: `FALSE` | Prasyarat: `-` | Ikon: `dashboard`
+4. `MOD-04` | Otomasi Generator Dokumen / Slip / Surat Jalan PDF | **Rp150.000** | 1 hari | Wajib: `FALSE` | Prasyarat: `MOD-01` | Ikon: `pdf`
+5. `MOD-05` | Fitur Approval & Log Audit Insiden Lapangan | **Rp150.000** | 1 hari | Wajib: `FALSE` | Prasyarat: `MOD-01` | Ikon: `audit`
+6. `MOD-06` | Notifikasi Otomatis Terintegrasi (WhatsApp API / Webhook) | **Rp175.000** | 1 hari | Wajib: `FALSE` | Prasyarat: `-` | Ikon: `whatsapp`
+
+### B. Tab `StudiKasus`
+Menyimpan portofolio komparatif yang disamarkan sesuai NDA.
+
+| Indeks | Kolom | Nama Header | Tipe Data | Contoh Data Baris Awal |
+| :---: | :---: | :--- | :--- | :--- |
+| `0` | A | `sektor` | String | `Penyedia Layanan Logistik & Kargo Nasional` |
+| `1` | B | `masalah_lama` | String | `4 jam rekap surat jalan manual via spreadsheet; rumus sering tertimpa oleh tim shift malam.` |
+| `2` | C | `solusi_sistem` | String | `Web form mobile dengan validasi input; rekap instan 1-klik dan auto-convert ke PDF siap cetak.` |
+| `3` | D | `metrik_hasil` | String | `Human-error turun hingga 0%, waktu rekap berkurang 90%.` |
+| `4` | E | `kategori` | String | `Logistik` / `Gudang` / `Properti` |
+| `5` | F | `label_nda` | String | `100% NDA Protected • Identitas Klien Disamarkan` |
+
+### C. Tab `PaketPreset`
+Menyimpan tombol paket cepat kalkulator secara dinamis (tanpa hardcode di HTML).
+
+| Indeks | Kolom | Nama Header | Tipe Data | Contoh Data Baris Awal |
+| :---: | :---: | :--- | :--- | :--- |
+| `0` | A | `id_preset` | String | `PRE-01`, `PRE-02`, `PRE-03` |
+| `1` | B | `nama_paket` | String | `Paket Kasir/UMKM`, `Paket Operasional Gudang`, `Paket Absensi & Shift Staf` |
+| `2` | C | `deskripsi_paket` | String | `Input transaksi, rekap harian, dan cetak struk/nota PDF.` |
+| `3` | D | `daftar_modul_id` | String (CSV) | `MOD-01,MOD-03,MOD-04` / `MOD-01,MOD-02,MOD-03,MOD-05` / `MOD-01,MOD-02,MOD-03,MOD-06` |
+| `4` | E | `badge_tag` | String | `Paling Laris`, `Anti Selisih Stok`, `Kontrol Tim Lapangan` |
+
+### D. Tab `Pengaturan`
+Menyimpan profil brand **Irawan Labs**, nomor WhatsApp, dan parameter SLA agar mudah diubah admin tanpa menyentuh kode.
+
+| Indeks | Kolom | Nama Header | Tipe Data | Contoh Data Baris Awal |
+| :---: | :---: | :--- | :--- | :--- |
+| `0` | A | `kunci` | String (Unik) | `nama_brand`, `nomor_wa`, `sla_min_hari`, `sla_maks_hari`, `garansi_bulan`, `tagline_kecil` |
+| `1` | B | `nilai` | String | `Irawan Labs`, `6281234567890`, `2`, `6`, `3`, `Jasa Aplikasi Web Operasional Kustom` |
+| `2` | C | `keterangan` | String | `Ganti dengan nomor WA bisnis format 628xxx tanpa + atau spasi` |
+
+### E. Tab `RiwayatEstimasi`
+Menyimpan catatan prospek otomatis setiap kali calon klien menekan tombol konsultasi WhatsApp.
+
+| Indeks | Kolom | Nama Header | Tipe Data | Contoh Data Baris Awal |
+| :---: | :---: | :--- | :--- | :--- |
+| `0` | A | `id_estimasi` | String (Auto) | `EST-202611-001` |
+| `1` | B | `waktu_simulasi` | DateTime | `2026-11-30 21:55:00` |
+| `2` | C | `paket_preset` | String | `Paket Operasional Gudang` atau `Kustom` |
+| `3` | D | `daftar_modul` | String | `Form Input & Validasi Mobile; Multi-Level Role Access; ...` |
+| `4` | E | `jumlah_modul` | Number | `4` |
+| `5` | F | `total_biaya` | Number (IDR) | `675000` |
+| `6` | G | `estimasi_hari` | Number (Hari) | `5` |
+| `7` | H | `identitas_opsional` | String | `Budi - Gudang Sparepart` (atau `-` jika dikosongkan) |
+| `8` | I | `status_prospek` | String | `Baru` |
+
+---
+
+## 6. Aturan Validasi & Logika Khusus
+
+1. **Modul Wajib & Ketergantungan (Dependency Lock):**
+   - `MOD-01` (`wajib = TRUE`) selalu dalam kondisi aktif (*ON*) dan terkunci dengan indikator gembok halus sehingga tidak bisa dimatikan.
+   - Setiap modul yang memiliki nilai pada kolom `butuh_modul_id` (misal `MOD-04` PDF dan `MOD-05` Approval membutuhkan `MOD-01`) memverifikasi status modul prasyaratnya sebelum dapat diaktifkan. Jika suatu saat admin mengubah prasyarat di Google Sheets (misal modul X butuh `MOD-02`), logika frontend otomatis mengunci/menonaktifkan modul X selama `MOD-02` mati dan memunculkan pesan bantuan singkat.
+2. **Rumus Estimasi Harga & Anti-Bentrok SLA (2–6 Hari Kerja):**
+   - **Total Biaya:** Penjumlahan murni kolom `harga_dasar` dari semua modul yang aktif.
+     - Minimum (1 modul wajib): `Rp200.000`
+     - Paket Kasir/UMKM (`MOD-01,03,04`): `Rp525.000` (4 hari kerja)
+     - Paket Operasional Gudang (`MOD-01,02,03,05`): `Rp675.000` (5 hari kerja)
+     - Paket Absensi & Shift Staf (`MOD-01,02,03,06`): `Rp700.000` (5 hari kerja)
+     - Paket Penuh (6 modul aktif): `Rp1.000.000`
+   - **Total Hari Kerja:** `Math.min(slaMaksHari, Math.max(slaMinHari, totalHariModulAktif))`. Jika penjumlahan modul melebihi batas `sla_maks_hari` (6 hari), durasi terkunci di **6 hari kerja** disertai catatan kecil *"Pengerjaan modul paralel agar selesai sesuai SLA 2–6 hari kerja"*.
+3. **Penomoran Kode Estimasi Sekuensial Anti-Tabrakan (`EST-YYYYMM-XXX`):**
+   - Dihitung 100% di backend (`Code.gs`) di dalam `LockService.getScriptLock()`.
+   - Memindai seluruh kode berawalan `EST-YYYYMM-` pada periode bulan berjalan untuk mengambil nomor urut tertinggi (`MAX + 1`), bukan `rowCount + 1`, sehingga aman meski ada baris riwayat yang dihapus admin.
+4. **Sanitasi Input & Format Pesan WhatsApp:**
+   - Input opsional nama/usaha disanitasi (trim, maksimal 100 karakter, dilindungi dari formula injection `=`, `+`, `-`, `@` di Google Sheets).
+   - Pesan WhatsApp dibentuk dengan `encodeURIComponent`:
+     ```text
+     Halo Irawan Labs, saya ingin konsultasi pembuatan web operasional berdasarkan estimasi kalkulator:
+     - Kode Referensi: [EST-YYYYMM-XXX]
+     - Paket / Modul yang dipilih: [Daftar modul yang dicentang]
+     - Estimasi Biaya: Rp[Total]
+     - Target Pengerjaan: [X] Hari Kerja
+     Bisa dijadwalkan diskusi singkat untuk alur sistem saya?
+     ```
+5. **Safe Migration (`setup.gs`):**
+   - Menjalankan `setupDatabase()` berulang kali tidak akan pernah menghapus/mengosongkan tab yang sudah ada.
+   - Jika ada kolom baru di versi mendatang, header ditambahkan di kolom paling kanan tanpa menggeser data lama.
+   - Data contoh awal hanya diisi bila tab baru dibuat / baris data masih kosong.
+
+---
+
+## 7. Rencana Antarmuka (Liquid Glass UI — Fokus Gaya Gambar 2)
+
+- **Arah Visual & Token Desain (Liquid Glass / Frosted Acrylic):**
+  - **Kanvas Latar:** Abu terang dingin & lembut (`#E6EAEE` hingga `#F1F4F8`) dengan pendaran cahaya ambien sangat halus (biru es & hijau mint super lembut di latar belakang) agar efek bias kaca (*backdrop blur*) tampak nyata dan elegan.
+  - **Permukaan Kaca (Glass Panels & Cards):** Latar semi-transparan (`rgba(255, 255, 255, 0.58)`), `backdrop-filter: blur(18px) saturate(160%)`, tepi spekular putih cerah (`1px solid rgba(255, 255, 255, 0.85)`), kilau tepi atas (*inner top-edge highlight*), dan bayangan jatuh lembut berlapis.
+  - **Tombol Kapsul Kaca (Pill Buttons):** Sudut penuh (`rounded-full`), tinggi minimal `48px` (ramah jari `>=44x44px`), varian **Emerald Glass** (`#059669` transparan berkilau) untuk CTA konversi utama & WhatsApp, **Icy Blue Glass** (`#3B82F6` transparan) untuk aksi aktif & preset, serta **Clear Frosted Glass** untuk tombol sekunder.
+  - **Sakelar Geser Kaca (Liquid Glass Toggle Switches):** Terinspirasi langsung dari komponen toggle di Gambar 2 — setiap modul di kalkulator memakai sakelar kaca timbul yang halus saat disentuh/diklik, berubah warna biru-emerald transparan saat aktif.
+  - **Kontrol Tersegmentasi Kaca (Segmented Pill Tabs):** Terinspirasi dari `Today | Week` dan `Home | Library | Profile` di Gambar 2 — dipakai untuk bilah navigasi melayang, filter kategori studi kasus, serta sakelar tab *"Kondisi Manual Lama"* (merah kaca lembut) vs *"Sistem Web Kustom"* (hijau kaca lembut).
+  - **Tipografi & Keterbacaan:** Teks utama Navy Slate gelap (`#0F172A`) dan teks sekunder Slate (`#475569`) dengan font geometris bersih (*Plus Jakarta Sans* / *Inter*), baris teks lega anti-potong (*anti-ellipsis*).
+  - **Ikonografi:** 100% ikon SVG vektor inline minimalis dengan ketebalan garis konsisten (`stroke-width="1.75"`), tanpa emoji berlebihan.
+- **Tata Letak & Komponen Halaman (Mobile-First Responsif HP & PC):**
+  1. **Floating Glass Navbar:** Kiri: Logo mark SVG + **Irawan Labs**; Tengah (Desktop): Pill navigasi `Beranda | Studi Kasus | Cek Harga | Garansi`; Kanan: Tombol kecil Segarkan Data + Tombol CTA singkat / Menu Drawer kaca di layar HP.
+  2. **Hero Section (`#beranda`):** Badge status kaca, Headline tegas, Subheadline *No Per-Seat Fee*, Grid 3 lencana kepercayaan kaca (3 kolom rapi di PC, grid ringkas di HP), dan tombol kapsul CTA menuju `#cek-harga`.
+  3. **Showcase Studi Kasus NDA (`#studi-kasus`):** Segmented filter sektor + 3 kartu kaca komparatif berdampingan (desktop) / tab interaktif (mobile) dengan blok merah lembut (*Kondisi Manual Lama*), blok hijau lembut (*Sistem Web Kustom*), pita metrik hasil, dan lencana NDA.
+  4. **Kalkulator Estimasi Interaktif (`#cek-harga`):**
+     - Baris 3 tombol kapsul **Paket Preset Cepat** dinamis dari Sheets.
+     - Layout 2 kolom di PC (kiri: daftar 6 kartu kaca modul dengan *Liquid Glass Toggle*; kanan: panel ringkasan kaca *sticky* yang menampilkan total biaya, durasi kerja 2–6 hari, input catatan opsional, disclaimer transparansi, dan tombol kapsul WhatsApp CTA). Di layar HP tersusun rapi dengan bar ringkasan yang selalu mudah dijangkau.
+  5. **Blok Garansi, SLA, & Batasan Jasa (`#garansi`):** Grid 2x2 (4 kartu kaca rapi, anti-tumpuk vertikal 1 kolom di desktop/tablet) mencakup Garansi Bebas Bug 3 Bulan, Batasan Scope & Revisi, SLA 2–6 Hari Kerja, dan Kepemilikan Aset 100%.
+  6. **Footer Kaca Minimalis:** Identitas **Irawan Labs**, status perlindungan NDA, dan tautan cepat kembali ke atas.
+
+---
+
+## 8. Kriteria Pengujian (Checklist Verifikasi Pengguna)
+
+- [ ] **Setup Database:** Jalankan `setupDatabase()` di `setup.gs` 2 kali berturut-turut -> ke-5 tab (`Modul`, `StudiKasus`, `PaketPreset`, `Pengaturan`, `RiwayatEstimasi`) tercipta tanpa karakter `_`, contoh data awal terisi sekali dan tidak terduplikasi pada eksekusi ke-2.
+- [ ] **Kinerja & Skeleton:** Saat Web App pertama dibuka, *skeleton loader* kaca tampil rapi lalu tergantikan data riil dari Google Sheets tanpa data *hardcoded*.
+- [ ] **Visual Liquid Glass & Mobile-First:** Buka di layar HP (~375px) dan Desktop (~1280px) -> seluruh tombol/toggle nyaman disentuh (`>=44px`), tidak ada teks terpotong paksa, tidak ada *horizontal overflow*, menu drawer HP berfungsi normal.
+- [ ] **Studi Kasus NDA:** Filter kategori dan perpindahan tab *"Kondisi Manual Lama"* vs *"Sistem Web Kustom"* berjalan mulus dengan pembeda warna merah lembut vs hijau lembut.
+- [ ] **Kalkulator & Dependensi:**
+  - Modul 1 (`MOD-01`) tidak dapat dimatikan (terkunci wajib).
+  - Memilih 1 modul wajib = Rp200.000 (2 hari kerja); memilih semua 6 modul = Rp1.000.000 (maksimal 6 hari kerja).
+  - Klik masing-masing 3 Paket Preset otomatis menyalakan kombinasi modul yang sesuai dari tab `PaketPreset`.
+  - Modul dengan prasyarat (`butuh_modul_id`) mengikuti validasi ketergantungan secara ketat.
+- [ ] **WhatsApp CTA & Auto-Log Prospek:** Klik **"Konsultasikan Rincian Ini via WhatsApp"** -> 1 baris baru masuk ke tab `RiwayatEstimasi` dengan kode urut `EST-YYYYMM-001`, dan teks WhatsApp terbuka dengan format rincian & kode referensi yang tepat.
+- [ ] **Sinkronisasi Pengaturan:** Ubah nomor WA di tab `Pengaturan` lalu bersihkan cache (`clearAppCache()`) atau klik Segarkan Data -> tautan WhatsApp otomatis mengarah ke nomor baru tanpa mengubah 1 baris kode pun.
+
+---
+
+================================================================================
+ZONA BAWAH: MASTER CONTEXT & LOGIKA SISTEM TERKINI (LIVING CONTEXT)
+================================================================================
+
+### 1. Status Arsitektur & Lingkungan Aktif
+- **Brand Aktif:** Irawan Labs
+- **Status Fase:** Implementasi **v1.2.2** selesai dan lolos verifikasi sintaks V8, audit 180 kunci `I18N` 6 bahasa, audit keamanan allowlist `doPost(e)`, serta simulasi E2E Safe Migration 9 tab + Autentikasi Admin SHA-256 + CRUD + Hybrid Upload Laptop/HP Anti-Gagal (`Code.gs`, `setup.gs`, `Index.html`).
+- **Arsitektur File & Hosting Ganda:** Monolith Google Apps Script (`Code.gs`, `setup.gs`, `Index.html`, `appsscript.json`) terhubung via `clasp` v3.4.1 (`.clasp.json`, `.claspignore`), sekaligus tersinkronisasi ke GitHub (`deniirawan260785/IrawanLabs`) dan di-deploy sebagai frontend mandiri cepat di **Vercel** (`vercel.json` mem-build hanya `dist/index.html` sehingga `.gs` & dokumentasi tidak pernah terekspos publik).
+- **Jembatan API Vercel <-> Google Apps Script (`v1.2.2`):** Saat `Index.html` dibuka dari domain Vercel (`irawanlabs.vercel.app`), `installExternalGasBridge()` otomatis mem-polyfill `window.google.script.run` ke endpoint JSON CORS-friendly `doPost(e)` pada Google Apps Script menggunakan *strict allowlist* 17 aksi RPC (fungsi internal `setupDatabase` / `setupAdminAccount` diblokir total dari HTTP; seluruh operasi tulis tetap terproteksi token sesi SHA-256 + `LockService`).
+- **Koneksi Cloud Aktif:**
+  - GitHub Repository: `https://github.com/deniirawan260785/IrawanLabs` (branch `main`)
+  - Vercel Domain: `https://irawanlabs.vercel.app` (akun `appsheetsystem01-8351` / `appsheetsystem01@gmail.com`)
+  - Google Apps Script Web App & API URL: `https://script.google.com/macros/s/AKfycbyxVKq4D2uCp5mp5nIEuVSRw4xoE6RVu0VH7b9vouHnxRbPPBPSj2XS2hOHvydrkFM8/exec`
+  - Deployment ID Aktif (Manage Deployment): `AKfycbyxVKq4D2uCp5mp5nIEuVSRw4xoE6RVu0VH7b9vouHnxRbPPBPSj2XS2hOHvydrkFM8`
+- **Gaya Desain Aktif (Dual-View SPA):**
+  - **View 1 — Layanan Utama (`#view-services`):** **Soft 3D Claymorphism** dengan **2 Tema (Terang & Gelap)** tersimpan di `localStorage` (`[data-theme="light"]` / `[data-theme="dark"]`), Left Sidebar Sage-Teal dengan logo resmi 3D monogram "iL" Irawan Labs, Hero Banner Peach, 4 Kartu Metrik Pastel, Studi Kasus NDA Komparatif, Kalkulator Estimasi Bento 2 Kolom, dan 4 Kartu Garansi/SLA.
+  - **View 2 — Menu Portfolio (`#view-portfolio`):** **Editorial Kontras Tinggi** (**Kuning Mustard `#F5B727`**, **Hitam Pekat `#141414`**, permukaan terang/gelap adaptif) berisi lengkap 6 seksi: **Hero Intro Split** (sapaan, nama, jabatan, bio, foto profil + mustard icon rail), **About Me** (matriks 4 statistik hitam-kuning + 3 layanan *What I Do!*), **Resume** (*Education* & *Experience* grid 3 kolom), **Portfolio Gallery** (tab filter kategori dinamis, pencarian backend, pratinjau lightbox), **Testimonials** (kartu gelap 2×2 + rating 1–5 bintang), dan **Contact**.
+- **Sistem Login Admin, Mode Edit & Upload Google Drive:**
+  - Kredensial admin (**Username + Password**) tidak pernah di-*hardcode*; disimpan sebagai **SHA-256 Hash + Salt acak** di `PropertiesService.getScriptProperties()` lewat menu Google Sheets **`Irawan Labs Admin > 2. Atur Username & Password Admin Portfolio`** atau `setupAdminAccount(username, password)`.
+  - `adminLogin()` menerbitkan token sesi acak yang disimpan di server `CacheService` selama **2 jam (7.200 detik)** dan disimpan di `sessionStorage` browser. Seluruh endpoint tulis (`savePortfolioProfile`, CRUD Resume/Karya/Testimoni, `uploadPortfolioImage`) memverifikasi token di server + `LockService` + proteksi *formula-injection*.
+  - Mode Edit selalu memuat data master Bahasa Indonesia (`getPortfolioAdminData`) agar terjemahan asing tidak menimpa master, dan menyimpan data otomatis membersihkan cache seluruh 6 bahasa.
+  - **Hybrid Upload Foto Laptop / HP Anti-Gagal:** Ketiga modal upload (**Foto Profil**, **Thumbnail Karya**, **Foto Klien Testimoni**) mendukung pemilihan file langsung dari Laptop maupun Galeri/Kamera HP (maks 20 MB mentah), **pratinjau langsung**, tombol hapus foto, dan **Tempel URL `https://...`**. Browser menghasilkan paket HD (`900–1200px`) untuk Google Drive (`IrawanLabsPortfolioMedia` -> `https://lh3.googleusercontent.com/d/<FILE_ID>`) sekaligus paket ringkas otomatis (`<= 38.000` char Data URI JPEG). Apabila izin OAuth Google Drive belum aktif, backend otomatis menyimpan paket ringkas secara aman via `sanitizeImageSource_()` tanpa gagal. Tersedia pula menu Sheets **`Irawan Labs Admin > 3. Aktifkan Izin Upload Google Drive (Opsional HD)`** (`aktifkanIzinGoogleDrive()`) bila ingin mengaktifkan mode HD Google Drive kapan saja.
+- **Dukungan Bahasa Aktif (6 Bahasa — Register B2B Profesional):** `Bahasa Indonesia` (`id`, default), `English` (`en`), `简体中文` (`zh-CN`), `日本語` (`ja`), `Tiếng Việt` (`vi`), dan `한국어` (`ko`) dengan 180 kunci `I18N` identik per bahasa.
+- **Caching Aktif:** Server-Side `CacheService` terpisah per bahasa (`IRAWAN_LABS_DATA_V3_<LANG>` & `IRAWAN_LABS_PORTFOLIO_V1_<LANG>`, durasi 6 jam / 21.600 detik) + Client-Side In-Memory Cache (`STATE.langCache`, `STATE.caseQueryCache`, `STATE.portfolioCache`, `STATE.portfolioWorkQueryCache`) + `clearAppCache()`.
+
+### 2. Skema Kolom Database Terkini (9 Tab — Index-Based 0-Based, Tanpa Underscore)
+- **`Modul`** (`COL_MODUL`): `0:id`, `1:nama_modul`, `2:harga_dasar`, `3:deskripsi_singkat`, `4:hari_kerja`, `5:wajib`, `6:butuh_modul_id`, `7:ikon_key`
+- **`StudiKasus`** (`COL_KASUS`): `0:sektor`, `1:masalah_lama`, `2:solusi_sistem`, `3:metrik_hasil`, `4:kategori`, `5:label_nda`
+- **`PaketPreset`** (`COL_PRESET`): `0:id_preset`, `1:nama_paket`, `2:deskripsi_paket`, `3:daftar_modul_id`, `4:badge_tag`
+- **`Pengaturan`** (`COL_SETTING`): `0:kunci`, `1:nilai`, `2:keterangan`
+- **`RiwayatEstimasi`** (`COL_LEAD`): `0:id_estimasi`, `1:waktu_simulasi`, `2:paket_preset`, `3:daftar_modul`, `4:jumlah_modul`, `5:total_biaya`, `6:estimasi_hari`, `7:identitas_opsional`, `8:status_prospek`
+- **`PortfolioProfil`** (`COL_P_PROFIL`): `0:kunci`, `1:nilai`, `2:keterangan`
+- **`PortfolioResume`** (`COL_P_RESUME`): `0:id` (`RES-YYYYMM-XXX`), `1:tipe` (`Education`/`Experience`), `2:periode`, `3:judul`, `4:instansi`, `5:deskripsi`, `6:urutan`
+- **`PortfolioKarya`** (`COL_P_KARYA`): `0:id` (`PRJ-YYYYMM-XXX`), `1:judul`, `2:kategori`, `3:gambar_url`, `4:deskripsi`, `5:tautan_demo`, `6:tahun`, `7:urutan`
+- **`PortfolioTestimoni`** (`COL_P_TESTI`): `0:id` (`TST-YYYYMM-XXX`), `1:nama`, `2:jabatan`, `3:kutipan`, `4:rating` (1–5), `5:foto_url`, `6:urutan`
+
+### 3. Logika Bisnis & Formula Hitung Berlaku Saat Ini
+- **Rentang Harga Awal:** Rp200.000 (Modul 1 wajib) s.d. Rp1.000.000 (semua 6 modul aktif). Mata uang konsisten dalam **Rp / IDR** (`Rp200.000` pada `id`; `IDR 200,000` pada bahasa asing).
+- **Rumus Estimasi Hari Kerja:** `clamp(sum(hari_kerja_aktif), min=2, max=6)` sinkron dengan SLA 2–6 hari kerja.
+- **Validasi Modul:** `MOD-01` wajib aktif; modul dengan `butuh_modul_id` memvalidasi prasyaratnya secara ketat.
+- **Mesin Terjemahan Dinamis:** Konten Google Sheets (Layanan & Portfolio) diterjemahkan via **Batch HTML `LanguageApp.translate()`** di `Code.gs` dengan pengecualian nama brand, nama orang (`nama_lengkap`, nama klien testimoni), URL, kontak, dan angka statistik.
+- **Generator Kode Sekuensial Anti-Tabrakan:** `EST-YYYYMM-XXX`, `RES-YYYYMM-XXX`, `PRJ-YYYYMM-XXX`, `TST-YYYYMM-XXX` seluruhnya dihitung di backend memakai `LockService` + `MAX + 1`.
+
+### 4. Log Pembaruan Resmi
+- `v1.2.2` (2026-12-02): Menambahkan jembatan JSON API CORS-friendly `doPost(e)` ber-allowlist ketat di `Code.gs` + `installExternalGasBridge()` di `Index.html` agar tampilan SPA berjalan 100% live tanpa banner Google Apps Script pada domain mandiri Vercel (`https://irawanlabs.vercel.app`), menambahkan `.gitignore` & `vercel.json` (output `dist/index.html` aman tanpa mengekspos `.gs`), push repositori ke GitHub (`deniirawan260785/IrawanLabs`), dan deploy produksi ke Vercel.
+- `v1.2.1` (2026-12-01): Memperbaiki kegagalan upload foto (`DriveApp` permission) pada seluruh 3 modal Portfolio (**Foto Profil**, **Thumbnail Karya**, **Foto Klien Testimoni**) melalui arsitektur **Hybrid Upload Laptop / HP Anti-Gagal** (Dual-Canvas HD Google Drive + fallback otomatis Data URI terkompresi aman `<= 38.000` char via `sanitizeImageSource_()` & `isSafeImageSrc()`, batas file mentah 20 MB, pratinjau langsung + tombol hapus foto) serta penambahan menu **`Irawan Labs Admin > 3. Aktifkan Izin Upload Google Drive (Opsional HD)`** (`aktifkanIzinGoogleDrive()`) di `setup.gs`.
+- `v1.2.0` (2026-12-01): Menambahkan menu **`Portfolio`** di Left Sidebar dengan tampilan 6 seksi gaya **Editorial Mustard-Black** (`#F5B727` & `#141414`, adaptif Terang/Gelap & 6 bahasa), 4 tab Safe Migration baru (`PortfolioProfil`, `PortfolioResume`, `PortfolioKarya`, `PortfolioTestimoni`), menu Sheets **`Irawan Labs Admin`**, sistem **Login Admin SHA-256 + salt** (`ScriptProperties` + token `CacheService` 2 jam), editor CRUD penuh di web (selalu mengedit master ID), serta **Upload Foto langsung ke Google Drive + Tempel URL**.
+- `v1.1.2` (2026-11-30): Mengganti ikon generik medali sidebar kiri dengan **logo resmi 3D monogram "iL" Irawan Labs** (resolusi `200×200px` circle-safe 4,7 KB tertanam sebagai Base64 Data URI pada `Index.html`), sekaligus membersihkan duplikasi kunci `I18N` akibat auto-format editor dan ter-deploy otomatis melalui `clasp` auto-push watcher.
+- `v1.1.1-clasp` (2026-11-30): Menghubungkan workspace lokal ke proyek Google Apps Script (`1PF5j9zeE6ZKO1t8TRRW0zd4UBKsapEAXA161IeViS7IbAQT_E17oEdnK`) via `clasp` (`appsheetsystem01@gmail.com`), menambahkan `.claspignore`, `appsscript.json`, skrip `auto-deploy.js` (Smart New/Manage Deployment + `--watch`), serta push & update deployment aktif ke versi `@4`.
+- `v1.1.1` (2026-11-30): Audit dan penyempurnaan menyeluruh copywriting profesional B2B pada seluruh 6 bahasa (`Index.html`, `Code.gs`, `setup.gs`), penutupan 100% teks bocor (dropdown *endonym*, grafik Hero, tooltip/aria, error API, stempel waktu `WIB`/`GMT+7`), penghapusan klaim pajak `税込` di JA & sisa `H+1` di bahasa asing, serta pembaruan kunci cache ke `V3`.
+- `v1.1.0` (2026-11-30): Perombakan desain penuh ke **Soft 3D Claymorphism** (Dashboard Shell + Left Sidebar + Mode Terang & Gelap tersimpan di `localStorage`) serta penambahan **6 Bahasa (`ID`, `EN`, `ZH-CN`, `JA`, `VI`, `KO`)** menggunakan kamus UI `I18N`, batch `LanguageApp.translate()`, cache 6 jam per bahasa, dan pesan WhatsApp multi-bahasa.
+- `v1.0.0` (2026-11-30): Implementasi awal 3 berkas Google Apps Script (`setup.gs` Safe Migration 5 tab, `Code.gs` controller + CacheService 6 jam + `queryStudiKasus` + `saveEstimationLead` LockService `EST-YYYYMM-XXX`, dan `Index.html`).

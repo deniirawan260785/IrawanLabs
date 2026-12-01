@@ -1,0 +1,15 @@
+# Rahasia & konfigurasi lokal (jangan di-commit ke GitHub publik)
+.clasp.json
+.clasprc.json
+.vercel/
+.env
+.env.*
+
+# Build output & dependencies
+dist/
+node_modules/
+
+# File sistem & log
+*.log
+.DS_Store
+Thumbs.db
