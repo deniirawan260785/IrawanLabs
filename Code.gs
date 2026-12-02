@@ -136,7 +136,7 @@ var SUPPORTED_LANGS = {
 };
 
 var CACHE_KEY_PREFIX = 'IRAWAN_LABS_DATA_V3_';
-var CACHE_KEY_PORTFOLIO_PREFIX = 'IRAWAN_LABS_PORTFOLIO_V2_';
+var CACHE_KEY_PORTFOLIO_PREFIX = 'IRAWAN_LABS_PORTFOLIO_V3_';
 var CACHE_KEY_MAIN = CACHE_KEY_PREFIX + 'id';
 var CACHE_TTL_SECONDS = 21600; // 6 jam (6 * 60 * 60)
 var ADMIN_SESSION_PREFIX = 'IRAWAN_ADMIN_SESS_';
@@ -150,7 +150,7 @@ var PORTFOLIO_MEDIA_FOLDER_NAME = 'IrawanLabsPortfolioMedia';
 function doGet(e) {
   if (e && e.parameter && String(e.parameter.ping || '') === '1') {
     return ContentService
-      .createTextOutput(JSON.stringify({ ok: true, service: 'Irawan Labs API', version: '2.0.0' }))
+      .createTextOutput(JSON.stringify({ ok: true, service: 'Irawan Labs API', version: '2.0.2' }))
       .setMimeType(ContentService.MimeType.JSON);
   }
   var template = HtmlService.createTemplateFromFile('Index');
@@ -227,6 +227,7 @@ function clearAppCache() {
     for (var i = 0; i < langKeys.length; i++) {
       keys.push(CACHE_KEY_PREFIX + langKeys[i]);
       keys.push(CACHE_KEY_PORTFOLIO_PREFIX + langKeys[i]);
+      keys.push('IRAWAN_LABS_PORTFOLIO_V2_' + langKeys[i]);
       keys.push('IRAWAN_LABS_PORTFOLIO_V1_' + langKeys[i]);
       keys.push('IRAWAN_LABS_DATA_V2_' + langKeys[i]);
     }
@@ -250,6 +251,7 @@ function clearPortfolioCache_() {
     var langKeys = Object.keys(SUPPORTED_LANGS);
     for (var i = 0; i < langKeys.length; i++) {
       keys.push(CACHE_KEY_PORTFOLIO_PREFIX + langKeys[i]);
+      keys.push('IRAWAN_LABS_PORTFOLIO_V2_' + langKeys[i]);
       keys.push('IRAWAN_LABS_PORTFOLIO_V1_' + langKeys[i]);
     }
     if (typeof cache.removeAll === 'function') {
@@ -1127,17 +1129,28 @@ function readSettingRows_(sheet) {
   if (lastRow <= 1) return settings;
 
   var numCols = Math.max(sheet.getLastColumn(), 3);
-  var values = sheet.getRange(2, 1, lastRow - 1, numCols).getValues();
+  var range = sheet.getRange(2, 1, lastRow - 1, numCols);
+  var values = range.getValues();
+  var displayValues = typeof range.getDisplayValues === 'function' ? range.getDisplayValues() : null;
 
   for (var i = 0; i < values.length; i++) {
     var row = values[i];
     var key = String(row[COL_SETTING.KUNCI] || '').trim();
     if (!key) continue;
-    settings[key] = String(
-      row[COL_SETTING.NILAI] !== undefined && row[COL_SETTING.NILAI] !== null
-        ? row[COL_SETTING.NILAI]
-        : ''
-    ).trim();
+
+    var rawVal = row[COL_SETTING.NILAI];
+    var dispVal = (displayValues && displayValues[i] && displayValues[i][COL_SETTING.NILAI] !== undefined && displayValues[i][COL_SETTING.NILAI] !== null)
+      ? String(displayValues[i][COL_SETTING.NILAI]).trim()
+      : '';
+
+    var isStatOrShortKey = /^(stat[1-4]_angka|kontak_telepon|nomor_wa)$/.test(key);
+    if ((typeof rawVal === 'number' || isStatOrShortKey) && dispVal) {
+      settings[key] = dispVal;
+    } else {
+      settings[key] = String(
+        rawVal !== undefined && rawVal !== null ? rawVal : ''
+      ).trim();
+    }
   }
 
   return settings;
@@ -1512,7 +1525,11 @@ function savePortfolioProfile(token, profileObj) {
           : guardSpreadsheetFormula_(sanitizeTextInput_(profileObj[key], maxLen)));
 
       if (keyToRow[key]) {
-        sheet.getRange(keyToRow[key], COL_P_PROFIL.NILAI + 1).setValue(cleanVal);
+        var targetCell = sheet.getRange(keyToRow[key], COL_P_PROFIL.NILAI + 1);
+        if (/^(stat[1-4]_angka|kontak_telepon)$/.test(key) && typeof targetCell.setNumberFormat === 'function') {
+          targetCell.setNumberFormat('@');
+        }
+        targetCell.setValue(cleanVal);
       } else {
         rowsToAppend.push([key, cleanVal, 'Ditambahkan via Editor Admin']);
       }

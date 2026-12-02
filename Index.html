@@ -403,8 +403,8 @@
     /* Hero Cyan Halo Portrait Stage */
     .hero-halo-ring {
       position: relative;
-      width: 280px;
-      height: 280px;
+      width: 256px;
+      height: 256px;
       border-radius: 999px;
       background: radial-gradient(circle at 50% 42%, rgba(34, 211, 238, 0.42) 0%, rgba(14, 165, 233, 0.20) 48%, rgba(3, 8, 22, 0.04) 76%);
       box-shadow: 0 0 70px rgba(34, 211, 238, 0.28), inset 0 0 42px rgba(56, 189, 248, 0.24);
@@ -412,13 +412,20 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 10px;
+      padding: 9px;
     }
 
     @media (min-width: 640px) {
       .hero-halo-ring {
-        width: 332px;
-        height: 332px;
+        width: 292px;
+        height: 292px;
+      }
+    }
+
+    @media (min-width: 1280px) {
+      .hero-halo-ring {
+        width: 312px;
+        height: 312px;
       }
     }
 
@@ -721,7 +728,7 @@
   <!-- STICKY TOP NAVBAR (MIDNIGHT NAVY GLASS)                                -->
   <!-- ====================================================================== -->
   <header id="top-navbar" class="top-navbar">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-[68px] flex items-center justify-between gap-3">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-[58px] flex items-center justify-between gap-3">
       <!-- Left: Official Logo "iL" + Brand Name -->
       <a href="#beranda" class="flex items-center gap-2.5 no-underline shrink-0 group">
         <span class="w-10 h-10 rounded-full p-[2px] flex items-center justify-center shrink-0"
@@ -886,7 +893,7 @@
   <!-- ====================================================================== -->
   <!-- MAIN UNIFIED BENTO GLASS CANVAS                                        -->
   <!-- ====================================================================== -->
-  <main id="app-main" class="relative z-[1] max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-16 space-y-8 sm:space-y-10">
+  <main id="app-main" class="relative z-[1] max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-3 sm:pt-4 pb-16 space-y-8 sm:space-y-10">
 
     <!-- System Alert / Setup Notice (Hidden Unless Needed) -->
     <div id="system-alert-wrap" class="hidden">
@@ -910,14 +917,14 @@
     </div>
 
     <!-- ==================================================================== -->
-    <!-- 1. HERO BENTO SPLIT (PERSIS GAMBAR REFERENSI)                        -->
+    <!-- 1. HERO BENTO SPLIT (PERSIS GAMBAR REFERENSI — FIT 1 LAYAR PENUH)    -->
     <!-- ==================================================================== -->
-    <section id="beranda" class="scroll-mt-24 pt-2 sm:pt-4">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-6 items-center">
+    <section id="beranda" class="scroll-mt-20 pt-0 sm:pt-1 lg:min-h-[calc(100vh-88px)] lg:flex lg:items-center">
+      <div class="w-full grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-5 items-center">
         <!-- Left Copy Column -->
-        <div class="lg:col-span-6 space-y-5">
+        <div class="lg:col-span-6 space-y-3 sm:space-y-3.5">
           <!-- Status Role Pill -->
-          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bento-subcard text-xs font-bold text-main">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bento-subcard text-[11.5px] font-bold text-main">
             <span class="live-dot-cyan"></span>
             <span id="hero-role-pill" class="tracking-wide">
               <span class="inline-block w-36 h-3.5 cyber-skeleton align-middle"></span>
@@ -925,20 +932,20 @@
           </div>
 
           <!-- Big Hero Headline with Electric Cyan Accent -->
-          <h1 id="hero-main-headline" class="text-3xl sm:text-5xl xl:text-[52px] font-extrabold tracking-tight leading-[1.1] text-main">
-            <span class="block w-11/12 h-11 cyber-skeleton mb-2.5"></span>
-            <span class="block w-8/12 h-11 cyber-skeleton"></span>
+          <h1 id="hero-main-headline" class="text-3xl sm:text-[36px] lg:text-[38px] xl:text-[44px] font-extrabold tracking-tight leading-[1.08] text-main">
+            <span class="block w-11/12 h-10 cyber-skeleton mb-2"></span>
+            <span class="block w-8/12 h-10 cyber-skeleton"></span>
           </h1>
 
           <!-- Short Bio / Subheadline -->
-          <p id="hero-bio-text" class="text-sm sm:text-[15.5px] text-muted leading-relaxed max-w-xl">
+          <p id="hero-bio-text" class="text-xs sm:text-[14px] text-muted leading-relaxed max-w-xl">
             <span class="block w-full h-4 cyber-skeleton mb-2"></span>
             <span class="block w-4/5 h-4 cyber-skeleton"></span>
           </p>
 
           <!-- Primary & Secondary CTA Row -->
-          <div class="flex flex-wrap items-center gap-3 pt-1">
-            <a href="#karya" class="btn-cyan">
+          <div class="flex flex-wrap items-center gap-2.5 pt-0.5">
+            <a href="#karya" class="btn-cyan !min-h-[42px] !py-2">
               <span data-i18n="heroCtaWork">Lihat Karya</span>
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                 <line x1="5" y1="12" x2="19" y2="12"></line>
@@ -946,7 +953,7 @@
               </svg>
             </a>
 
-            <a href="#cek-harga" class="btn-glass">
+            <a href="#cek-harga" class="btn-glass !min-h-[42px] !py-2">
               <svg class="text-cyan-accent" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                 <rect x="4" y="2" width="16" height="20" rx="2"></rect>
                 <line x1="8" y1="6" x2="16" y2="6"></line>
@@ -958,33 +965,33 @@
               <span data-i18n="heroCtaEstimate">Hitung Estimasi</span>
             </a>
 
-            <button type="button" data-pf-edit="profile" class="pf-admin-only hidden btn-admin-chip !min-h-[44px] !px-3.5 text-xs">
+            <button type="button" data-pf-edit="profile" class="pf-admin-only hidden btn-admin-chip !min-h-[42px] !px-3.5 text-xs">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
               <span data-i18n="pfBtnEditProfile">Edit Profil</span>
             </button>
           </div>
 
-          <!-- Quick Contact & Utility Icon Row (Matching 4-icon row in Reference Photo) -->
-          <div class="flex flex-wrap items-center gap-2.5 pt-2">
-            <a id="hero-icon-wa" href="#kontak" target="_blank" rel="noopener noreferrer" class="btn-icon-glass" title="WhatsApp">
+          <!-- Quick Contact & Utility Icon Row (4 Shortcuts: WA, Email, Website, Resume) -->
+          <div class="flex flex-wrap items-center gap-2.5 pt-1">
+            <a id="hero-icon-wa" href="#kontak" target="_blank" rel="noopener noreferrer" class="btn-icon-glass !w-[38px] !h-[38px]" title="WhatsApp">
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
               </svg>
             </a>
-            <a id="hero-icon-email" href="#kontak" class="btn-icon-glass" title="Email">
+            <a id="hero-icon-email" href="#kontak" class="btn-icon-glass !w-[38px] !h-[38px]" title="Email">
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
                 <polyline points="22,6 12,13 2,6"></polyline>
               </svg>
             </a>
-            <a id="hero-icon-web" href="#beranda" target="_blank" rel="noopener noreferrer" class="btn-icon-glass" title="Website">
+            <a id="hero-icon-web" href="#beranda" target="_blank" rel="noopener noreferrer" class="btn-icon-glass !w-[38px] !h-[38px]" title="Website">
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <circle cx="12" cy="12" r="10"></circle>
                 <line x1="2" y1="12" x2="22" y2="12"></line>
                 <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
               </svg>
             </a>
-            <button id="btn-hero-open-resume" type="button" class="btn-icon-glass" title="Resume" data-i18n-title="navResume">
+            <button id="btn-hero-open-resume" type="button" class="btn-icon-glass !w-[38px] !h-[38px]" title="Resume" data-i18n-title="navResume">
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
                 <polyline points="14 2 14 8 20 8"></polyline>
@@ -996,7 +1003,7 @@
         </div>
 
         <!-- Right Visual Portrait Stage + 3 Floating Glass Stats + Code Badge -->
-        <div class="lg:col-span-6 relative flex flex-col items-center justify-center py-4 sm:py-6">
+        <div class="lg:col-span-6 relative flex flex-col items-center justify-center py-1 sm:py-2">
           <div class="relative w-full max-w-[540px] flex flex-col sm:flex-row items-center justify-center gap-4">
             <!-- Luminous Cyan Portrait Ring -->
             <div class="relative flex flex-col items-center">
@@ -1074,15 +1081,15 @@
                 </div>
               </div>
 
-              <div class="bento-subcard p-3 flex items-center gap-3">
+              <a id="about-meta-website-link" href="#beranda" target="_blank" rel="noopener noreferrer" class="bento-subcard p-3 flex items-center gap-3 no-underline">
                 <span class="w-8 h-8 rounded-lg flex items-center justify-center shrink-0 text-cyan-accent" style="background: var(--cyan-soft);">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
                 </span>
                 <div class="min-w-0">
-                  <p class="text-[10.5px] font-bold uppercase tracking-wider text-soft" data-i18n="metaLocation">Lokasi</p>
-                  <p id="about-meta-location" class="text-xs sm:text-[13px] font-bold text-main truncate">-</p>
+                  <p class="text-[10.5px] font-bold uppercase tracking-wider text-soft" data-i18n="metaWebsite">Website</p>
+                  <p id="about-meta-website" class="text-xs sm:text-[13px] font-bold text-main truncate">-</p>
                 </div>
-              </div>
+              </a>
 
               <div class="bento-subcard p-3 flex items-center gap-3">
                 <span class="w-8 h-8 rounded-lg flex items-center justify-center shrink-0 text-cyan-accent" style="background: var(--cyan-soft);">
@@ -1574,15 +1581,15 @@
               </div>
             </a>
 
-            <div class="bento-subcard p-3.5 flex items-center gap-3">
+            <a id="pf-contact-website-link" href="#beranda" target="_blank" rel="noopener noreferrer" class="bento-subcard p-3.5 flex items-center gap-3 no-underline">
               <span class="w-9 h-9 rounded-lg flex items-center justify-center shrink-0 text-cyan-accent" style="background: var(--cyan-soft);">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
               </span>
               <div class="min-w-0">
-                <p class="text-[10.5px] font-bold uppercase tracking-wider text-soft" data-i18n="metaLocation">Lokasi</p>
-                <p id="pf-contact-location" class="text-xs sm:text-[13px] font-bold text-main truncate">-</p>
+                <p class="text-[10.5px] font-bold uppercase tracking-wider text-soft" data-i18n="metaWebsite">Website</p>
+                <p id="pf-contact-website" class="text-xs sm:text-[13px] font-bold text-main truncate">-</p>
               </div>
-            </div>
+            </a>
 
             <div class="bento-subcard p-3.5 flex items-center gap-3">
               <span class="w-9 h-9 rounded-lg flex items-center justify-center shrink-0" style="background: var(--emerald-soft);">
@@ -2152,6 +2159,7 @@
           "aboutTitle": "Tentang Saya",
           "metaName": "Nama",
           "metaLocation": "Lokasi",
+          "metaWebsite": "Website",
           "metaAvailability": "Ketersediaan",
           "btnViewResume": "Lihat Resume (Education & Experience)",
           "expertiseTitle": "Keahlian Utama",
@@ -2321,6 +2329,7 @@
           "aboutTitle": "About Me",
           "metaName": "Name",
           "metaLocation": "Location",
+          "metaWebsite": "Website",
           "metaAvailability": "Availability",
           "btnViewResume": "View Resume (Education & Experience)",
           "expertiseTitle": "My Expertise",
@@ -2490,6 +2499,7 @@
           "aboutTitle": "关于我",
           "metaName": "姓名",
           "metaLocation": "所在地",
+          "metaWebsite": "网站",
           "metaAvailability": "档期状态",
           "btnViewResume": "查看完整履历（教育与工作经历）",
           "expertiseTitle": "核心技能",
@@ -2659,6 +2669,7 @@
           "aboutTitle": "プロフィール",
           "metaName": "氏名",
           "metaLocation": "拠点",
+          "metaWebsite": "ウェブサイト",
           "metaAvailability": "対応状況",
           "btnViewResume": "経歴を見る（学歴・職歴）",
           "expertiseTitle": "専門スキル",
@@ -2828,6 +2839,7 @@
           "aboutTitle": "Về Tôi",
           "metaName": "Họ tên",
           "metaLocation": "Địa điểm",
+          "metaWebsite": "Website",
           "metaAvailability": "Trạng thái",
           "btnViewResume": "Xem Lý Lịch (Học vấn & Kinh nghiệm)",
           "expertiseTitle": "Chuyên Môn Chính",
@@ -2997,6 +3009,7 @@
           "aboutTitle": "개발자 소개",
           "metaName": "이름",
           "metaLocation": "위치",
+          "metaWebsite": "웹사이트",
           "metaAvailability": "진행 가능 여부",
           "btnViewResume": "전체 이력 보기 (학력 및 경력)",
           "expertiseTitle": "핵심 기술 역량",
@@ -3730,10 +3743,15 @@
         var data = STATE.portfolioData || {};
         var profil = data.profil || {};
 
+        var webDisplay = profil.kontak_website || 'irawanlabs.vercel.app';
+        var webHref = /^https?:\/\//i.test(webDisplay) ? webDisplay : ('https://' + webDisplay);
+
         setText('pf-about-heading', profil.about_judul || '-');
         setText('pf-about-desc', profil.about_deskripsi || '-');
         setText('about-meta-name', profil.nama_lengkap || STATE.pengaturan.nama_brand || '-');
-        setText('about-meta-location', profil.lokasi || 'Indonesia • Remote Global');
+        setText('about-meta-website', webDisplay.replace(/^https?:\/\//i, ''));
+        var aboutWebLink = byId('about-meta-website-link');
+        if (aboutWebLink) aboutWebLink.setAttribute('href', webHref);
         setText('about-meta-email', profil.kontak_email || '-');
         setText('about-meta-avail', profil.ketersediaan || 'Open for Projects');
 
@@ -4572,17 +4590,18 @@
         var phoneDisp = profil.kontak_telepon || cfg.nomor_wa || '';
         var waDigits = normalizeWaDigits(cfg.nomor_wa || profil.kontak_telepon || '');
         var waUrl = waDigits ? ('https://wa.me/' + waDigits) : '#cek-harga';
-        var webRaw = profil.kontak_website || '';
+        var webRaw = profil.kontak_website || 'irawanlabs.vercel.app';
         var webUrl = webRaw ? (/^https?:\/\//i.test(webRaw) ? webRaw : 'https://' + webRaw) : '#beranda';
 
         setText('pf-contact-intro', profil.kontak_intro || '');
         setText('pf-contact-email', email || '-');
         setText('pf-contact-phone', phoneDisp || '-');
-        setText('pf-contact-location', profil.lokasi || 'Indonesia • Remote Global');
+        setText('pf-contact-website', webRaw.replace(/^https?:\/\//i, '') || '-');
         setText('pf-contact-avail', profil.ketersediaan || 'Open for Projects');
 
         var emailLink = byId('pf-contact-email-link');
         var phoneLink = byId('pf-contact-phone-link');
+        var webLink = byId('pf-contact-website-link');
         var directWa = byId('btn-contact-direct-wa');
         var heroWa = byId('hero-icon-wa');
         var heroEmail = byId('hero-icon-email');
@@ -4591,6 +4610,7 @@
         if (emailLink) emailLink.setAttribute('href', email ? 'mailto:' + email : '#kontak');
         if (heroEmail) heroEmail.setAttribute('href', email ? 'mailto:' + email : '#kontak');
         if (phoneLink) phoneLink.setAttribute('href', waUrl);
+        if (webLink) webLink.setAttribute('href', webUrl);
         if (directWa) directWa.setAttribute('href', waUrl);
         if (heroWa) heroWa.setAttribute('href', waUrl);
         if (heroWeb) heroWeb.setAttribute('href', webUrl);
