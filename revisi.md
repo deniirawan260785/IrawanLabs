@@ -1,1 +1,3 @@
-<!-- Tidak ada revisi tertunda. Seluruh perubahan v1.2.4 telah diterapkan, diverifikasi, dan disinkronkan ke Zona Bawah prd.md. -->
+# revisi.md
+
+*Tidak ada rencana revisi aktif saat ini (seluruh perubahan `v2.0.0` telah diimplementasikan dan disinkronkan ke `prd.md`).*

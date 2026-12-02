@@ -191,7 +191,7 @@ function setupDatabase() {
 }
 
 /**
- * Definisi skema 9 tab Google Sheets (5 Layanan + 4 Portfolio, tanpa underscore pada nama tab)
+ * Definisi skema 11 tab Google Sheets (5 Layanan + 6 Portfolio, tanpa underscore pada nama tab)
  * beserta data contoh awal yang realistis.
  */
 function getDatabaseSchemas_() {
@@ -459,7 +459,10 @@ function getDatabaseSchemas_() {
         ['kontak_email', 'irawanlabs@example.com', 'Alamat email kontak profesional.'],
         ['kontak_telepon', '+62 812-3456-7890', 'Nomor telepon atau WhatsApp kontak.'],
         ['kontak_website', 'irawanlabs.id', 'Tautan website atau profil bisnis.'],
-        ['kontak_penutup', 'TERIMA KASIH TELAH BERKUNJUNG!', 'Kalimat penutup bagian Contact.']
+        ['kontak_penutup', 'TERIMA KASIH TELAH BERKUNJUNG!', 'Kalimat penutup bagian Contact.'],
+        ['lokasi', 'Indonesia • Remote Global', 'Lokasi domisili atau jangkauan layanan pada About Me & Contact.'],
+        ['ketersediaan', 'Terbuka untuk Proyek Baru', 'Status ketersediaan proyek pada About Me & Contact.'],
+        ['badge_kode', 'Clean Code • Scalable Solutions • 100% Sesuai SOP', 'Lencana keunggulan di bawah foto profil Hero.']
       ]
     },
     {
@@ -638,6 +641,88 @@ function getDatabaseSchemas_() {
           5,
           '',
           4
+        ]
+      ]
+    },
+    {
+      name: 'PortfolioSkill',
+      headers: [
+        'id',
+        'nama_skill',
+        'persentase',
+        'urutan'
+      ],
+      columnWidths: [145, 290, 110, 80],
+      currencyColumns: [],
+      seedRows: [
+        ['SKL-202612-001', 'Google Apps Script & Web Apps', 96, 1],
+        ['SKL-202612-002', 'HTML5 / CSS3 / Tailwind / Modern UI', 94, 2],
+        ['SKL-202612-003', 'Google Sheets Relational DB & Automation', 95, 3],
+        ['SKL-202612-004', 'JavaScript (ES5/ES6) & REST / Webhook API', 92, 4],
+        ['SKL-202612-005', 'Executive Dashboard & PDF Document Engine', 93, 5],
+        ['SKL-202612-006', 'Role Access Control, Audit Log & NDA Security', 90, 6]
+      ]
+    },
+    {
+      name: 'PortfolioProses',
+      headers: [
+        'id',
+        'nomor',
+        'judul',
+        'deskripsi',
+        'ikon_key',
+        'urutan'
+      ],
+      columnWidths: [145, 80, 180, 360, 110, 80],
+      currencyColumns: [],
+      seedRows: [
+        [
+          'PRC-202612-001',
+          '01',
+          'Discover',
+          'Memahami alur kerja SOP, kendala spreadsheet lama, dan target efisiensi bisnis Anda.',
+          'search',
+          1
+        ],
+        [
+          'PRC-202612-002',
+          '02',
+          'Plan',
+          'Menyusun arsitektur database Google Sheets, hak akses peran, serta estimasi SLA yang transparan.',
+          'clipboard',
+          2
+        ],
+        [
+          'PRC-202612-003',
+          '03',
+          'Design',
+          'Merancang antarmuka web modern yang intuitif, rapi di perangkat seluler, dan minim kesalahan input.',
+          'pen',
+          3
+        ],
+        [
+          'PRC-202612-004',
+          '04',
+          'Develop',
+          'Membangun kode aplikasi bersih, kalkulasi anti-selisih, PDF instan, serta integrasi notifikasi WhatsApp.',
+          'code',
+          4
+        ],
+        [
+          'PRC-202612-005',
+          '05',
+          'Test',
+          'Uji coba menyeluruh bersama tim Anda untuk memastikan kecepatan, keamanan, dan kesesuaian SOP.',
+          'shield',
+          5
+        ],
+        [
+          'PRC-202612-006',
+          '06',
+          'Deploy',
+          'Serah terima penuh 100% kepemilikan aset, pelatihan singkat tim, dan dukungan garansi perbaikan bug.',
+          'rocket',
+          6
         ]
       ]
     }

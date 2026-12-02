@@ -1,14 +1,15 @@
 /**
  * ============================================================================
- * IRAWAN LABS — BACKEND CONTROLLER GOOGLE APPS SCRIPT (Code.gs) v1.1.0
+ * IRAWAN LABS — BACKEND CONTROLLER GOOGLE APPS SCRIPT (Code.gs) v2.0.0
  * ============================================================================
  * Arsitektur:
  * - Index-Based Column Mapping (kebal terhadap perubahan teks label header).
  * - Multi-Bahasa 6 Negara (ID, EN, ZH-CN, JA, VI, KO) via Batch LanguageApp.translate().
  * - Server-Side CacheService terpisah per bahasa (durasi 6 jam / 21.600 detik).
- * - Backend Search, Filter & Pagination (queryStudiKasus) mendukung multi-bahasa.
+ * - Backend Search, Filter & Pagination (queryStudiKasus & queryPortfolioKarya).
  * - Auto-Log Prospek dengan Sequential Unique ID (EST-YYYYMM-XXX) + LockService.
- * - Sanitasi input ketat & kalkulasi ulang harga/SLA di sisi server.
+ * - Admin Portfolio CRUD (Profil, Resume, Karya, Testimoni, Skill, Proses) + Hybrid Upload.
+ * - CORS-Friendly JSON API (doPost) dengan Strict Allowlist 21 aksi untuk Vercel frontend.
  */
 
 var SHEET_NAMES = {
@@ -20,7 +21,9 @@ var SHEET_NAMES = {
   P_PROFIL: 'PortfolioProfil',
   P_RESUME: 'PortfolioResume',
   P_KARYA: 'PortfolioKarya',
-  P_TESTI: 'PortfolioTestimoni'
+  P_TESTI: 'PortfolioTestimoni',
+  P_SKILL: 'PortfolioSkill',
+  P_PROSES: 'PortfolioProses'
 };
 
 // Konstanta pemetaan indeks kolom 0-based (Index-Based Mapping)
@@ -107,6 +110,22 @@ var COL_P_TESTI = {
   URUTAN: 6            // Kolom G
 };
 
+var COL_P_SKILL = {
+  ID: 0,               // Kolom A
+  NAMA: 1,             // Kolom B
+  PERSENTASE: 2,       // Kolom C (1-100)
+  URUTAN: 3            // Kolom D
+};
+
+var COL_P_PROSES = {
+  ID: 0,               // Kolom A
+  NOMOR: 1,            // Kolom B ('01'..'06')
+  JUDUL: 2,            // Kolom C
+  DESKRIPSI: 3,        // Kolom D
+  IKON_KEY: 4,         // Kolom E
+  URUTAN: 5            // Kolom F
+};
+
 var SUPPORTED_LANGS = {
   id: { code: 'id', translateTo: 'id', label: 'Bahasa Indonesia', allCategory: 'Semua' },
   en: { code: 'en', translateTo: 'en', label: 'English', allCategory: 'All' },
@@ -117,7 +136,7 @@ var SUPPORTED_LANGS = {
 };
 
 var CACHE_KEY_PREFIX = 'IRAWAN_LABS_DATA_V3_';
-var CACHE_KEY_PORTFOLIO_PREFIX = 'IRAWAN_LABS_PORTFOLIO_V1_';
+var CACHE_KEY_PORTFOLIO_PREFIX = 'IRAWAN_LABS_PORTFOLIO_V2_';
 var CACHE_KEY_MAIN = CACHE_KEY_PREFIX + 'id';
 var CACHE_TTL_SECONDS = 21600; // 6 jam (6 * 60 * 60)
 var ADMIN_SESSION_PREFIX = 'IRAWAN_ADMIN_SESS_';
@@ -131,13 +150,13 @@ var PORTFOLIO_MEDIA_FOLDER_NAME = 'IrawanLabsPortfolioMedia';
 function doGet(e) {
   if (e && e.parameter && String(e.parameter.ping || '') === '1') {
     return ContentService
-      .createTextOutput(JSON.stringify({ ok: true, service: 'Irawan Labs API', version: '1.2.2' }))
+      .createTextOutput(JSON.stringify({ ok: true, service: 'Irawan Labs API', version: '2.0.0' }))
       .setMimeType(ContentService.MimeType.JSON);
   }
   var template = HtmlService.createTemplateFromFile('Index');
   var output = template.evaluate();
   output
-    .setTitle('Irawan Labs — Aplikasi Web Operasional Kustom')
+    .setTitle('Irawan Labs — Web Apps Developer')
     .addMetaTag('viewport', 'width=device-width, initial-scale=1')
     .setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL);
   return output;
@@ -172,6 +191,10 @@ function doPost(e) {
       deletePortfolioWorkItem: function (a) { return deletePortfolioWorkItem(a[0], a[1]); },
       savePortfolioTestimonialItem: function (a) { return savePortfolioTestimonialItem(a[0], a[1]); },
       deletePortfolioTestimonialItem: function (a) { return deletePortfolioTestimonialItem(a[0], a[1]); },
+      savePortfolioSkillItem: function (a) { return savePortfolioSkillItem(a[0], a[1]); },
+      deletePortfolioSkillItem: function (a) { return deletePortfolioSkillItem(a[0], a[1]); },
+      savePortfolioProcessItem: function (a) { return savePortfolioProcessItem(a[0], a[1]); },
+      deletePortfolioProcessItem: function (a) { return deletePortfolioProcessItem(a[0], a[1]); },
       uploadPortfolioImage: function (a) { return uploadPortfolioImage(a[0], a[1]); }
     };
 
@@ -204,6 +227,7 @@ function clearAppCache() {
     for (var i = 0; i < langKeys.length; i++) {
       keys.push(CACHE_KEY_PREFIX + langKeys[i]);
       keys.push(CACHE_KEY_PORTFOLIO_PREFIX + langKeys[i]);
+      keys.push('IRAWAN_LABS_PORTFOLIO_V1_' + langKeys[i]);
       keys.push('IRAWAN_LABS_DATA_V2_' + langKeys[i]);
     }
     if (typeof cache.removeAll === 'function') {
@@ -226,6 +250,7 @@ function clearPortfolioCache_() {
     var langKeys = Object.keys(SUPPORTED_LANGS);
     for (var i = 0; i < langKeys.length; i++) {
       keys.push(CACHE_KEY_PORTFOLIO_PREFIX + langKeys[i]);
+      keys.push('IRAWAN_LABS_PORTFOLIO_V1_' + langKeys[i]);
     }
     if (typeof cache.removeAll === 'function') {
       cache.removeAll(keys);
@@ -1251,6 +1276,7 @@ function getPortfolioData(forceRefresh, lang) {
       lang: langCode,
       fromCache: dataset.fromCache,
       fetchedAt: dataset.fetchedAt,
+      needsPortfolioUpgrade: dataset.needsPortfolioUpgrade === true,
       profil: dataset.profil,
       resume: dataset.resume,
       karya: initialWorks,
@@ -1261,7 +1287,9 @@ function getPortfolioData(forceRefresh, lang) {
         limit: pageLimit,
         hasMore: dataset.karya.length > pageLimit
       },
-      testimoni: dataset.testimoni
+      testimoni: dataset.testimoni,
+      skills: dataset.skills || [],
+      proses: dataset.proses || []
     };
   } catch (err) {
     return {
@@ -1450,7 +1478,7 @@ function savePortfolioProfile(token, profileObj) {
 
     var allowedKeys = [
       'sapaan', 'nama_lengkap', 'jabatan', 'bio_singkat', 'foto_profil_url',
-      'about_judul', 'about_deskripsi',
+      'about_judul', 'about_deskripsi', 'lokasi', 'ketersediaan', 'badge_kode',
       'stat1_angka', 'stat1_label', 'stat2_angka', 'stat2_label',
       'stat3_angka', 'stat3_label', 'stat4_angka', 'stat4_label',
       'layanan1_judul', 'layanan1_desc', 'layanan1_ikon',
@@ -1694,6 +1722,143 @@ function savePortfolioTestimonialItem(token, item) {
 
 function deletePortfolioTestimonialItem(token, id) {
   return deleteRowByIdProtected_(token, SHEET_NAMES.P_TESTI, COL_P_TESTI.ID, id, 'Testimoni berhasil dihapus.');
+}
+
+/**
+ * Admin CRUD: Tambah / Edit item PortfolioSkill (My Expertise progress bar %).
+ */
+function savePortfolioSkillItem(token, item) {
+  var auth = checkAdminToken_(token, true);
+  if (!auth.ok) return { ok: false, unauthorized: true, message: auth.message };
+
+  var lock = LockService.getScriptLock();
+  var locked = false;
+  try {
+    var payload = item || {};
+    var nama = sanitizeTextInput_(payload.nama || '', 120);
+    var persentase = parseInt(payload.persentase, 10);
+    if (isNaN(persentase) || persentase < 1) persentase = 80;
+    if (persentase > 100) persentase = 100;
+    var urutan = parseInt(payload.urutan, 10);
+    if (isNaN(urutan) || urutan < 1) urutan = 99;
+
+    if (!nama) {
+      return { ok: false, message: 'Nama keahlian wajib diisi.' };
+    }
+
+    lock.waitLock(15000);
+    locked = true;
+
+    var ss = SpreadsheetApp.getActiveSpreadsheet();
+    var sheet = ss ? ss.getSheetByName(SHEET_NAMES.P_SKILL) : null;
+    if (!sheet) {
+      return {
+        ok: false,
+        needsSetup: true,
+        message: 'Tab PortfolioSkill belum tersedia. Jalankan menu Google Sheets "Irawan Labs Admin > 1. Inisialisasi / Migrasi Aman Database".'
+      };
+    }
+
+    var id = String(payload.id || '').trim();
+    var existingRow = id ? findRowIndexById_(sheet, COL_P_SKILL.ID, id) : -1;
+
+    if (existingRow === -1) {
+      var tz = Session.getScriptTimeZone() || 'Asia/Jakarta';
+      id = generateNextSequentialId_(sheet, COL_P_SKILL.ID, 'SKL', new Date(), tz);
+      existingRow = sheet.getLastRow() + 1;
+    }
+
+    var rowValues = [
+      id,
+      guardSpreadsheetFormula_(nama),
+      persentase,
+      urutan
+    ];
+    sheet.getRange(existingRow, 1, 1, rowValues.length).setValues([rowValues]);
+
+    clearPortfolioCache_();
+    return { ok: true, id: id, message: 'Keahlian (My Expertise) berhasil disimpan.' };
+  } catch (err) {
+    return { ok: false, message: 'Gagal menyimpan keahlian: ' + err.message };
+  } finally {
+    if (locked) lock.releaseLock();
+  }
+}
+
+function deletePortfolioSkillItem(token, id) {
+  return deleteRowByIdProtected_(token, SHEET_NAMES.P_SKILL, COL_P_SKILL.ID, id, 'Item keahlian berhasil dihapus.');
+}
+
+/**
+ * Admin CRUD: Tambah / Edit item PortfolioProses (My Work Process 01-06).
+ */
+function savePortfolioProcessItem(token, item) {
+  var auth = checkAdminToken_(token, true);
+  if (!auth.ok) return { ok: false, unauthorized: true, message: auth.message };
+
+  var lock = LockService.getScriptLock();
+  var locked = false;
+  try {
+    var payload = item || {};
+    var nomor = sanitizeTextInput_(payload.nomor || '', 12);
+    var judul = sanitizeTextInput_(payload.judul || '', 90);
+    var deskripsi = sanitizeTextInput_(payload.deskripsi || '', 450);
+    var allowedIcons = { search: true, clipboard: true, pen: true, code: true, shield: true, rocket: true, layers: true, zap: true };
+    var rawIcon = String(payload.ikonKey || 'code').trim().toLowerCase();
+    var ikonKey = allowedIcons[rawIcon] ? rawIcon : 'code';
+    var urutan = parseInt(payload.urutan, 10);
+    if (isNaN(urutan) || urutan < 1) urutan = 99;
+
+    if (!judul) {
+      return { ok: false, message: 'Judul langkah proses kerja wajib diisi.' };
+    }
+    if (!nomor) {
+      nomor = urutan < 10 ? ('0' + urutan) : String(urutan);
+    }
+
+    lock.waitLock(15000);
+    locked = true;
+
+    var ss = SpreadsheetApp.getActiveSpreadsheet();
+    var sheet = ss ? ss.getSheetByName(SHEET_NAMES.P_PROSES) : null;
+    if (!sheet) {
+      return {
+        ok: false,
+        needsSetup: true,
+        message: 'Tab PortfolioProses belum tersedia. Jalankan menu Google Sheets "Irawan Labs Admin > 1. Inisialisasi / Migrasi Aman Database".'
+      };
+    }
+
+    var id = String(payload.id || '').trim();
+    var existingRow = id ? findRowIndexById_(sheet, COL_P_PROSES.ID, id) : -1;
+
+    if (existingRow === -1) {
+      var tz = Session.getScriptTimeZone() || 'Asia/Jakarta';
+      id = generateNextSequentialId_(sheet, COL_P_PROSES.ID, 'PRC', new Date(), tz);
+      existingRow = sheet.getLastRow() + 1;
+    }
+
+    var rowValues = [
+      id,
+      guardSpreadsheetFormula_(nomor),
+      guardSpreadsheetFormula_(judul),
+      guardSpreadsheetFormula_(deskripsi),
+      ikonKey,
+      urutan
+    ];
+    sheet.getRange(existingRow, 1, 1, rowValues.length).setValues([rowValues]);
+
+    clearPortfolioCache_();
+    return { ok: true, id: id, message: 'Langkah proses kerja berhasil disimpan.' };
+  } catch (err) {
+    return { ok: false, message: 'Gagal menyimpan proses kerja: ' + err.message };
+  } finally {
+    if (locked) lock.releaseLock();
+  }
+}
+
+function deletePortfolioProcessItem(token, id) {
+  return deleteRowByIdProtected_(token, SHEET_NAMES.P_PROSES, COL_P_PROSES.ID, id, 'Langkah proses kerja berhasil dihapus.');
 }
 
 /**
@@ -1997,6 +2162,11 @@ function readBasePortfolioFromSheets_() {
   var resumeList = readPortfolioResumeRows_(resumeSheet);
   var karyaRes = readPortfolioKaryaRows_(karyaSheet);
   var testiList = readPortfolioTestimoniRows_(testiSheet);
+  var skillSheet = ss.getSheetByName(SHEET_NAMES.P_SKILL);
+  var prosesSheet = ss.getSheetByName(SHEET_NAMES.P_PROSES);
+  var skillList = skillSheet ? readPortfolioSkillRows_(skillSheet) : [];
+  var prosesList = prosesSheet ? readPortfolioProcessRows_(prosesSheet) : [];
+  var needsPortfolioUpgrade = !skillSheet || !prosesSheet;
 
   var tz = Session.getScriptTimeZone() || 'Asia/Jakarta';
   return {
@@ -2004,11 +2174,14 @@ function readBasePortfolioFromSheets_() {
     lang: 'id',
     fromCache: false,
     fetchedAt: Utilities.formatDate(new Date(), tz, 'dd MMM yyyy, HH:mm') + ' WIB',
+    needsPortfolioUpgrade: needsPortfolioUpgrade,
     profil: profilMap,
     resume: resumeList,
     karya: karyaRes.items,
     kategoriKarya: karyaRes.categories,
-    testimoni: testiList
+    testimoni: testiList,
+    skills: skillList,
+    proses: prosesList
   };
 }
 
@@ -2098,10 +2271,62 @@ function readPortfolioTestimoniRows_(sheet) {
   return items;
 }
 
+function readPortfolioSkillRows_(sheet) {
+  var lastRow = sheet.getLastRow();
+  if (lastRow <= 1) return [];
+  var vals = sheet.getRange(2, 1, lastRow - 1, Math.max(sheet.getLastColumn(), 4)).getValues();
+  var items = [];
+  for (var i = 0; i < vals.length; i++) {
+    var row = vals[i];
+    var id = String(row[COL_P_SKILL.ID] || '').trim();
+    var nama = String(row[COL_P_SKILL.NAMA] || '').trim();
+    if (!id || !nama) continue;
+    var pct = parseInt(row[COL_P_SKILL.PERSENTASE], 10);
+    if (isNaN(pct) || pct < 1) pct = 80;
+    if (pct > 100) pct = 100;
+    items.push({
+      id: id,
+      nama: nama,
+      persentase: pct,
+      urutan: parseNumberSafe_(row[COL_P_SKILL.URUTAN]) || 99
+    });
+  }
+  items.sort(function (a, b) { return a.urutan - b.urutan; });
+  return items;
+}
+
+function readPortfolioProcessRows_(sheet) {
+  var lastRow = sheet.getLastRow();
+  if (lastRow <= 1) return [];
+  var vals = sheet.getRange(2, 1, lastRow - 1, Math.max(sheet.getLastColumn(), 6)).getValues();
+  var items = [];
+  for (var i = 0; i < vals.length; i++) {
+    var row = vals[i];
+    var id = String(row[COL_P_PROSES.ID] || '').trim();
+    var judul = String(row[COL_P_PROSES.JUDUL] || '').trim();
+    if (!id || !judul) continue;
+    var ur = parseNumberSafe_(row[COL_P_PROSES.URUTAN]) || (i + 1);
+    var nomor = String(row[COL_P_PROSES.NOMOR] || '').trim();
+    if (!nomor) nomor = ur < 10 ? ('0' + ur) : String(ur);
+    items.push({
+      id: id,
+      nomor: nomor,
+      judul: judul,
+      deskripsi: String(row[COL_P_PROSES.DESKRIPSI] || '').trim(),
+      ikonKey: String(row[COL_P_PROSES.IKON_KEY] || 'code').trim().toLowerCase() || 'code',
+      urutan: ur
+    });
+  }
+  items.sort(function (a, b) { return a.urutan - b.urutan; });
+  return items;
+}
+
 function translatePortfolioBatch_(baseDataset, langCode) {
   var cloned = JSON.parse(JSON.stringify(baseDataset));
   cloned.lang = langCode;
   cloned.fromCache = false;
+  cloned.skills = Array.isArray(cloned.skills) ? cloned.skills : [];
+  cloned.proses = Array.isArray(cloned.proses) ? cloned.proses : [];
   if (cloned.fetchedAt) {
     cloned.fetchedAt = String(cloned.fetchedAt).replace(/\s+WIB$/, ' GMT+7');
   }
@@ -2119,6 +2344,7 @@ function translatePortfolioBatch_(baseDataset, langCode) {
   // 1. Profil keys yang boleh diterjemahkan (JANGAN terjemahkan nama_lengkap, url, email, telepon, website, angka statistik)
   var profilKeys = [
     'sapaan', 'jabatan', 'bio_singkat', 'about_judul', 'about_deskripsi',
+    'lokasi', 'ketersediaan', 'badge_kode',
     'stat1_label', 'stat2_label', 'stat3_label', 'stat4_label',
     'layanan1_judul', 'layanan1_desc', 'layanan2_judul', 'layanan2_desc', 'layanan3_judul', 'layanan3_desc',
     'kontak_intro', 'kontak_penutup'
@@ -2161,6 +2387,21 @@ function translatePortfolioBatch_(baseDataset, langCode) {
       pushEntry(cloned.testimoni[idx].jabatan, function (tr) { cloned.testimoni[idx].jabatan = tr; });
       pushEntry(cloned.testimoni[idx].kutipan, function (tr) { cloned.testimoni[idx].kutipan = tr; });
     })(t);
+  }
+
+  // 5. Skills (My Expertise)
+  for (var sk = 0; sk < cloned.skills.length; sk++) {
+    (function (idx) {
+      pushEntry(cloned.skills[idx].nama, function (tr) { cloned.skills[idx].nama = tr; });
+    })(sk);
+  }
+
+  // 6. Proses Kerja (My Work Process 01-06)
+  for (var pr = 0; pr < cloned.proses.length; pr++) {
+    (function (idx) {
+      pushEntry(cloned.proses[idx].judul, function (tr) { cloned.proses[idx].judul = tr; });
+      pushEntry(cloned.proses[idx].deskripsi, function (tr) { cloned.proses[idx].deskripsi = tr; });
+    })(pr);
   }
 
   try {
