@@ -657,24 +657,65 @@
       animation: fadeUp 0.28s ease-out forwards;
     }
 
-    /* Testimonial dot */
-    .testi-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 999px;
-      background: var(--text-soft);
-      opacity: 0.45;
-      border: 0;
-      padding: 0;
-      cursor: pointer;
-      transition: width 0.2s ease, background-color 0.2s ease, opacity 0.2s ease;
+    /* Infinite Client Testimonial Marquee (Opsi 3B: Full-Width Horizontal Slider) */
+    @keyframes irawanTestiMarquee {
+      0% { transform: translate3d(0, 0, 0); }
+      100% { transform: translate3d(-50%, 0, 0); }
     }
 
-    .testi-dot.is-active {
-      width: 24px;
-      background: var(--cyan);
-      opacity: 1;
-      box-shadow: 0 0 10px var(--cyan);
+    .testi-marquee-viewport {
+      position: relative;
+      overflow: hidden;
+      width: 100%;
+      padding: 6px 0;
+      -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 7%, #000 93%, transparent 100%);
+      mask-image: linear-gradient(to right, transparent 0%, #000 7%, #000 93%, transparent 100%);
+    }
+
+    .testi-marquee-track {
+      display: flex;
+      align-items: stretch;
+      width: max-content;
+      will-change: transform;
+      animation: irawanTestiMarquee var(--marquee-dur, 36s) linear infinite;
+    }
+
+    .testi-marquee-viewport:hover .testi-marquee-track,
+    .testi-marquee-viewport:focus-within .testi-marquee-track {
+      animation-play-state: paused;
+    }
+
+    .testi-marquee-half {
+      display: flex;
+      align-items: stretch;
+      flex-shrink: 0;
+    }
+
+    .testi-marquee-card {
+      width: 275px;
+      margin-right: 16px;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    @media (min-width: 640px) {
+      .testi-marquee-card {
+        width: 335px;
+        margin-right: 18px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .testi-marquee-viewport {
+        overflow-x: auto;
+        -webkit-mask-image: none;
+        mask-image: none;
+      }
+      .testi-marquee-track {
+        animation: none;
+      }
     }
 
     /* Line clamp */
@@ -728,10 +769,10 @@
   <!-- STICKY TOP NAVBAR (MIDNIGHT NAVY GLASS)                                -->
   <!-- ====================================================================== -->
   <header id="top-navbar" class="top-navbar">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-[58px] flex items-center justify-between gap-3">
+    <div class="max-w-7xl mx-auto px-2.5 sm:px-6 lg:px-8 h-[58px] flex items-center justify-between gap-1.5 sm:gap-3">
       <!-- Left: Official Logo "iL" + Brand Name -->
-      <a href="#beranda" class="flex items-center gap-2.5 no-underline shrink-0 group">
-        <span class="w-10 h-10 rounded-full p-[2px] flex items-center justify-center shrink-0"
+      <a href="#beranda" class="flex items-center gap-2 sm:gap-2.5 no-underline min-w-0 group">
+        <span class="w-8 h-8 sm:w-10 sm:h-10 rounded-full p-[2px] flex items-center justify-center shrink-0"
           style="background: linear-gradient(135deg, #22D3EE, #0284C7); box-shadow: 0 0 18px rgba(34, 211, 238, 0.35);">
           <span class="w-full h-full rounded-full overflow-hidden flex items-center justify-center" style="background-color:#08192D;">
             <img
@@ -743,11 +784,11 @@
             >
           </span>
         </span>
-        <div class="leading-tight">
-          <span id="nav-brand-name" class="block text-[15px] font-extrabold tracking-tight text-main">
-            <span class="inline-block w-24 h-4 cyber-skeleton align-middle"></span>
+        <div class="leading-tight min-w-0">
+          <span id="nav-brand-name" class="block text-[13px] sm:text-[15px] font-extrabold tracking-tight text-main truncate">
+            <span class="inline-block w-20 sm:w-24 h-4 cyber-skeleton align-middle"></span>
           </span>
-          <span class="block text-[10.5px] font-bold tracking-wide text-cyan-accent" data-i18n="brandSubtitle">Web Apps Developer</span>
+          <span class="block text-[9.5px] sm:text-[10.5px] font-bold tracking-wide text-cyan-accent truncate" data-i18n="brandSubtitle">Web Apps Developer</span>
         </div>
       </a>
 
@@ -764,10 +805,10 @@
       </nav>
 
       <!-- Right: Admin Edit, Language, Theme, Refresh, Mobile Toggle -->
-      <div class="flex items-center gap-2 shrink-0">
+      <div class="flex items-center gap-1 sm:gap-2 shrink-0">
         <!-- Admin Edit Login Button -->
         <button id="btn-pf-admin-login" type="button"
-          class="btn-glass !min-h-[38px] !py-1.5 !px-3 text-xs !rounded-[10px]"
+          class="btn-glass !w-8 !h-8 !min-h-0 !p-0 sm:!w-auto sm:!min-h-[38px] sm:!py-1.5 sm:!px-3 text-xs !rounded-[10px]"
           style="border-color: rgba(34, 211, 238, 0.36);">
           <svg class="text-cyan-accent shrink-0" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
@@ -777,14 +818,14 @@
         </button>
 
         <!-- Admin Active Session Bar -->
-        <div id="pf-admin-session-bar" class="hidden items-center gap-1.5">
+        <div id="pf-admin-session-bar" class="hidden items-center gap-1 sm:gap-1.5">
           <span id="pf-admin-user-label"
             class="hidden md:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-[11px] font-extrabold"
             style="background: var(--emerald-soft); border: 1px solid var(--emerald-border); color: var(--emerald);">
             Admin
           </span>
           <button id="btn-pf-admin-logout" type="button"
-            class="btn-admin-chip btn-admin-danger !py-2 !px-2.5 text-[11px]">
+            class="btn-admin-chip btn-admin-danger !h-8 !px-2 sm:!h-auto sm:!py-2 sm:!px-2.5 text-[11px]">
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
               <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
               <polyline points="16 17 21 12 16 7"></polyline>
@@ -798,14 +839,14 @@
         <div class="relative">
           <button id="btn-lang-menu" type="button" aria-haspopup="true" aria-expanded="false"
             title="Pilih Bahasa" data-i18n-title="titleLang"
-            class="btn-glass !min-h-[38px] !py-1.5 !px-2.5 text-xs !rounded-[10px]">
-            <svg class="text-cyan-accent" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            class="btn-glass !min-h-[32px] sm:!min-h-[38px] !py-1 !px-1.5 sm:!py-1.5 sm:!px-2.5 text-[11px] sm:text-xs !gap-1 sm:!gap-2 !rounded-[10px]">
+            <svg class="text-cyan-accent shrink-0" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <circle cx="12" cy="12" r="10"></circle>
               <line x1="2" y1="12" x2="22" y2="12"></line>
               <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
             </svg>
             <span id="current-lang-badge" class="font-extrabold">ID</span>
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
               <polyline points="6 9 12 15 18 9"></polyline>
             </svg>
           </button>
@@ -836,11 +877,11 @@
 
         <!-- Theme Toggle (Dark/Light) -->
         <button id="btn-theme-toggle" type="button" title="Ubah Tema Terang atau Gelap" data-i18n-title="titleTheme"
-          class="btn-icon-glass !w-[38px] !h-[38px]">
-          <svg id="icon-theme-moon" class="hidden" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          class="btn-icon-glass !w-8 !h-8 sm:!w-[38px] sm:!h-[38px] !rounded-[10px]">
+          <svg id="icon-theme-moon" class="hidden" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
             <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
           </svg>
-          <svg id="icon-theme-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <svg id="icon-theme-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="12" cy="12" r="5"></circle>
             <line x1="12" y1="1" x2="12" y2="3"></line>
             <line x1="12" y1="21" x2="12" y2="23"></line>
@@ -855,8 +896,8 @@
 
         <!-- Refresh Live Sheets -->
         <button id="btn-refresh-data" type="button" title="Segarkan Data Terbaru" data-i18n-title="titleRefresh"
-          class="btn-icon-glass !w-[38px] !h-[38px]">
-          <svg id="refresh-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          class="btn-icon-glass !w-8 !h-8 sm:!w-[38px] sm:!h-[38px] !rounded-[10px]">
+          <svg id="refresh-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <polyline points="23 4 23 10 17 10"></polyline>
             <polyline points="1 20 1 14 7 14"></polyline>
             <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
@@ -865,8 +906,8 @@
 
         <!-- Mobile Drawer Toggle -->
         <button id="btn-open-mobile-nav" type="button" aria-label="Buka menu navigasi" data-i18n-aria="ariaOpenMenu"
-          class="lg:hidden btn-icon-glass !w-[38px] !h-[38px]">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          class="lg:hidden btn-icon-glass !w-8 !h-8 sm:!w-[38px] sm:!h-[38px] !rounded-[10px]">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <line x1="3" y1="7" x2="21" y2="7"></line>
             <line x1="3" y1="12" x2="21" y2="12"></line>
             <line x1="3" y1="17" x2="21" y2="17"></line>
@@ -1462,66 +1503,57 @@
     </section>
 
     <!-- ==================================================================== -->
-    <!-- 7. BENTO 2-KOLOM: WHAT CLIENTS SAY (CAROUSEL) + BY THE NUMBERS       -->
+    <!-- 7. INFINITE CLIENT TESTIMONIALS SLIDER (FULL-WIDTH) + BY THE NUMBERS -->
     <!-- ==================================================================== -->
-    <section id="testimoni" class="scroll-mt-24">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
-        <!-- Left Bento: What Clients Say Carousel -->
-        <article class="lg:col-span-6 bento-card p-6 sm:p-7 flex flex-col justify-between gap-5">
-          <div class="flex items-center justify-between gap-2">
-            <div class="flex items-center gap-2.5">
-              <span class="w-8 h-8 rounded-lg flex items-center justify-center text-cyan-accent font-black text-base"
-                style="background: var(--cyan-soft); border: 1px solid rgba(34, 211, 238, 0.28);">
-                &ldquo;
-              </span>
-              <h2 class="text-lg sm:text-xl font-extrabold tracking-tight text-main" data-i18n="testiTitle">What Clients Say</h2>
-            </div>
-
-            <div class="flex items-center gap-1.5">
-              <button id="btn-pf-add-testi" type="button" class="pf-admin-only hidden btn-admin-chip">
-                + <span data-i18n="pfBtnAddTesti">Tambah</span>
-              </button>
-              <button id="btn-testi-prev" type="button" class="btn-icon-glass !w-8 !h-8 !rounded-lg" aria-label="Sebelumnya">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="15 18 9 12 15 6"></polyline></svg>
-              </button>
-              <button id="btn-testi-next" type="button" class="btn-icon-glass !w-8 !h-8 !rounded-lg" aria-label="Berikutnya">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="9 18 15 12 9 6"></polyline></svg>
-              </button>
-            </div>
+    <section id="testimoni" class="scroll-mt-24 space-y-5">
+      <!-- Top Full-Width Bento: What Clients Say (Infinite Marquee Slider) -->
+      <article class="bento-card p-6 sm:p-7 flex flex-col gap-5">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5">
+            <span class="w-8 h-8 rounded-lg flex items-center justify-center text-cyan-accent font-black text-base"
+              style="background: var(--cyan-soft); border: 1px solid rgba(34, 211, 238, 0.28);">
+              &ldquo;
+            </span>
+            <h2 class="text-lg sm:text-xl font-extrabold tracking-tight text-main" data-i18n="testiTitle">What Clients Say</h2>
           </div>
 
-          <!-- Active Testimonial Slide -->
-          <div id="pf-testi-stage" class="flex-1 flex flex-col justify-center">
+          <button id="btn-pf-add-testi" type="button" class="pf-admin-only hidden btn-admin-chip">
+            + <span data-i18n="pfBtnAddTesti">Tambah</span>
+          </button>
+        </div>
+
+        <!-- Infinite Horizontal Marquee Viewport -->
+        <div id="pf-testi-stage" class="w-full">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div class="bento-subcard p-5 h-36 cyber-skeleton"></div>
+            <div class="bento-subcard p-5 h-36 cyber-skeleton hidden sm:block"></div>
+            <div class="bento-subcard p-5 h-36 cyber-skeleton hidden sm:block"></div>
           </div>
+        </div>
+      </article>
 
-          <!-- Pagination Dots -->
-          <div id="pf-testi-dots" class="flex items-center justify-center gap-2 pt-1"></div>
-        </article>
-
-        <!-- Right Bento: By The Numbers (4 Cyan Metric Cards) -->
-        <article class="lg:col-span-6 bento-card p-6 sm:p-7 flex flex-col justify-between gap-5">
-          <div class="flex items-center justify-between gap-2">
-            <div class="flex items-center gap-2.5">
-              <span class="w-8 h-8 rounded-lg flex items-center justify-center text-cyan-accent"
-                style="background: var(--cyan-soft); border: 1px solid rgba(34, 211, 238, 0.28);">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
-              </span>
-              <h2 class="text-lg sm:text-xl font-extrabold tracking-tight text-main" data-i18n="numbersTitle">By The Numbers</h2>
-            </div>
-            <button type="button" data-pf-edit="profile" class="pf-admin-only hidden btn-admin-chip">
-              <span data-i18n="pfBtnEdit">Edit</span>
-            </button>
+      <!-- Bottom Full-Width Bento: By The Numbers (4 Cyan Metric Cards) -->
+      <article class="bento-card p-6 sm:p-7 flex flex-col gap-5">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5">
+            <span class="w-8 h-8 rounded-lg flex items-center justify-center text-cyan-accent"
+              style="background: var(--cyan-soft); border: 1px solid rgba(34, 211, 238, 0.28);">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+            </span>
+            <h2 class="text-lg sm:text-xl font-extrabold tracking-tight text-main" data-i18n="numbersTitle">By The Numbers</h2>
           </div>
+          <button type="button" data-pf-edit="profile" class="pf-admin-only hidden btn-admin-chip">
+            <span data-i18n="pfBtnEdit">Edit</span>
+          </button>
+        </div>
 
-          <div id="pf-numbers-grid" class="grid grid-cols-2 gap-3.5 flex-1">
-            <div class="bento-subcard p-4 h-28 cyber-skeleton"></div>
-            <div class="bento-subcard p-4 h-28 cyber-skeleton"></div>
-            <div class="bento-subcard p-4 h-28 cyber-skeleton"></div>
-            <div class="bento-subcard p-4 h-28 cyber-skeleton"></div>
-          </div>
-        </article>
-      </div>
+        <div id="pf-numbers-grid" class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
+          <div class="bento-subcard p-4 h-28 cyber-skeleton"></div>
+          <div class="bento-subcard p-4 h-28 cyber-skeleton"></div>
+          <div class="bento-subcard p-4 h-28 cyber-skeleton"></div>
+          <div class="bento-subcard p-4 h-28 cyber-skeleton"></div>
+        </div>
+      </article>
     </section>
 
     <!-- ==================================================================== -->
@@ -2080,7 +2112,7 @@
     (function () {
       'use strict';
 
-      var STORAGE_KEY_THEME = 'irawan_labs_theme_v2';
+      var STORAGE_KEY_THEME = 'irawan_labs_theme_session_v1';
       var STORAGE_KEY_LANG = 'irawan_labs_lang_v1';
       var STORAGE_KEY_ADMIN_TOKEN = 'irawan_labs_admin_token_v1';
       var GAS_API_ENDPOINT = 'https://script.google.com/macros/s/AKfycbyxVKq4D2uCp5mp5nIEuVSRw4xoE6RVu0VH7b9vouHnxRbPPBPSj2XS2hOHvydrkFM8/exec';
@@ -3225,7 +3257,6 @@
         portfolioCategoryKey: 'Semua',
         portfolioWorks: [],
         portfolioWorksMeta: { total: 0, offset: 0, limit: 12, hasMore: false },
-        activeTestiIndex: 0,
         previewWorkItem: null,
         previewWorkMediaMode: 'image',
         adminToken: '',
@@ -3478,7 +3509,7 @@
         }
 
         if (persist) {
-          try { window.localStorage.setItem(STORAGE_KEY_THEME, next); } catch (e) {}
+          try { window.sessionStorage.setItem(STORAGE_KEY_THEME, next); } catch (e) {}
         }
 
         if (typeof window.__irawanRedrawParticles === 'function') {
@@ -3489,7 +3520,7 @@
       function initThemeFromStorage() {
         var saved = 'dark';
         try {
-          var raw = window.localStorage.getItem(STORAGE_KEY_THEME);
+          var raw = window.sessionStorage.getItem(STORAGE_KEY_THEME);
           if (raw === 'light' || raw === 'dark') saved = raw;
         } catch (e) {}
         applyTheme(saved, false);
@@ -3722,9 +3753,6 @@
         STATE.portfolioWorksMeta = res.karyaMeta || {
           total: STATE.portfolioWorks.length, offset: 0, limit: 12, hasMore: false
         };
-        if (STATE.activeTestiIndex >= ((res.testimoni && res.testimoni.length) || 1)) {
-          STATE.activeTestiIndex = 0;
-        }
         renderBrandAndHero();
         renderAboutAndExpertise();
         renderWorkCategories();
@@ -4560,30 +4588,12 @@
           .saveEstimationLead(payload);
       }
 
-      // === RENDER: WHAT CLIENTS SAY CAROUSEL + BY THE NUMBERS ===
-      function renderTestimonialsCarousel() {
-        var stage = byId('pf-testi-stage');
-        var dotsWrap = byId('pf-testi-dots');
-        if (!stage) return;
-
-        var list = (STATE.portfolioData && Array.isArray(STATE.portfolioData.testimoni))
-          ? STATE.portfolioData.testimoni
-          : [];
-
-        if (list.length === 0) {
-          stage.innerHTML = '<div class="bento-subcard p-6 text-center text-xs text-muted">' + escapeHtml(t('pfEmptyTesti')) + '</div>';
-          if (dotsWrap) dotsWrap.innerHTML = '';
-          return;
-        }
-
-        if (STATE.activeTestiIndex < 0) STATE.activeTestiIndex = list.length - 1;
-        if (STATE.activeTestiIndex >= list.length) STATE.activeTestiIndex = 0;
-
-        var item = list[STATE.activeTestiIndex];
+      // === RENDER: WHAT CLIENTS SAY INFINITE MARQUEE SLIDER + BY THE NUMBERS ===
+      function buildTestimonialMarqueeCardHtml(item) {
         var initials = String(item.nama || 'K').substring(0, 2).toUpperCase();
         var avatarHtml = isSafeImageSrc(item.fotoUrl)
-          ? '<img src="' + escapeHtml(item.fotoUrl) + '" alt="' + escapeHtml(item.nama) + '" class="w-12 h-12 rounded-full object-cover shrink-0 border-2 border-cyan-400/50">'
-          : '<span class="w-12 h-12 rounded-full flex items-center justify-center shrink-0 font-extrabold text-sm text-cyan-accent" ' +
+          ? '<img src="' + escapeHtml(item.fotoUrl) + '" alt="' + escapeHtml(item.nama) + '" class="w-11 h-11 rounded-full object-cover shrink-0 border-2 border-cyan-400/50">'
+          : '<span class="w-11 h-11 rounded-full flex items-center justify-center shrink-0 font-extrabold text-xs text-cyan-accent" ' +
             'style="background: var(--cyan-soft); border: 1.5px solid rgba(34,211,238,0.45);">' + escapeHtml(initials) + '</span>';
 
         var starsHtml = '';
@@ -4593,35 +4603,64 @@
         }
 
         var adminBtns = STATE.adminToken
-          ? '<div class="flex items-center gap-1.5 mt-3 pt-3 border-t border-soft">' +
+          ? '<div class="flex items-center gap-1.5 mt-3 pt-2.5 border-t border-soft">' +
             '<button type="button" data-pf-edit-testi="' + escapeHtml(item.id) + '" class="btn-admin-chip">' + EDIT_ICON_SM + ' ' + escapeHtml(t('pfBtnEdit')) + '</button>' +
             '<button type="button" data-pf-del-testi="' + escapeHtml(item.id) + '" class="btn-admin-chip btn-admin-danger">' + TRASH_ICON_SM + ' ' + escapeHtml(t('pfBtnDelete')) + '</button>' +
             '</div>'
           : '';
 
-        stage.innerHTML =
-          '<div class="bento-subcard p-5 space-y-3.5 animate-fade-up">' +
-          '<div class="flex items-start gap-3.5">' +
+        return '<article class="bento-subcard testi-marquee-card p-4 sm:p-5">' +
+          '<div class="space-y-3">' +
+          '<div class="flex items-center justify-between gap-2.5">' +
+          '<div class="flex items-center gap-2.5 min-w-0">' +
           avatarHtml +
-          '<div class="min-w-0 flex-1">' +
-          '<div class="flex items-center gap-1 mb-2">' + starsHtml + '</div>' +
-          '<p class="text-xs sm:text-sm text-main leading-relaxed italic">&ldquo;' + escapeHtml(item.kutipan) + '&rdquo;</p>' +
-          '<div class="mt-3">' +
-          '<p class="text-xs sm:text-sm font-extrabold text-main">&mdash; ' + escapeHtml(item.nama) + '</p>' +
-          '<p class="text-[11px] font-semibold text-muted">' + escapeHtml(item.jabatan || '') + '</p>' +
+          '<div class="min-w-0">' +
+          '<p class="text-xs sm:text-sm font-extrabold text-main truncate">' + escapeHtml(item.nama) + '</p>' +
+          '<p class="text-[11px] font-semibold text-muted truncate">' + escapeHtml(item.jabatan || '') + '</p>' +
           '</div>' +
           '</div>' +
+          '</div>' +
+          '<div class="flex items-center gap-1">' + starsHtml + '</div>' +
+          '<p class="text-xs sm:text-[13px] text-main leading-relaxed italic line-clamp-3">&ldquo;' + escapeHtml(item.kutipan) + '&rdquo;</p>' +
           '</div>' +
           adminBtns +
-          '</div>';
+          '</article>';
+      }
 
-        if (dotsWrap) {
-          var dHtml = '';
-          for (var d = 0; d < list.length; d++) {
-            dHtml += '<button type="button" data-testi-dot="' + d + '" class="testi-dot' + (d === STATE.activeTestiIndex ? ' is-active' : '') + '" aria-label="Slide ' + (d + 1) + '"></button>';
-          }
-          dotsWrap.innerHTML = dHtml;
+      function renderTestimonialsCarousel() {
+        var stage = byId('pf-testi-stage');
+        if (!stage) return;
+
+        var list = (STATE.portfolioData && Array.isArray(STATE.portfolioData.testimoni))
+          ? STATE.portfolioData.testimoni
+          : [];
+
+        if (list.length === 0) {
+          stage.innerHTML = '<div class="bento-subcard p-6 text-center text-xs text-muted">' + escapeHtml(t('pfEmptyTesti')) + '</div>';
+          return;
         }
+
+        // Gandakan set kartu secukupnya agar 1 half selalu memenuhi viewport sebelum di-loop CSS -50%
+        var baseSet = [];
+        while (baseSet.length < 6) {
+          for (var i = 0; i < list.length; i++) {
+            baseSet.push(list[i]);
+          }
+        }
+
+        var cardsHtml = '';
+        for (var j = 0; j < baseSet.length; j++) {
+          cardsHtml += buildTestimonialMarqueeCardHtml(baseSet[j]);
+        }
+
+        var durSec = Math.max(24, Math.round(baseSet.length * 5.5));
+        stage.innerHTML =
+          '<div class="testi-marquee-viewport">' +
+          '<div class="testi-marquee-track" style="--marquee-dur:' + durSec + 's;">' +
+          '<div class="testi-marquee-half">' + cardsHtml + '</div>' +
+          '<div class="testi-marquee-half" aria-hidden="true">' + cardsHtml + '</div>' +
+          '</div>' +
+          '</div>';
       }
 
       function renderByTheNumbers() {
@@ -5868,13 +5907,6 @@
             return;
           }
 
-          var testiDot = e.target.closest('[data-testi-dot]');
-          if (testiDot) {
-            STATE.activeTestiIndex = parseInt(testiDot.getAttribute('data-testi-dot'), 10) || 0;
-            renderTestimonialsCarousel();
-            return;
-          }
-
           var mediaModeBtn = e.target.closest('[data-preview-media-mode]');
           if (mediaModeBtn) {
             var nextMode = mediaModeBtn.getAttribute('data-preview-media-mode');
@@ -5884,22 +5916,6 @@
             }
           }
         });
-
-        // Testimonial Prev / Next Arrows
-        var prevTestiBtn = byId('btn-testi-prev');
-        var nextTestiBtn = byId('btn-testi-next');
-        if (prevTestiBtn) {
-          prevTestiBtn.addEventListener('click', function () {
-            STATE.activeTestiIndex -= 1;
-            renderTestimonialsCarousel();
-          });
-        }
-        if (nextTestiBtn) {
-          nextTestiBtn.addEventListener('click', function () {
-            STATE.activeTestiIndex += 1;
-            renderTestimonialsCarousel();
-          });
-        }
 
         // Load More Works
         var btnMoreWorks = byId('btn-pf-load-more');

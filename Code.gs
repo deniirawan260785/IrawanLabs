@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * IRAWAN LABS — BACKEND CONTROLLER GOOGLE APPS SCRIPT (Code.gs) v2.1.0
+ * IRAWAN LABS — BACKEND CONTROLLER GOOGLE APPS SCRIPT (Code.gs) v2.2.0
  * ============================================================================
  * Arsitektur:
  * - Index-Based Column Mapping (kebal terhadap perubahan teks label header).
@@ -151,7 +151,7 @@ var PORTFOLIO_MEDIA_FOLDER_NAME = 'IrawanLabsPortfolioMedia';
 function doGet(e) {
   if (e && e.parameter && String(e.parameter.ping || '') === '1') {
     return ContentService
-      .createTextOutput(JSON.stringify({ ok: true, service: 'Irawan Labs API', version: '2.1.0' }))
+      .createTextOutput(JSON.stringify({ ok: true, service: 'Irawan Labs API', version: '2.2.0' }))
       .setMimeType(ContentService.MimeType.JSON);
   }
   var template = HtmlService.createTemplateFromFile('Index');
