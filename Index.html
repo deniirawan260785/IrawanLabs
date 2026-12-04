@@ -9,7 +9,6 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <style>
     /* =========================================================================
        IRAWAN LABS v2.0.0 — MIDNIGHT NAVY & ELECTRIC CYAN BENTO GLASS SYSTEM
@@ -699,8 +698,7 @@
     ::-webkit-scrollbar-thumb { background: rgba(56, 189, 248, 0.26); border-radius: 999px; }
     ::-webkit-scrollbar-thumb:hover { background: rgba(34, 211, 238, 0.50); }
 
-    /* Interactive 3D WebGL & 2D Fallback Background Canvases */
-    #bg-webgl-canvas,
+    /* Interactive Neon Particle Network Canvas (Background Layer) */
     #bg-particle-canvas {
       position: fixed;
       inset: 0;
@@ -710,93 +708,14 @@
       pointer-events: none;
       display: block;
     }
-
-    /* Spatial 3D Hero Stage (Multi-Layer Z-Depth) */
-    .hero-3d-viewport {
-      perspective: 1100px;
-    }
-
-    .hero-3d-stage {
-      transform-style: preserve-3d;
-      will-change: transform;
-      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    @media (hover: hover) and (pointer: fine) {
-      .hero-depth-ring {
-        transform: translateZ(24px);
-      }
-
-      .hero-depth-stats {
-        transform: translateZ(46px);
-      }
-
-      .hero-depth-badge {
-        transform: translateZ(62px);
-      }
-    }
-
-    /* Interactive 3D Card Spatial Tilt & Specular Cyan Glare */
-    .tilt-3d-card {
-      position: relative;
-      transform-style: preserve-3d;
-      will-change: transform;
-      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s ease, box-shadow 0.22s ease;
-    }
-
-    .tilt-3d-card::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      border-radius: inherit;
-      pointer-events: none;
-      opacity: 0;
-      background: radial-gradient(
-        260px circle at var(--glare-x, 50%) var(--glare-y, 50%),
-        rgba(103, 232, 249, 0.18),
-        rgba(34, 211, 238, 0.05) 45%,
-        transparent 75%
-      );
-      transition: opacity 0.22s ease;
-      z-index: 5;
-    }
-
-    html[data-theme="light"] .tilt-3d-card::after {
-      background: radial-gradient(
-        260px circle at var(--glare-x, 50%) var(--glare-y, 50%),
-        rgba(8, 145, 178, 0.14),
-        rgba(2, 132, 199, 0.04) 45%,
-        transparent 75%
-      );
-    }
-
-    .tilt-3d-card.is-tilting {
-      transition: transform 0.06s linear, border-color 0.18s ease, box-shadow 0.18s ease;
-    }
-
-    .tilt-3d-card.is-tilting::after {
-      opacity: 1;
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .hero-3d-stage,
-      .tilt-3d-card {
-        transform: none !important;
-        transition: none !important;
-      }
-      .tilt-3d-card::after {
-        display: none;
-      }
-    }
   </style>
 </head>
 
 <body>
   <!-- ====================================================================== -->
-  <!-- INTERACTIVE 3D WEBGL THREE.JS SCENE (+ 2D PARTICLE FALLBACK CANVAS)    -->
+  <!-- INTERACTIVE NEON PARTICLE NETWORK CANVAS (HTML5 2D)                    -->
   <!-- ====================================================================== -->
-  <canvas id="bg-webgl-canvas" aria-hidden="true"></canvas>
-  <canvas id="bg-particle-canvas" class="hidden" aria-hidden="true"></canvas>
+  <canvas id="bg-particle-canvas" aria-hidden="true"></canvas>
 
   <!-- ====================================================================== -->
   <!-- TOAST NOTIFICATION CONTAINER                                           -->
@@ -1083,12 +1002,12 @@
           </div>
         </div>
 
-        <!-- Right Visual Portrait Stage + 3 Floating Glass Stats + Code Badge (3D Multi-Layer Depth) -->
-        <div class="lg:col-span-6 relative flex flex-col items-center justify-center py-1 sm:py-2 hero-3d-viewport">
-          <div id="hero-3d-stage" class="hero-3d-stage relative w-full max-w-[540px] flex flex-col sm:flex-row items-center justify-center gap-4">
+        <!-- Right Visual Portrait Stage + 3 Floating Glass Stats + Code Badge -->
+        <div class="lg:col-span-6 relative flex flex-col items-center justify-center py-1 sm:py-2">
+          <div class="relative w-full max-w-[540px] flex flex-col sm:flex-row items-center justify-center gap-4">
             <!-- Luminous Cyan Portrait Ring -->
-            <div class="relative flex flex-col items-center" style="transform-style: preserve-3d;">
-              <div class="hero-halo-ring hero-depth-ring">
+            <div class="relative flex flex-col items-center">
+              <div class="hero-halo-ring">
                 <div id="pf-hero-photo-wrap"
                   class="w-full h-full rounded-full overflow-hidden flex items-center justify-center"
                   style="background: radial-gradient(circle at 50% 35%, #0D2548 0%, #050F24 100%);">
@@ -1096,8 +1015,8 @@
                 </div>
               </div>
 
-              <!-- Floating Code Badge Overlay (Bottom of Portrait — Elevated 3D Layer) -->
-              <div class="hero-float-stat hero-depth-badge -mt-7 relative z-10 px-4 py-2.5 flex items-center gap-3 max-w-[330px]">
+              <!-- Floating Code Badge Overlay (Bottom of Portrait — Exact Reference Style) -->
+              <div class="hero-float-stat -mt-7 relative z-10 px-4 py-2.5 flex items-center gap-3 max-w-[330px]">
                 <span class="w-9 h-9 rounded-xl flex items-center justify-center shrink-0 text-cyan-accent font-extrabold text-sm"
                   style="background: var(--cyan-soft); border: 1px solid rgba(34, 211, 238, 0.35);">
                   &lt;/&gt;
@@ -1108,8 +1027,8 @@
               </div>
             </div>
 
-            <!-- 3 Floating Glass Stat Cards (Right Column of Hero Portrait — Elevated 3D Layer) -->
-            <div id="hero-floating-stats" class="hero-depth-stats grid grid-cols-3 sm:grid-cols-1 gap-2.5 w-full sm:w-[154px] shrink-0 z-10">
+            <!-- 3 Floating Glass Stat Cards (Right Column of Hero Portrait) -->
+            <div id="hero-floating-stats" class="grid grid-cols-3 sm:grid-cols-1 gap-2.5 w-full sm:w-[154px] shrink-0 z-10">
               <div class="hero-float-stat p-3 h-[76px] cyber-skeleton"></div>
               <div class="hero-float-stat p-3 h-[76px] cyber-skeleton"></div>
               <div class="hero-float-stat p-3 h-[76px] cyber-skeleton"></div>
@@ -1360,7 +1279,7 @@
 
       <!-- Bottom Strip: 4 Cards Garansi, SLA & Ketentuan Transparan -->
       <div id="garansi" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 scroll-mt-24">
-        <article class="bento-card bento-card-hover tilt-3d-card p-5 space-y-2.5">
+        <article class="bento-card bento-card-hover p-5 space-y-2.5">
           <span class="w-10 h-10 rounded-xl flex items-center justify-center text-cyan-accent"
             style="background: var(--cyan-soft); border: 1px solid rgba(34, 211, 238, 0.28);">
             <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><path d="M9 12l2 2 4-4"></path></svg>
@@ -1371,7 +1290,7 @@
           </p>
         </article>
 
-        <article class="bento-card bento-card-hover tilt-3d-card p-5 space-y-2.5">
+        <article class="bento-card bento-card-hover p-5 space-y-2.5">
           <span class="w-10 h-10 rounded-xl flex items-center justify-center text-cyan-accent"
             style="background: var(--cyan-soft); border: 1px solid rgba(34, 211, 238, 0.28);">
             <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="9" y1="15" x2="15" y2="15"></line></svg>
@@ -1382,7 +1301,7 @@
           </p>
         </article>
 
-        <article class="bento-card bento-card-hover tilt-3d-card p-5 space-y-2.5">
+        <article class="bento-card bento-card-hover p-5 space-y-2.5">
           <span class="w-10 h-10 rounded-xl flex items-center justify-center text-cyan-accent"
             style="background: var(--cyan-soft); border: 1px solid rgba(34, 211, 238, 0.28);">
             <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
@@ -1393,7 +1312,7 @@
           </p>
         </article>
 
-        <article class="bento-card bento-card-hover tilt-3d-card p-5 space-y-2.5">
+        <article class="bento-card bento-card-hover p-5 space-y-2.5">
           <span class="w-10 h-10 rounded-xl flex items-center justify-center text-emerald-400"
             style="background: var(--emerald-soft); border: 1px solid var(--emerald-border);">
             <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"></path></svg>
@@ -3466,9 +3385,6 @@
           try { window.localStorage.setItem(STORAGE_KEY_THEME, next); } catch (e) {}
         }
 
-        if (typeof window.__irawanSync3DTheme === 'function') {
-          window.__irawanSync3DTheme();
-        }
         if (typeof window.__irawanRedrawParticles === 'function') {
           window.__irawanRedrawParticles();
         }
@@ -3969,7 +3885,7 @@
             : '';
 
           html +=
-            '<article class="bento-subcard bento-card-hover tilt-3d-card overflow-hidden flex flex-col group">' +
+            '<article class="bento-subcard bento-card-hover overflow-hidden flex flex-col group">' +
             '<div data-pf-preview-work="' + escapeHtml(item.id) + '" class="relative aspect-[16/10] w-full overflow-hidden cursor-pointer border-b border-soft">' +
             visualHtml +
             '<span class="absolute top-3 right-3 px-2.5 py-1 rounded-full text-[10.5px] font-extrabold backdrop-blur-md" ' +
@@ -4215,7 +4131,7 @@
             : '';
 
           html +=
-            '<div class="process-step-card tilt-3d-card rounded-2xl p-2 flex flex-col items-center text-center">' +
+            '<div class="process-step-card flex flex-col items-center text-center px-1.5">' +
             '<div class="process-icon-circle">' + iconSvg + '</div>' +
             '<span class="mt-3 text-xs font-extrabold text-cyan-accent tracking-wider tabular-nums">' + escapeHtml(step.nomor) + '</span>' +
             '<h3 class="mt-0.5 text-sm font-extrabold text-main">' + escapeHtml(step.judul) + '</h3>' +
@@ -4244,7 +4160,7 @@
             : '';
           html +=
             '<button type="button" data-preset-id="' + escapeHtml(p.id) + '" ' +
-            'class="preset-btn bento-card bento-card-hover tilt-3d-card p-4 text-left cursor-pointer w-full" style="' + borderStyle + '">' +
+            'class="preset-btn bento-card bento-card-hover p-4 text-left cursor-pointer w-full" style="' + borderStyle + '">' +
             '<div class="flex items-center justify-between gap-2">' +
             '<span class="px-2.5 py-0.5 rounded-full text-[10.5px] font-extrabold text-cyan-accent" ' +
             'style="background: var(--cyan-soft); border: 1px solid rgba(34,211,238,0.28);">' +
@@ -4612,7 +4528,7 @@
         var html = '';
         for (var i = 0; i < cards.length; i++) {
           html +=
-            '<div class="bento-subcard tilt-3d-card p-4 sm:p-5 flex flex-col items-center justify-center text-center">' +
+            '<div class="bento-subcard p-4 sm:p-5 flex flex-col items-center justify-center text-center">' +
             '<span class="text-2xl sm:text-3xl font-extrabold cyan-gradient-text tabular-nums leading-tight">' + escapeHtml(cards[i].num) + '</span>' +
             '<span class="mt-1.5 text-[11px] font-bold text-muted uppercase tracking-wide leading-snug">' + escapeHtml(cards[i].lbl) + '</span>' +
             '</div>';
@@ -6225,568 +6141,11 @@
         else startLoop();
       }
 
-      // === CYBER 3D WEBGL ENGINE (THREE.JS r128 + FRESNEL CRYSTAL + GYROSCOPE + SCROLL CAMERA) ===
-      function init3DCyberScene() {
-        var canvas = byId('bg-webgl-canvas');
-        var fallbackCanvas = byId('bg-particle-canvas');
-        if (!canvas || typeof window.THREE === 'undefined' || !window.THREE) {
-          return false;
-        }
-
-        var THREE = window.THREE;
-        var renderer = null;
-        try {
-          renderer = new THREE.WebGLRenderer({
-            canvas: canvas,
-            antialias: true,
-            alpha: true,
-            powerPreference: 'high-performance'
-          });
-        } catch (err) {
-          return false;
-        }
-
-        var width = window.innerWidth || document.documentElement.clientWidth || 1024;
-        var height = window.innerHeight || document.documentElement.clientHeight || 768;
-        var isMobile = width < 768;
-        var reducedMotion = false;
-        try {
-          if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-            reducedMotion = true;
-          }
-        } catch (e) {}
-
-        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMobile ? 1.5 : 2));
-        renderer.setSize(width, height, false);
-        if (typeof THREE.sRGBEncoding !== 'undefined') {
-          renderer.outputEncoding = THREE.sRGBEncoding;
-        }
-        if (typeof THREE.ACESFilmicToneMapping !== 'undefined') {
-          renderer.toneMapping = THREE.ACESFilmicToneMapping;
-          renderer.toneMappingExposure = 1.12;
-        }
-
-        var scene = new THREE.Scene();
-        var fog = new THREE.FogExp2(0x030816, 0.042);
-        scene.fog = fog;
-
-        var camera = new THREE.PerspectiveCamera(48, width / Math.max(1, height), 0.1, 80);
-        camera.position.set(0, 0.2, isMobile ? 10.6 : 9.2);
-
-        // Lighting (Studio Ambient + Key + Electric Cyan Rim)
-        var ambientLight = new THREE.AmbientLight(0x94a3b8, 0.7);
-        scene.add(ambientLight);
-        var keyLight = new THREE.DirectionalLight(0xe0f2fe, 1.45);
-        keyLight.position.set(5, 6, 7);
-        scene.add(keyLight);
-        var rimLight = new THREE.PointLight(0x22d3ee, 3.2, 26);
-        rimLight.position.set(-4, 2, 2);
-        scene.add(rimLight);
-
-        // 1. HERO 3D CENTERPIECE: 3-Axis Gyroscope Rings + Fresnel Holographic Crystal + 24 Instanced Satellites
-        var heroGroup = new THREE.Group();
-        scene.add(heroGroup);
-
-        // Custom GLSL Fresnel Rim Holographic Crystal Shader (Zero Backticks)
-        var fresnelVert = [
-          'varying vec3 vNormal;',
-          'varying vec3 vViewDir;',
-          'varying vec3 vLocalPos;',
-          'void main() {',
-          '  vLocalPos = position;',
-          '  vec4 mvPos = modelViewMatrix * vec4(position, 1.0);',
-          '  vNormal = normalize(normalMatrix * normal);',
-          '  vViewDir = normalize(-mvPos.xyz);',
-          '  gl_Position = projectionMatrix * mvPos;',
-          '}'
-        ].join('\n');
-
-        var fresnelFrag = [
-          'uniform vec3 uBaseColor;',
-          'uniform vec3 uRimColor;',
-          'uniform float uRimPower;',
-          'uniform float uTime;',
-          'uniform float uOpacityScale;',
-          'varying vec3 vNormal;',
-          'varying vec3 vViewDir;',
-          'varying vec3 vLocalPos;',
-          'void main() {',
-          '  float ndotv = max(dot(normalize(vNormal), normalize(vViewDir)), 0.0);',
-          '  float fresnel = pow(1.0 - ndotv, uRimPower);',
-          '  float scan = 0.88 + 0.12 * sin(vLocalPos.y * 7.5 - uTime * 2.2);',
-          '  vec3 col = mix(uBaseColor, uRimColor, clamp(fresnel * 1.25, 0.0, 1.0));',
-          '  float alpha = (0.14 + fresnel * 0.72) * scan * uOpacityScale;',
-          '  gl_FragColor = vec4(col, alpha);',
-          '}'
-        ].join('\n');
-
-        var crystalGeo = new THREE.IcosahedronGeometry(1.48, 1);
-        var crystalUniforms = {
-          uBaseColor: { value: new THREE.Color(0x061a38) },
-          uRimColor: { value: new THREE.Color(0x22d3ee) },
-          uRimPower: { value: 2.3 },
-          uTime: { value: 0 },
-          uOpacityScale: { value: 0.78 }
-        };
-        var crystalMat = new THREE.ShaderMaterial({
-          vertexShader: fresnelVert,
-          fragmentShader: fresnelFrag,
-          uniforms: crystalUniforms,
-          transparent: true,
-          depthWrite: false,
-          side: THREE.DoubleSide
-        });
-        var crystalMesh = new THREE.Mesh(crystalGeo, crystalMat);
-        heroGroup.add(crystalMesh);
-
-        // Outer Wireframe Faceted Shell
-        var wireShellGeo = new THREE.IcosahedronGeometry(1.74, 1);
-        var wireShellMat = new THREE.MeshBasicMaterial({
-          color: 0x38bdf8,
-          wireframe: true,
-          transparent: true,
-          opacity: 0.24
-        });
-        var wireShellMesh = new THREE.Mesh(wireShellGeo, wireShellMat);
-        heroGroup.add(wireShellMesh);
-
-        // 3-Axis Orbital Gyroscope Rings
-        var ring1Geo = new THREE.TorusGeometry(2.38, 0.024, 12, 84);
-        var ring1Mat = new THREE.MeshBasicMaterial({ color: 0x22d3ee, transparent: true, opacity: 0.52 });
-        var ring1 = new THREE.Mesh(ring1Geo, ring1Mat);
-        ring1.rotation.x = Math.PI * 0.36;
-        heroGroup.add(ring1);
-
-        var ring2Geo = new THREE.TorusGeometry(2.86, 0.018, 10, 92);
-        var ring2Mat = new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.34, wireframe: true });
-        var ring2 = new THREE.Mesh(ring2Geo, ring2Mat);
-        ring2.rotation.y = Math.PI * 0.28;
-        ring2.rotation.x = -Math.PI * 0.22;
-        heroGroup.add(ring2);
-
-        var ring3Geo = new THREE.TorusGeometry(3.32, 0.014, 10, 96);
-        var ring3Mat = new THREE.MeshBasicMaterial({ color: 0x67e8f9, transparent: true, opacity: 0.24 });
-        var ring3 = new THREE.Mesh(ring3Geo, ring3Mat);
-        ring3.rotation.x = Math.PI * 0.54;
-        ring3.rotation.y = Math.PI * 0.14;
-        heroGroup.add(ring3);
-
-        // 24 Orbiting Micro-Satellites (1 Single InstancedMesh Draw Call)
-        var satCount = isMobile ? 16 : 24;
-        var satGeo = new THREE.OctahedronGeometry(0.068, 0);
-        var satMat = new THREE.MeshBasicMaterial({ color: 0x67e8f9, transparent: true, opacity: 0.88 });
-        var satInstanced = new THREE.InstancedMesh(satGeo, satMat, satCount);
-        var satOrbits = [];
-        var satDummy = new THREE.Object3D();
-        for (var si = 0; si < satCount; si++) {
-          satOrbits.push({
-            radius: 2.25 + Math.random() * 1.35,
-            angle: (si / satCount) * Math.PI * 2 + Math.random() * 0.5,
-            speed: (0.16 + Math.random() * 0.24) * (si % 2 === 0 ? 1 : -1),
-            tiltX: (Math.random() - 0.5) * 1.4,
-            tiltZ: (Math.random() - 0.5) * 1.4,
-            scale: 0.65 + Math.random() * 0.85
-          });
-        }
-        heroGroup.add(satInstanced);
-
-        // 2. 3D SPATIAL CONSTELLATION NETWORK (DRIFTING NODES + LIVE PROXIMITY LINKS)
-        var nodeCount = isMobile ? 42 : 86;
-        var linkDist = isMobile ? 2.75 : 3.15;
-        var linkDistSq = linkDist * linkDist;
-        var maxSegments = nodeCount * 6;
-
-        var nodes = [];
-        var nodePositions = new Float32Array(nodeCount * 3);
-        for (var ni = 0; ni < nodeCount; ni++) {
-          var nx = (Math.random() - 0.5) * 20;
-          var ny = (Math.random() - 0.5) * 13;
-          var nz = -8.5 + Math.random() * 10.2;
-          nodes.push({
-            x: nx, y: ny, z: nz,
-            vx: (Math.random() - 0.5) * 0.42,
-            vy: (Math.random() - 0.5) * 0.34,
-            vz: (Math.random() - 0.5) * 0.24
-          });
-          nodePositions[ni * 3] = nx;
-          nodePositions[ni * 3 + 1] = ny;
-          nodePositions[ni * 3 + 2] = nz;
-        }
-
-        var nodeGeo = new THREE.BufferGeometry();
-        var nodePosAttr = new THREE.BufferAttribute(nodePositions, 3);
-        nodePosAttr.setUsage(THREE.DynamicDrawUsage);
-        nodeGeo.setAttribute('position', nodePosAttr);
-        var nodeMat = new THREE.PointsMaterial({
-          color: 0x38bdf8,
-          size: isMobile ? 0.14 : 0.125,
-          transparent: true,
-          opacity: 0.90,
-          sizeAttenuation: true
-        });
-        var nodePoints = new THREE.Points(nodeGeo, nodeMat);
-        scene.add(nodePoints);
-
-        var linePositions = new Float32Array(maxSegments * 6);
-        var lineGeo = new THREE.BufferGeometry();
-        var linePosAttr = new THREE.BufferAttribute(linePositions, 3);
-        linePosAttr.setUsage(THREE.DynamicDrawUsage);
-        lineGeo.setAttribute('position', linePosAttr);
-        var lineMat = new THREE.LineBasicMaterial({
-          color: 0x22d3ee,
-          transparent: true,
-          opacity: 0.22
-        });
-        var lineSegments = new THREE.LineSegments(lineGeo, lineMat);
-        scene.add(lineSegments);
-
-        // 3. DISTANT 3D STARDUST DEPTH FIELD (1 Draw Call)
-        var dustCount = isMobile ? 110 : 240;
-        var dustArr = new Float32Array(dustCount * 3);
-        for (var di = 0; di < dustCount; di++) {
-          dustArr[di * 3] = (Math.random() - 0.5) * 34;
-          dustArr[di * 3 + 1] = (Math.random() - 0.5) * 24;
-          dustArr[di * 3 + 2] = -22 + Math.random() * 20;
-        }
-        var dustGeo = new THREE.BufferGeometry();
-        dustGeo.setAttribute('position', new THREE.BufferAttribute(dustArr, 3));
-        var dustMat = new THREE.PointsMaterial({
-          color: 0x67e8f9,
-          size: 0.065,
-          transparent: true,
-          opacity: 0.45,
-          sizeAttenuation: true
-        });
-        var dustField = new THREE.Points(dustGeo, dustMat);
-        scene.add(dustField);
-
-        // 4. SUBTLE 3D PERSPECTIVE HORIZON FLOOR GRID
-        var horizonGrid = new THREE.GridHelper(46, 30, 0x06b6d4, 0x0e3a5f);
-        horizonGrid.position.set(0, -4.8, -6);
-        if (horizonGrid.material) {
-          var gmats = Array.isArray(horizonGrid.material) ? horizonGrid.material : [horizonGrid.material];
-          for (var gi = 0; gi < gmats.length; gi++) {
-            gmats[gi].transparent = true;
-            gmats[gi].opacity = 0.16;
-          }
-        }
-        scene.add(horizonGrid);
-
-        // Theme Sync (Dark Midnight Cyan <-> Light Arctic Sapphire)
-        function sync3DTheme() {
-          var isLight = STATE.theme === 'light';
-          fog.color.setHex(isLight ? 0xeef5fc : 0x030816);
-          crystalUniforms.uBaseColor.value.setHex(isLight ? 0xdbeafe : 0x061a38);
-          crystalUniforms.uRimColor.value.setHex(isLight ? 0x0284c7 : 0x22d3ee);
-          crystalUniforms.uOpacityScale.value = isLight ? 0.52 : 0.80;
-
-          wireShellMat.color.setHex(isLight ? 0x0284c7 : 0x38bdf8);
-          wireShellMat.opacity = isLight ? 0.22 : 0.26;
-          ring1Mat.color.setHex(isLight ? 0x0891b2 : 0x22d3ee);
-          ring1Mat.opacity = isLight ? 0.42 : 0.54;
-          ring2Mat.color.setHex(isLight ? 0x0284c7 : 0x38bdf8);
-          ring2Mat.opacity = isLight ? 0.26 : 0.34;
-          ring3Mat.color.setHex(isLight ? 0x0ea5e9 : 0x67e8f9);
-          ring3Mat.opacity = isLight ? 0.20 : 0.25;
-          satMat.color.setHex(isLight ? 0x0284c7 : 0x67e8f9);
-          nodeMat.color.setHex(isLight ? 0x0284c7 : 0x38bdf8);
-          nodeMat.opacity = isLight ? 0.65 : 0.90;
-          lineMat.color.setHex(isLight ? 0x0891b2 : 0x22d3ee);
-          lineMat.opacity = isLight ? 0.18 : 0.24;
-          dustMat.color.setHex(isLight ? 0x0284c7 : 0x67e8f9);
-          dustMat.opacity = isLight ? 0.30 : 0.45;
-
-          if (horizonGrid.material) {
-            var hm = Array.isArray(horizonGrid.material) ? horizonGrid.material : [horizonGrid.material];
-            for (var hi = 0; hi < hm.length; hi++) {
-              hm[hi].opacity = isLight ? 0.11 : 0.16;
-            }
-          }
-          if (reducedMotion) renderer.render(scene, camera);
-        }
-
-        function positionHeroCenterpiece(w) {
-          if (w >= 1024) {
-            heroGroup.position.set(2.15, 0.05, -0.6);
-            heroGroup.scale.set(0.96, 0.96, 0.96);
-          } else if (w >= 640) {
-            heroGroup.position.set(0, -0.75, -1.6);
-            heroGroup.scale.set(0.84, 0.84, 0.84);
-          } else {
-            heroGroup.position.set(0, -0.85, -2.0);
-            heroGroup.scale.set(0.74, 0.74, 0.74);
-          }
-        }
-
-        // Scroll & Pointer State
-        var pointer = { tx: 0, ty: 0, x: 0, y: 0 };
-        var scrollState = { target: 0, current: 0 };
-
-        function updateScrollTarget() {
-          var docH = Math.max(1, (document.documentElement.scrollHeight || 1) - (window.innerHeight || 1));
-          scrollState.target = Math.max(0, Math.min(1, (window.scrollY || 0) / docH));
-        }
-
-        function updateNetworkGeometry(dt) {
-          var segCount = 0;
-          for (var i = 0; i < nodeCount; i++) {
-            var p = nodes[i];
-            if (dt > 0) {
-              p.x += p.vx * dt;
-              p.y += p.vy * dt;
-              p.z += p.vz * dt;
-              if (p.x < -10.5 || p.x > 10.5) p.vx = -p.vx;
-              if (p.y < -6.8 || p.y > 6.8) p.vy = -p.vy;
-              if (p.z < -8.8 || p.z > 2.0) p.vz = -p.vz;
-            }
-            nodePositions[i * 3] = p.x;
-            nodePositions[i * 3 + 1] = p.y;
-            nodePositions[i * 3 + 2] = p.z;
-          }
-          nodePosAttr.needsUpdate = true;
-
-          for (var a = 0; a < nodeCount && segCount < maxSegments; a++) {
-            var na = nodes[a];
-            for (var b = a + 1; b < nodeCount && segCount < maxSegments; b++) {
-              var nb = nodes[b];
-              var dx = na.x - nb.x;
-              var dy = na.y - nb.y;
-              var dz = na.z - nb.z;
-              if (dx * dx + dy * dy + dz * dz < linkDistSq) {
-                var idx = segCount * 6;
-                linePositions[idx] = na.x;
-                linePositions[idx + 1] = na.y;
-                linePositions[idx + 2] = na.z;
-                linePositions[idx + 3] = nb.x;
-                linePositions[idx + 4] = nb.y;
-                linePositions[idx + 5] = nb.z;
-                segCount++;
-              }
-            }
-          }
-          lineGeo.setDrawRange(0, segCount * 2);
-          linePosAttr.needsUpdate = true;
-        }
-
-        function updateSatellites(elapsed) {
-          for (var s = 0; s < satCount; s++) {
-            var o = satOrbits[s];
-            var ang = o.angle + elapsed * o.speed;
-            var x = Math.cos(ang) * o.radius;
-            var z = Math.sin(ang) * o.radius;
-            var y = Math.sin(ang * 1.4 + o.tiltX) * 0.95;
-            satDummy.position.set(x, y, z);
-            satDummy.rotation.set(elapsed * 0.7 + s, elapsed * 0.9, s);
-            satDummy.scale.set(o.scale, o.scale, o.scale);
-            satDummy.updateMatrix();
-            satInstanced.setMatrixAt(s, satDummy.matrix);
-          }
-          satInstanced.instanceMatrix.needsUpdate = true;
-        }
-
-        var rafId = 0;
-        var isPaused = false;
-        var lastTime = performance.now();
-        var elapsed = 0;
-        var resizeTimer = null;
-
-        function renderOnce(dt) {
-          elapsed += dt;
-          crystalUniforms.uTime.value = elapsed;
-
-          var damp = dt > 0 ? (1 - Math.exp(-4.6 * dt)) : 1;
-          pointer.x += (pointer.tx - pointer.x) * damp;
-          pointer.y += (pointer.ty - pointer.y) * damp;
-          scrollState.current += (scrollState.target - scrollState.current) * damp;
-
-          // Centerpiece Gyroscope & Crystal Rotation + Scroll Elevation
-          crystalMesh.rotation.y = elapsed * 0.24 + pointer.x * 0.35;
-          crystalMesh.rotation.x = elapsed * 0.14 - pointer.y * 0.25;
-          wireShellMesh.rotation.y = -elapsed * 0.16;
-          wireShellMesh.rotation.z = elapsed * 0.11;
-
-          ring1.rotation.z = elapsed * 0.32;
-          ring2.rotation.z = -elapsed * 0.24;
-          ring2.rotation.y = Math.PI * 0.28 + elapsed * 0.18;
-          ring3.rotation.y = -elapsed * 0.14;
-          ring3.rotation.x = Math.PI * 0.54 + Math.sin(elapsed * 0.4) * 0.12;
-
-          // Gently shift centerpiece backward & upward as user scrolls past Hero
-          var sc = scrollState.current;
-          var baseX = width >= 1024 ? 2.15 : 0;
-          heroGroup.position.x = baseX - sc * (width >= 1024 ? 1.85 : 0);
-          heroGroup.position.y = (width >= 1024 ? 0.05 : -0.75) + sc * 2.2;
-          heroGroup.position.z = (width >= 1024 ? -0.6 : -1.8) - sc * 4.4;
-
-          updateSatellites(elapsed);
-          updateNetworkGeometry(dt);
-
-          // Scroll-Driven Cinematic 3D Camera Rig + Cursor Parallax
-          var baseCamZ = width < 768 ? 10.6 : 9.2;
-          camera.position.x = pointer.x * 0.65 + Math.sin(sc * Math.PI) * 0.85;
-          camera.position.y = 0.2 + pointer.y * 0.45 - sc * 1.65;
-          camera.position.z = baseCamZ - sc * 3.1;
-          camera.lookAt(pointer.x * 0.15, -sc * 1.15, -2.2 - sc * 2.4);
-
-          dustField.rotation.y = elapsed * 0.018 + sc * 0.45;
-          horizonGrid.position.z = -6 + (sc * 6);
-
-          renderer.render(scene, camera);
-        }
-
-        function tick(now) {
-          if (isPaused || reducedMotion) {
-            rafId = 0;
-            return;
-          }
-          var dt = Math.min(0.05, Math.max(0.001, (now - lastTime) / 1000));
-          lastTime = now;
-          renderOnce(dt);
-          rafId = window.requestAnimationFrame(tick);
-        }
-
-        function start3DLoop() {
-          if (reducedMotion || isPaused || rafId) return;
-          lastTime = performance.now();
-          rafId = window.requestAnimationFrame(tick);
-        }
-
-        function stop3DLoop() {
-          if (rafId) {
-            window.cancelAnimationFrame(rafId);
-            rafId = 0;
-          }
-        }
-
-        function handleResize() {
-          width = window.innerWidth || document.documentElement.clientWidth || 1024;
-          height = window.innerHeight || document.documentElement.clientHeight || 768;
-          isMobile = width < 768;
-          renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMobile ? 1.5 : 2));
-          renderer.setSize(width, height, false);
-          camera.aspect = width / Math.max(1, height);
-          camera.updateProjectionMatrix();
-          positionHeroCenterpiece(width);
-          if (reducedMotion) renderOnce(0);
-        }
-
-        window.addEventListener('pointermove', function (e) {
-          pointer.tx = (e.clientX / Math.max(1, width)) * 2 - 1;
-          pointer.ty = -((e.clientY / Math.max(1, height)) * 2 - 1);
-        }, { passive: true });
-
-        window.addEventListener('scroll', updateScrollTarget, { passive: true });
-
-        window.addEventListener('resize', function () {
-          if (resizeTimer) clearTimeout(resizeTimer);
-          resizeTimer = setTimeout(handleResize, 140);
-        }, { passive: true });
-
-        document.addEventListener('visibilitychange', function () {
-          if (document.hidden) {
-            isPaused = true;
-            stop3DLoop();
-          } else {
-            isPaused = false;
-            start3DLoop();
-          }
-        });
-
-        canvas.addEventListener('webglcontextlost', function (e) {
-          e.preventDefault();
-          isPaused = true;
-          stop3DLoop();
-          canvas.classList.add('hidden');
-          if (fallbackCanvas) {
-            fallbackCanvas.classList.remove('hidden');
-            initParticleNetwork();
-          }
-        });
-
-        window.__irawanSync3DTheme = sync3DTheme;
-        if (fallbackCanvas) fallbackCanvas.classList.add('hidden');
-        canvas.classList.remove('hidden');
-
-        positionHeroCenterpiece(width);
-        updateScrollTarget();
-        sync3DTheme();
-        renderOnce(0);
-        if (!reducedMotion) start3DLoop();
-        return true;
-      }
-
-      // === SPATIAL CSS 3D HERO PARALLAX & INTERACTIVE 3D CARD TILT + GLARE ===
-      function initSpatial3DTilt() {
-        var supportsFinePointer = false;
-        var reducedMotion = false;
-        try {
-          supportsFinePointer = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-          reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        } catch (e) {}
-        if (!supportsFinePointer || reducedMotion) return;
-
-        // 1. Hero 3D Multi-Layer Portrait Stage Parallax
-        var heroSection = byId('beranda');
-        var heroStage = byId('hero-3d-stage');
-        if (heroSection && heroStage) {
-          heroSection.addEventListener('pointermove', function (e) {
-            var rect = heroSection.getBoundingClientRect();
-            if (!rect.width || !rect.height) return;
-            var nx = ((e.clientX - rect.left) / rect.width) * 2 - 1;
-            var ny = ((e.clientY - rect.top) / rect.height) * 2 - 1;
-            var rotY = (nx * 7.5).toFixed(2);
-            var rotX = (-ny * 5.5).toFixed(2);
-            heroStage.style.transform = 'rotateX(' + rotX + 'deg) rotateY(' + rotY + 'deg)';
-          }, { passive: true });
-
-          heroSection.addEventListener('pointerleave', function () {
-            heroStage.style.transform = 'rotateX(0deg) rotateY(0deg)';
-          }, { passive: true });
-        }
-
-        // 2. Delegated 3D Tilt & Specular Light Glare for Bento Cards (.tilt-3d-card)
-        var activeCard = null;
-        document.addEventListener('pointermove', function (e) {
-          var card = e.target && e.target.closest ? e.target.closest('.tilt-3d-card') : null;
-          if (activeCard && activeCard !== card) {
-            activeCard.classList.remove('is-tilting');
-            activeCard.style.transform = '';
-            activeCard = null;
-          }
-          if (!card) return;
-          activeCard = card;
-          var rect = card.getBoundingClientRect();
-          if (!rect.width || !rect.height) return;
-          var px = (e.clientX - rect.left) / rect.width;
-          var py = (e.clientY - rect.top) / rect.height;
-          var rotY = ((px - 0.5) * 11).toFixed(2);
-          var rotX = ((0.5 - py) * 9).toFixed(2);
-          card.classList.add('is-tilting');
-          card.style.setProperty('--glare-x', (px * 100).toFixed(1) + '%');
-          card.style.setProperty('--glare-y', (py * 100).toFixed(1) + '%');
-          card.style.transform = 'perspective(900px) rotateX(' + rotX + 'deg) rotateY(' + rotY + 'deg) translateY(-3px)';
-        }, { passive: true });
-
-        document.addEventListener('pointerleave', function () {
-          if (activeCard) {
-            activeCard.classList.remove('is-tilting');
-            activeCard.style.transform = '';
-            activeCard = null;
-          }
-        }, { passive: true });
-      }
-
       // === INITIALIZATION ===
       document.addEventListener('DOMContentLoaded', function () {
         installExternalGasBridge();
         initThemeFromStorage();
-        var webglActive = init3DCyberScene();
-        if (!webglActive) {
-          var fbCanvas = byId('bg-particle-canvas');
-          if (fbCanvas) fbCanvas.classList.remove('hidden');
-          initParticleNetwork();
-        }
-        initSpatial3DTilt();
+        initParticleNetwork();
         initLangFromStorage();
         bindEvents();
         setupScrollSpy();
