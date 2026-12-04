@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * IRAWAN LABS — BACKEND CONTROLLER GOOGLE APPS SCRIPT (Code.gs) v2.2.0
+ * IRAWAN LABS — BACKEND CONTROLLER GOOGLE APPS SCRIPT (Code.gs) v2.3.0
  * ============================================================================
  * Arsitektur:
  * - Index-Based Column Mapping (kebal terhadap perubahan teks label header).
@@ -9,7 +9,7 @@
  * - Backend Search, Filter & Pagination (queryStudiKasus & queryPortfolioKarya).
  * - Auto-Log Prospek dengan Sequential Unique ID (EST-YYYYMM-XXX) + LockService.
  * - Admin Portfolio CRUD (Profil, Resume, Karya, Testimoni, Skill, Proses) + Hybrid Upload.
- * - CORS-Friendly JSON API (doPost) dengan Strict Allowlist 21 aksi untuk Vercel frontend.
+ * - CORS-Friendly JSON API (doPost) dengan Strict Allowlist 22 aksi untuk Vercel frontend.
  */
 
 var SHEET_NAMES = {
@@ -151,7 +151,7 @@ var PORTFOLIO_MEDIA_FOLDER_NAME = 'IrawanLabsPortfolioMedia';
 function doGet(e) {
   if (e && e.parameter && String(e.parameter.ping || '') === '1') {
     return ContentService
-      .createTextOutput(JSON.stringify({ ok: true, service: 'Irawan Labs API', version: '2.2.0' }))
+      .createTextOutput(JSON.stringify({ ok: true, service: 'Irawan Labs API', version: '2.3.0' }))
       .setMimeType(ContentService.MimeType.JSON);
   }
   var template = HtmlService.createTemplateFromFile('Index');
@@ -196,7 +196,8 @@ function doPost(e) {
       deletePortfolioSkillItem: function (a) { return deletePortfolioSkillItem(a[0], a[1]); },
       savePortfolioProcessItem: function (a) { return savePortfolioProcessItem(a[0], a[1]); },
       deletePortfolioProcessItem: function (a) { return deletePortfolioProcessItem(a[0], a[1]); },
-      uploadPortfolioImage: function (a) { return uploadPortfolioImage(a[0], a[1]); }
+      uploadPortfolioImage: function (a) { return uploadPortfolioImage(a[0], a[1]); },
+      uploadPortfolioVideo: function (a) { return uploadPortfolioVideo(a[0], a[1]); }
     };
 
     if (!action || typeof rpcMap[action] !== 'function') {
@@ -1968,6 +1969,89 @@ function uploadPortfolioImage(token, payload) {
     return {
       ok: false,
       message: 'Gagal memproses gambar: ' + err.message
+    };
+  }
+}
+
+/**
+ * Admin Upload Video Demo Karya (Laptop & HP -> Google Drive):
+ * Menyimpan file video (.mp4 / .webm / .mov, maks. 15 MB) ke folder Google Drive `IrawanLabsPortfolioMedia`
+ * dengan akses baca publik dan mengembalikan URL Drive agar siap disisipkan ke PortfolioKarya.
+ */
+function uploadPortfolioVideo(token, payload) {
+  var auth = checkAdminToken_(token, true);
+  if (!auth.ok) return { ok: false, unauthorized: true, message: auth.message };
+
+  try {
+    var input = payload || {};
+    var rawMime = String(input.mimeType || '').trim().toLowerCase();
+    var rawFileName = String(input.fileName || 'portfolio-video').trim();
+    var allowedMimes = {
+      'video/mp4': 'mp4',
+      'video/webm': 'webm',
+      'video/quicktime': 'mov',
+      'video/x-m4v': 'm4v'
+    };
+    var ext = allowedMimes[rawMime] || '';
+    var mimeType = rawMime;
+
+    if (!ext) {
+      if (/\.webm$/i.test(rawFileName)) { ext = 'webm'; mimeType = 'video/webm'; }
+      else if (/\.mov$/i.test(rawFileName)) { ext = 'mov'; mimeType = 'video/quicktime'; }
+      else if (/\.(mp4|m4v)$/i.test(rawFileName)) { ext = 'mp4'; mimeType = 'video/mp4'; }
+    }
+    if (!ext) {
+      return { ok: false, message: 'Format video harus MP4, WEBM, atau MOV.' };
+    }
+
+    var rawInput = String(input.base64Data || '').trim();
+    var base64Raw = rawInput;
+    if (base64Raw.indexOf(',') !== -1) {
+      base64Raw = base64Raw.split(',')[1];
+    }
+    if (!base64Raw) {
+      return { ok: false, message: 'Data video kosong.' };
+    }
+
+    var bytes = Utilities.base64Decode(base64Raw);
+    if (bytes.length > 15 * 1024 * 1024) {
+      return { ok: false, message: 'Ukuran video maksimal 15 MB untuk upload langsung. Gunakan link YouTube / Google Drive untuk file lebih besar.' };
+    }
+
+    var safeBaseName = rawFileName
+      .replace(/\.[^.]+$/, '')
+      .replace(/[^a-zA-Z0-9_-]/g, '-')
+      .substring(0, 48) || 'portfolio-video';
+    var ts = Utilities.formatDate(new Date(), Session.getScriptTimeZone() || 'Asia/Jakarta', 'yyyyMMdd-HHmmss');
+    var finalName = safeBaseName + '-' + ts + '.' + ext;
+
+    try {
+      var folderInfo = ensurePortfolioMediaFolder_();
+      var folder = DriveApp.getFolderById(folderInfo.id);
+      var blob = Utilities.newBlob(bytes, mimeType, finalName);
+      var file = folder.createFile(blob);
+      file.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
+
+      var fileId = file.getId();
+      return {
+        ok: true,
+        storage: 'drive',
+        fileId: fileId,
+        fileName: finalName,
+        url: 'https://drive.google.com/file/d/' + fileId + '/view',
+        previewUrl: 'https://drive.google.com/file/d/' + fileId + '/preview'
+      };
+    } catch (driveErr) {
+      return {
+        ok: false,
+        needsDriveAuth: true,
+        message: 'Izin Google Drive belum aktif atau gagal unggah (' + driveErr.message + '). Buka Google Sheets -> menu Irawan Labs Admin -> 3. Aktifkan Izin Upload Google Drive, lalu ulangi.'
+      };
+    }
+  } catch (err) {
+    return {
+      ok: false,
+      message: 'Gagal memproses video: ' + err.message
     };
   }
 }

@@ -73,57 +73,57 @@
 
     html[data-theme="light"] {
       color-scheme: light;
-      --bg-canvas: #CFE6F9;
-      --bg-canvas-2: #C0DDF6;
-      --grid-line: rgba(3, 105, 161, 0.068);
-      --ambient-1: rgba(56, 189, 248, 0.24);
-      --ambient-2: rgba(14, 165, 233, 0.16);
+      --bg-canvas: #AECBEB;
+      --bg-canvas-2: #9DBEE2;
+      --grid-line: rgba(3, 82, 128, 0.08);
+      --ambient-1: rgba(56, 189, 248, 0.16);
+      --ambient-2: rgba(14, 165, 233, 0.11);
 
-      --nav-bg: rgba(202, 230, 252, 0.90);
-      --nav-border: rgba(3, 105, 161, 0.18);
+      --nav-bg: rgba(168, 200, 234, 0.90);
+      --nav-border: rgba(3, 82, 128, 0.22);
 
-      --glass-bg: rgba(224, 240, 254, 0.78);
-      --glass-bg-strong: rgba(232, 244, 255, 0.92);
-      --glass-bg-soft: rgba(206, 231, 252, 0.78);
-      --glass-border: rgba(3, 105, 161, 0.20);
-      --glass-border-hover: rgba(2, 132, 199, 0.52);
-      --glass-highlight: rgba(255, 255, 255, 0.62);
-      --glass-shadow: 0 14px 34px -16px rgba(12, 46, 88, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.65);
-      --glass-shadow-hover: 0 20px 42px -16px rgba(3, 105, 161, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.78);
+      --glass-bg: rgba(186, 214, 242, 0.80);
+      --glass-bg-strong: rgba(198, 223, 247, 0.92);
+      --glass-bg-soft: rgba(175, 206, 238, 0.82);
+      --glass-border: rgba(3, 82, 128, 0.24);
+      --glass-border-hover: rgba(2, 112, 172, 0.56);
+      --glass-highlight: rgba(255, 255, 255, 0.42);
+      --glass-shadow: 0 14px 34px -16px rgba(10, 38, 72, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.44);
+      --glass-shadow-hover: 0 20px 42px -16px rgba(3, 82, 128, 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.54);
 
-      --input-bg: #DFEFFD;
-      --input-border: rgba(3, 105, 161, 0.25);
+      --input-bg: #BFD9F3;
+      --input-border: rgba(3, 82, 128, 0.28);
       --input-focus: #0284C7;
 
-      --text-main: #0A1E36;
-      --text-muted: #2F4C69;
-      --text-soft: #4A6A8A;
-      --border-soft: rgba(3, 105, 161, 0.14);
+      --text-main: #08182E;
+      --text-muted: #1E3A58;
+      --text-soft: #3D5B7A;
+      --border-soft: rgba(3, 82, 128, 0.18);
 
       --cyan: #0369A1;
       --cyan-strong: #0284C7;
       --cyan-deep: #075985;
       --cyan-ink: #F0F9FF;
-      --cyan-soft: rgba(2, 132, 199, 0.12);
-      --cyan-glow: 0 10px 24px -6px rgba(3, 105, 161, 0.36);
+      --cyan-soft: rgba(2, 132, 199, 0.15);
+      --cyan-glow: 0 10px 24px -6px rgba(3, 82, 128, 0.36);
 
       --emerald: #047857;
-      --emerald-soft: rgba(16, 185, 129, 0.12);
-      --emerald-border: rgba(16, 185, 129, 0.32);
+      --emerald-soft: rgba(16, 185, 129, 0.14);
+      --emerald-border: rgba(16, 185, 129, 0.36);
 
       --rose: #BE123C;
-      --rose-soft: rgba(225, 29, 72, 0.10);
-      --rose-border: rgba(225, 29, 72, 0.26);
+      --rose-soft: rgba(225, 29, 72, 0.12);
+      --rose-border: rgba(225, 29, 72, 0.28);
 
       --amber: #B45309;
-      --amber-soft: rgba(217, 119, 6, 0.12);
-      --amber-border: rgba(217, 119, 6, 0.30);
+      --amber-soft: rgba(217, 119, 6, 0.14);
+      --amber-border: rgba(217, 119, 6, 0.32);
 
-      --skeleton-a: rgba(3, 105, 161, 0.16);
-      --skeleton-b: rgba(56, 189, 248, 0.22);
-      --modal-bg: #DCEEFB;
-      --modal-backdrop: rgba(10, 30, 54, 0.54);
-      --bar-track: rgba(3, 105, 161, 0.14);
+      --skeleton-a: rgba(3, 82, 128, 0.18);
+      --skeleton-b: rgba(56, 189, 248, 0.24);
+      --modal-bg: #BFD9F3;
+      --modal-backdrop: rgba(8, 24, 46, 0.58);
+      --bar-track: rgba(3, 82, 128, 0.18);
     }
 
     * {
@@ -1962,10 +1962,27 @@
           </div>
           <p id="ew-gambar-status" class="text-[11px] font-semibold text-muted"></p>
         </div>
-        <div>
-          <label for="ew-video" class="block text-xs font-bold text-muted mb-1">Video Demo Proyek (Opsional — YouTube, Google Drive, Vimeo, atau .mp4)</label>
-          <input id="ew-video" type="url" class="cyber-input" placeholder="https://youtu.be/... atau link Google Drive / .mp4">
-          <p class="mt-1 text-[11px] text-soft">Kosongkan jika hanya menampilkan gambar. Link YouTube otomatis memunculkan thumbnail &amp; pemutar video langsung.</p>
+        <div class="bento-subcard p-3.5 space-y-2.5">
+          <label for="ew-video" class="block text-xs font-bold text-main">Video Demo Proyek (Upload Laptop / HP maks. 15 MB atau Tempel URL)</label>
+          <div class="flex flex-col sm:flex-row gap-2">
+            <input id="ew-video" type="url" class="cyber-input flex-1" placeholder="https://youtu.be/... atau klik Upload Laptop / HP">
+            <label class="btn-glass !min-h-[42px] shrink-0 cursor-pointer text-xs">
+              <svg class="text-cyan-accent" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="23 7 16 12 23 17 23 7"></polygon><rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect></svg>
+              <span data-i18n="pfUploadBtn">Upload Laptop / HP</span>
+              <input id="ew-video-file" type="file" accept="video/mp4,video/webm,video/quicktime,.mp4,.webm,.mov" class="hidden">
+            </label>
+          </div>
+          <div id="ew-video-info-wrap" class="hidden items-center justify-between gap-3 p-2.5 rounded-xl border border-soft">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="w-8 h-8 rounded-lg flex items-center justify-center shrink-0 text-cyan-accent" style="background: var(--cyan-soft);">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" stroke="none"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
+              </span>
+              <span id="ew-video-mode-label" class="text-[11px] font-bold text-main truncate"></span>
+            </div>
+            <button id="ew-video-clear" type="button" class="text-[11px] font-extrabold bg-transparent border-0 cursor-pointer shrink-0 hover:underline" style="color: var(--rose);" data-i18n="pfBtnRemoveVideo">Hapus Video</button>
+          </div>
+          <p id="ew-video-status" class="text-[11px] font-semibold text-muted"></p>
+          <p class="text-[11px] text-soft">Kosongkan jika hanya menampilkan gambar. Upload langsung dari Laptop/HP (MP4/WEBM/MOV maks. 15 MB) otomatis tersimpan di Google Drive.</p>
         </div>
         <div><label class="block text-xs font-bold text-muted mb-1">Tautan Demo / Web (Opsional)</label><input id="ew-demo" type="url" class="cyber-input" placeholder="https://..."></div>
         <div><label class="block text-xs font-bold text-muted mb-1">Deskripsi Proyek</label><textarea id="ew-desc" rows="3" class="cyber-input"></textarea></div>
@@ -2132,7 +2149,7 @@
           'savePortfolioTestimonialItem', 'deletePortfolioTestimonialItem',
           'savePortfolioSkillItem', 'deletePortfolioSkillItem',
           'savePortfolioProcessItem', 'deletePortfolioProcessItem',
-          'uploadPortfolioImage'
+          'uploadPortfolioImage', 'uploadPortfolioVideo'
         ];
 
         function createRunner(successFn, failureFn) {
@@ -2353,7 +2370,12 @@
           "pfBadgeVideo": "Video",
           "pfTabPlayVideo": "Putar Video",
           "pfTabViewImage": "Lihat Gambar",
-          "pfBtnOpenVideo": "Buka Video"
+          "pfBtnOpenVideo": "Buka Video",
+          "pfBtnRemoveVideo": "Hapus Video",
+          "pfVideoUploading": "Mengunggah video ke Google Drive...",
+          "pfVideoUploadDone": "Video berhasil diunggah ke Google Drive.",
+          "pfVideoUploadInvalid": "Pilih file video valid (MP4, WEBM, atau MOV, maks. 15 MB).",
+          "pfVideoNoBackend": "Upload video membutuhkan koneksi backend Google Apps Script."
         },
         "en": {
           "badge": "EN",
@@ -2527,7 +2549,12 @@
           "pfBadgeVideo": "Video",
           "pfTabPlayVideo": "Play Video",
           "pfTabViewImage": "View Image",
-          "pfBtnOpenVideo": "Open Video"
+          "pfBtnOpenVideo": "Open Video",
+          "pfBtnRemoveVideo": "Remove Video",
+          "pfVideoUploading": "Uploading video to Google Drive...",
+          "pfVideoUploadDone": "Video uploaded to Google Drive successfully.",
+          "pfVideoUploadInvalid": "Please select a valid video file (MP4, WEBM, or MOV, max 15 MB).",
+          "pfVideoNoBackend": "Video upload requires an active Google Apps Script backend connection."
         },
         "zh-CN": {
           "badge": "中文",
@@ -2701,7 +2728,12 @@
           "pfBadgeVideo": "视频演示",
           "pfTabPlayVideo": "播放视频",
           "pfTabViewImage": "查看图片",
-          "pfBtnOpenVideo": "打开视频"
+          "pfBtnOpenVideo": "打开视频",
+          "pfBtnRemoveVideo": "移除视频",
+          "pfVideoUploading": "正在将视频上传至 Google Drive...",
+          "pfVideoUploadDone": "视频已成功上传至 Google Drive。",
+          "pfVideoUploadInvalid": "请选择有效的视频文件（MP4、WEBM 或 MOV，最大 15 MB）。",
+          "pfVideoNoBackend": "视频上传需要连接 Google Apps Script 后端。"
         },
         "ja": {
           "badge": "日本語",
@@ -2875,7 +2907,12 @@
           "pfBadgeVideo": "動画",
           "pfTabPlayVideo": "動画を再生",
           "pfTabViewImage": "画像を見る",
-          "pfBtnOpenVideo": "動画を開く"
+          "pfBtnOpenVideo": "動画を開く",
+          "pfBtnRemoveVideo": "動画を削除",
+          "pfVideoUploading": "Google Drive に動画をアップロードしています...",
+          "pfVideoUploadDone": "Google Drive への動画アップロードが完了いたしました。",
+          "pfVideoUploadInvalid": "有効な動画ファイル（MP4・WEBM・MOV、最大15MB）をご選択ください。",
+          "pfVideoNoBackend": "動画アップロードには Google Apps Script バックエンド接続が必要です。"
         },
         "vi": {
           "badge": "VI",
@@ -3049,7 +3086,12 @@
           "pfBadgeVideo": "Video",
           "pfTabPlayVideo": "Phát Video",
           "pfTabViewImage": "Xem Hình Ảnh",
-          "pfBtnOpenVideo": "Mở Video"
+          "pfBtnOpenVideo": "Mở Video",
+          "pfBtnRemoveVideo": "Xóa Video",
+          "pfVideoUploading": "Đang tải video lên Google Drive...",
+          "pfVideoUploadDone": "Đã tải video lên Google Drive thành công.",
+          "pfVideoUploadInvalid": "Vui lòng chọn tệp video hợp lệ (MP4, WEBM hoặc MOV, tối đa 15 MB).",
+          "pfVideoNoBackend": "Tải video lên yêu cầu kết nối máy chủ Google Apps Script."
         },
         "ko": {
           "badge": "한국어",
@@ -3223,7 +3265,12 @@
           "pfBadgeVideo": "영상",
           "pfTabPlayVideo": "영상 재생",
           "pfTabViewImage": "이미지 보기",
-          "pfBtnOpenVideo": "영상 열기"
+          "pfBtnOpenVideo": "영상 열기",
+          "pfBtnRemoveVideo": "영상 삭제",
+          "pfVideoUploading": "Google Drive에 영상을 업로드하는 중...",
+          "pfVideoUploadDone": "영상이 Google Drive에 업로드되었습니다.",
+          "pfVideoUploadInvalid": "유효한 영상 파일(MP4, WEBM 또는 MOV, 최대 15MB)을 선택해 주십시오.",
+          "pfVideoNoBackend": "영상 업로드에는 Google Apps Script 백엔드 연결이 필요합니다."
         }
       };
 
@@ -5280,6 +5327,7 @@
       // === ADMIN CRUD: 3. SELECTED WORK ===
       function openEditWorkModal(id) {
         setText('ew-gambar-status', '');
+        setText('ew-video-status', '');
         if (!id) {
           setText('modal-work-heading', t('pfModalAddWork'));
           setInputVal('ew-id', '');
@@ -5288,7 +5336,7 @@
           setInputVal('ew-tahun', String(new Date().getFullYear()));
           setInputVal('ew-urutan', '1');
           setImageFieldValue('ew-gambar', '');
-          setInputVal('ew-video', '');
+          setVideoFieldState('', '');
           setInputVal('ew-demo', '');
           setInputVal('ew-desc', '');
           openModal('modal-edit-work');
@@ -5308,7 +5356,7 @@
           setInputVal('ew-tahun', found.tahun || '');
           setInputVal('ew-urutan', found.urutan || 1);
           setImageFieldValue('ew-gambar', found.gambarUrl || '');
-          setInputVal('ew-video', found.videoUrl || '');
+          setVideoFieldState(found.videoUrl || '', '');
           setInputVal('ew-demo', found.tautanDemo || '');
           setInputVal('ew-desc', found.deskripsi || '');
           openModal('modal-edit-work');
@@ -5743,6 +5791,131 @@
         });
       }
 
+      // === HYBRID UPLOAD VIDEO (LAPTOP / HP -> GOOGLE DRIVE) ===
+      function setVideoFieldState(val, customLabel) {
+        var clean = String(val || '').trim();
+        var urlEl = byId('ew-video');
+        var wrapEl = byId('ew-video-info-wrap');
+        var lblEl = byId('ew-video-mode-label');
+        if (urlEl) urlEl.value = clean;
+        if (wrapEl && lblEl) {
+          if (clean && /^https?:\/\//i.test(clean)) {
+            lblEl.textContent = customLabel || clean.replace(/^https?:\/\//i, '');
+            wrapEl.classList.remove('hidden');
+            wrapEl.classList.add('flex');
+          } else {
+            lblEl.textContent = '';
+            wrapEl.classList.add('hidden');
+            wrapEl.classList.remove('flex');
+          }
+        }
+      }
+
+      function bindVideoUploadInput() {
+        var urlEl = byId('ew-video');
+        var fileEl = byId('ew-video-file');
+        var clearBtn = byId('ew-video-clear');
+        var statusId = 'ew-video-status';
+
+        if (urlEl) {
+          urlEl.addEventListener('input', function () {
+            var typed = String(urlEl.value || '').trim();
+            var wrapEl = byId('ew-video-info-wrap');
+            var lblEl = byId('ew-video-mode-label');
+            if (wrapEl && lblEl) {
+              if (typed && /^https?:\/\//i.test(typed)) {
+                lblEl.textContent = typed.replace(/^https?:\/\//i, '');
+                wrapEl.classList.remove('hidden');
+                wrapEl.classList.add('flex');
+              } else {
+                lblEl.textContent = '';
+                wrapEl.classList.add('hidden');
+                wrapEl.classList.remove('flex');
+              }
+            }
+          });
+        }
+
+        if (clearBtn) {
+          clearBtn.addEventListener('click', function () {
+            setVideoFieldState('', '');
+            setText(statusId, '');
+          });
+        }
+
+        if (!fileEl) return;
+        fileEl.addEventListener('change', function () {
+          var file = fileEl.files && fileEl.files[0];
+          fileEl.value = '';
+          if (!file) return;
+          if (!STATE.adminToken) {
+            handleUnauthorizedAdmin(t('pfToastSessionExpired'));
+            return;
+          }
+
+          var fname = String(file.name || '');
+          var ftype = String(file.type || '').toLowerCase();
+          var isVideoType = (ftype === 'video/mp4' || ftype === 'video/webm' || ftype === 'video/quicktime' || ftype === 'video/x-m4v') ||
+            /\.(mp4|webm|mov|m4v)$/i.test(fname);
+          if (!isVideoType || file.size > 15 * 1024 * 1024) {
+            setText(statusId, t('pfVideoUploadInvalid'));
+            showToast(t('pfVideoUploadInvalid'), 'warn');
+            return;
+          }
+
+          if (!hasAppsScriptRuntime()) {
+            setText(statusId, t('pfVideoNoBackend'));
+            showToast(t('pfVideoNoBackend'), 'warn');
+            return;
+          }
+
+          setText(statusId, t('pfVideoUploading'));
+          var reader = new FileReader();
+          reader.onload = function (ev) {
+            var dataUrl = ev && ev.target ? String(ev.target.result || '') : '';
+            if (!dataUrl) {
+              setText(statusId, t('pfVideoUploadInvalid'));
+              showToast(t('pfVideoUploadInvalid'), 'error');
+              return;
+            }
+            var cleanName = fname.replace(/\.[^.]+$/, '') || 'portfolio-video';
+            var saveBtn = byId('btn-save-work');
+            if (saveBtn) saveBtn.disabled = true;
+
+            window.google.script.run
+              .withSuccessHandler(function (res) {
+                if (saveBtn) saveBtn.disabled = false;
+                if (!res || !res.ok) {
+                  if (res && res.unauthorized) { handleUnauthorizedAdmin(res.message); return; }
+                  var errMsg = (res && res.message) ? res.message : t('errGeneric');
+                  setText(statusId, errMsg);
+                  showToast(errMsg, 'error');
+                  return;
+                }
+                setVideoFieldState(res.url || '', res.fileName || fname);
+                setText(statusId, t('pfVideoUploadDone'));
+                showToast(t('pfVideoUploadDone'), 'success');
+              })
+              .withFailureHandler(function (err) {
+                if (saveBtn) saveBtn.disabled = false;
+                var msg = (err && err.message) ? err.message : t('errConnLost');
+                setText(statusId, msg);
+                showToast(msg, 'error');
+              })
+              .uploadPortfolioVideo(STATE.adminToken, {
+                base64Data: dataUrl,
+                mimeType: ftype || 'video/mp4',
+                fileName: cleanName + (/\.(mp4|webm|mov|m4v)$/i.test(fname) ? fname.match(/\.(mp4|webm|mov|m4v)$/i)[0] : '.mp4')
+              });
+          };
+          reader.onerror = function () {
+            setText(statusId, t('pfVideoUploadInvalid'));
+            showToast(t('pfVideoUploadInvalid'), 'error');
+          };
+          reader.readAsDataURL(file);
+        });
+      }
+
       // === TOP NAVBAR SCROLL-SPY ===
       function setActiveTopNav(sectionId) {
         var links = document.querySelectorAll('#desktop-nav-list .nav-link');
@@ -6049,6 +6222,7 @@
 
         bindImageUploadInput('ep-foto', 900);
         bindImageUploadInput('ew-gambar', 1200);
+        bindVideoUploadInput();
         bindImageUploadInput('et-foto', 600);
       }
 
@@ -6088,9 +6262,9 @@
           [103, 232, 249]  // Ice Cyan #67E8F9
         ];
         var LIGHT_NODE_RGB = [
-          [3, 105, 161],   // Soft Ocean Blue #0369A1
-          [2, 132, 199],   // Sky Sapphire #0284C7
-          [8, 145, 178]    // Calm Cyan #0891B2
+          [7, 89, 133],    // Dimmed Dusk Navy-Cyan #075985
+          [3, 105, 161],   // Calm Ocean Blue #0369A1
+          [14, 116, 144]   // Muted Petrol Teal #0E7490
         ];
 
         function getConfigForWidth(w) {
@@ -6153,10 +6327,10 @@
           ctx.clearRect(0, 0, width, height);
           var isLight = STATE.theme === 'light';
           var palette = isLight ? LIGHT_NODE_RGB : DARK_NODE_RGB;
-          var lineRgb = isLight ? '3, 105, 161' : '34, 211, 238';
-          var pointerLineRgb = isLight ? '2, 132, 199' : '103, 232, 249';
-          var maxLineAlpha = isLight ? 0.26 : 0.36;
-          var maxPointerAlpha = isLight ? 0.46 : 0.62;
+          var lineRgb = isLight ? '7, 89, 133' : '34, 211, 238';
+          var pointerLineRgb = isLight ? '3, 105, 161' : '103, 232, 249';
+          var maxLineAlpha = isLight ? 0.24 : 0.36;
+          var maxPointerAlpha = isLight ? 0.42 : 0.62;
           var linkDistSq = linkDist * linkDist;
           var pointerDistSq = pointerDist * pointerDist;
           var count = particles.length;
