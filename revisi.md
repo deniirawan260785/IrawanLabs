@@ -1,3 +1,3 @@
-# revisi.md
+# revisi.md — Catatan Revisi Aktif (Clean Context)
 
-*Tidak ada rencana revisi aktif saat ini (seluruh perubahan `v2.0.3` telah diimplementasikan dan disinkronkan ke `prd.md`).*
+_Tidak ada draf revisi tertunda. Seluruh perubahan `v2.1.0` telah diimplementasikan, diverifikasi, dan disinkronkan ke `prd.md`._

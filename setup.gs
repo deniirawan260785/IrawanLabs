@@ -545,9 +545,10 @@ function getDatabaseSchemas_() {
         'deskripsi',
         'tautan_demo',
         'tahun',
-        'urutan'
+        'urutan',
+        'video_url'
       ],
-      columnWidths: [145, 250, 140, 260, 340, 220, 80, 80],
+      columnWidths: [145, 250, 140, 260, 340, 220, 80, 80, 260],
       currencyColumns: [],
       seedRows: [
         [
@@ -558,7 +559,8 @@ function getDatabaseSchemas_() {
           'Aplikasi input surat jalan seluler dengan validasi nomor resi otomatis dan konversi PDF satu klik untuk tim operasional shift malam.',
           '',
           '2026',
-          1
+          1,
+          ''
         ],
         [
           'PRJ-202612-002',
@@ -568,7 +570,8 @@ function getDatabaseSchemas_() {
           'Pemantauan arus masuk-keluar barang berbasis peran (Operator, Supervisor, Owner) lengkap dengan log audit anti-selisih.',
           '',
           '2026',
-          2
+          2,
+          ''
         ],
         [
           'PRJ-202612-003',
@@ -578,7 +581,8 @@ function getDatabaseSchemas_() {
           'Manajemen 50+ unit hunian sewa dengan pengingat WhatsApp otomatis dan rekonsiliasi pembayaran real-time.',
           '',
           '2025',
-          3
+          3,
+          ''
         ],
         [
           'PRJ-202612-004',
@@ -588,7 +592,8 @@ function getDatabaseSchemas_() {
           'Pencatatan transaksi cepat dari perangkat seluler dengan cetak struk PDF instan dan ringkasan laba harian otomatis.',
           '',
           '2025',
-          4
+          4,
+          ''
         ]
       ]
     },

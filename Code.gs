@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * IRAWAN LABS — BACKEND CONTROLLER GOOGLE APPS SCRIPT (Code.gs) v2.0.0
+ * IRAWAN LABS — BACKEND CONTROLLER GOOGLE APPS SCRIPT (Code.gs) v2.1.0
  * ============================================================================
  * Arsitektur:
  * - Index-Based Column Mapping (kebal terhadap perubahan teks label header).
@@ -97,7 +97,8 @@ var COL_P_KARYA = {
   DESKRIPSI: 4,        // Kolom E
   TAUTAN_DEMO: 5,      // Kolom F
   TAHUN: 6,            // Kolom G
-  URUTAN: 7            // Kolom H
+  URUTAN: 7,           // Kolom H
+  VIDEO_URL: 8         // Kolom I (YouTube / Google Drive / Vimeo / MP4)
 };
 
 var COL_P_TESTI = {
@@ -136,7 +137,7 @@ var SUPPORTED_LANGS = {
 };
 
 var CACHE_KEY_PREFIX = 'IRAWAN_LABS_DATA_V3_';
-var CACHE_KEY_PORTFOLIO_PREFIX = 'IRAWAN_LABS_PORTFOLIO_V3_';
+var CACHE_KEY_PORTFOLIO_PREFIX = 'IRAWAN_LABS_PORTFOLIO_V4_';
 var CACHE_KEY_MAIN = CACHE_KEY_PREFIX + 'id';
 var CACHE_TTL_SECONDS = 21600; // 6 jam (6 * 60 * 60)
 var ADMIN_SESSION_PREFIX = 'IRAWAN_ADMIN_SESS_';
@@ -150,7 +151,7 @@ var PORTFOLIO_MEDIA_FOLDER_NAME = 'IrawanLabsPortfolioMedia';
 function doGet(e) {
   if (e && e.parameter && String(e.parameter.ping || '') === '1') {
     return ContentService
-      .createTextOutput(JSON.stringify({ ok: true, service: 'Irawan Labs API', version: '2.0.2' }))
+      .createTextOutput(JSON.stringify({ ok: true, service: 'Irawan Labs API', version: '2.1.0' }))
       .setMimeType(ContentService.MimeType.JSON);
   }
   var template = HtmlService.createTemplateFromFile('Index');
@@ -227,6 +228,7 @@ function clearAppCache() {
     for (var i = 0; i < langKeys.length; i++) {
       keys.push(CACHE_KEY_PREFIX + langKeys[i]);
       keys.push(CACHE_KEY_PORTFOLIO_PREFIX + langKeys[i]);
+      keys.push('IRAWAN_LABS_PORTFOLIO_V3_' + langKeys[i]);
       keys.push('IRAWAN_LABS_PORTFOLIO_V2_' + langKeys[i]);
       keys.push('IRAWAN_LABS_PORTFOLIO_V1_' + langKeys[i]);
       keys.push('IRAWAN_LABS_DATA_V2_' + langKeys[i]);
@@ -251,6 +253,7 @@ function clearPortfolioCache_() {
     var langKeys = Object.keys(SUPPORTED_LANGS);
     for (var i = 0; i < langKeys.length; i++) {
       keys.push(CACHE_KEY_PORTFOLIO_PREFIX + langKeys[i]);
+      keys.push('IRAWAN_LABS_PORTFOLIO_V3_' + langKeys[i]);
       keys.push('IRAWAN_LABS_PORTFOLIO_V2_' + langKeys[i]);
       keys.push('IRAWAN_LABS_PORTFOLIO_V1_' + langKeys[i]);
     }
@@ -1627,6 +1630,7 @@ function savePortfolioWorkItem(token, item) {
     var gambarUrl = sanitizeImageSource_(payload.gambarUrl || '');
     var deskripsi = sanitizeTextInput_(payload.deskripsi || '', 700);
     var tautanDemo = sanitizeUrlInput_(payload.tautanDemo || '');
+    var videoUrl = sanitizeUrlInput_(payload.videoUrl || '');
     var tahun = sanitizeTextInput_(payload.tahun || String(new Date().getFullYear()), 20);
     var urutan = parseInt(payload.urutan, 10);
     if (isNaN(urutan) || urutan < 1) urutan = 99;
@@ -1641,6 +1645,11 @@ function savePortfolioWorkItem(token, item) {
     var ss = SpreadsheetApp.getActiveSpreadsheet();
     var sheet = ss ? ss.getSheetByName(SHEET_NAMES.P_KARYA) : null;
     if (!sheet) return { ok: false, needsSetup: true, message: 'Tab PortfolioKarya belum tersedia.' };
+
+    // Auto-upgrade header kolom ke-9 (video_url) secara aman jika sheet lama baru punya 8 kolom
+    if (sheet.getLastColumn() < 9) {
+      sheet.getRange(1, 9, 1, 1).setValues([['video_url']]);
+    }
 
     var id = String(payload.id || '').trim();
     var existingRow = id ? findRowIndexById_(sheet, COL_P_KARYA.ID, id) : -1;
@@ -1659,7 +1668,8 @@ function savePortfolioWorkItem(token, item) {
       guardSpreadsheetFormula_(deskripsi),
       tautanDemo,
       guardSpreadsheetFormula_(tahun),
-      urutan
+      urutan,
+      videoUrl
     ];
     sheet.getRange(existingRow, 1, 1, rowValues.length).setValues([rowValues]);
 
@@ -2231,7 +2241,7 @@ function readPortfolioKaryaRows_(sheet) {
   if (lastRow <= 1) {
     return { items: [], categories: [{ key: 'Semua', label: 'Semua' }] };
   }
-  var vals = sheet.getRange(2, 1, lastRow - 1, Math.max(sheet.getLastColumn(), 8)).getValues();
+  var vals = sheet.getRange(2, 1, lastRow - 1, Math.max(sheet.getLastColumn(), 9)).getValues();
   var items = [];
   var catMap = {};
   var categories = [{ key: 'Semua', label: 'Semua' }];
@@ -2254,7 +2264,8 @@ function readPortfolioKaryaRows_(sheet) {
       deskripsi: String(row[COL_P_KARYA.DESKRIPSI] || '').trim(),
       tautanDemo: String(row[COL_P_KARYA.TAUTAN_DEMO] || '').trim(),
       tahun: String(row[COL_P_KARYA.TAHUN] || '').trim(),
-      urutan: parseNumberSafe_(row[COL_P_KARYA.URUTAN]) || 99
+      urutan: parseNumberSafe_(row[COL_P_KARYA.URUTAN]) || 99,
+      videoUrl: String(row[COL_P_KARYA.VIDEO_URL] || '').trim()
     });
   }
   items.sort(function (a, b) { return a.urutan - b.urutan; });
