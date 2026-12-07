@@ -697,6 +697,22 @@
       }
     }
 
+    .case-marquee-card {
+      width: 295px;
+      margin-right: 16px;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    @media (min-width: 640px) {
+      .case-marquee-card {
+        width: 385px;
+        margin-right: 18px;
+      }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       .testi-marquee-viewport {
         overflow-x: auto;
@@ -1106,47 +1122,49 @@
     <!-- ==================================================================== -->
     <!-- 4. STUDI KASUS NDA: SEBELUM VS. SESUDAH                              -->
     <!-- ==================================================================== -->
-    <section id="studi-kasus" class="scroll-mt-24 space-y-5">
-      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
-        <div class="flex items-start gap-3">
-          <span class="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 text-cyan-accent mt-0.5"
-            style="background: var(--cyan-soft); border: 1px solid rgba(34, 211, 238, 0.30);">
-            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><path d="M9 12l2 2 4-4"></path></svg>
-          </span>
-          <div>
-            <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight text-main" data-i18n="casesTitle">
-              Studi Kasus NDA: Sebelum vs. Sesudah
-            </h2>
-            <p class="text-xs sm:text-sm text-muted mt-0.5" data-i18n="casesSubtitle">
-              Perbandingan nyata efisiensi operasional setelah beralih dari spreadsheet manual.
-            </p>
+    <section id="studi-kasus" class="scroll-mt-[68px]">
+      <div class="bento-card p-4 sm:p-5 space-y-3.5">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+          <div class="flex items-center gap-2.5">
+            <span class="w-9 h-9 rounded-xl flex items-center justify-center shrink-0 text-cyan-accent"
+              style="background: var(--cyan-soft); border: 1px solid rgba(34, 211, 238, 0.30);">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><path d="M9 12l2 2 4-4"></path></svg>
+            </span>
+            <div>
+              <h2 class="text-lg sm:text-xl font-extrabold tracking-tight text-main" data-i18n="casesTitle">
+                Studi Kasus NDA: Sebelum vs. Sesudah
+              </h2>
+              <p class="text-[11.5px] text-muted" data-i18n="casesSubtitle">
+                Perbandingan nyata efisiensi operasional setelah beralih dari spreadsheet manual.
+              </p>
+            </div>
+          </div>
+
+          <!-- Section-Local Search Input + Category Filter Pills -->
+          <div class="flex flex-col sm:flex-row sm:items-center gap-2">
+            <div class="relative w-full sm:w-56">
+              <svg class="absolute left-3.5 top-1/2 -translate-y-1/2 text-soft pointer-events-none" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <input id="input-search-kasus" type="search" class="cyber-input !pl-9 !min-h-[36px] !py-1 text-xs"
+                placeholder="Cari studi kasus, kendala, atau solusi...">
+            </div>
+            <div id="case-category-bar" class="flex flex-wrap items-center gap-1.5" role="tablist">
+              <span class="inline-block w-36 h-8 cyber-skeleton rounded-full"></span>
+            </div>
           </div>
         </div>
 
-        <!-- Section-Local Search Input + Category Filter Pills -->
-        <div class="flex flex-col sm:flex-row sm:items-center gap-2.5">
-          <div class="relative w-full sm:w-64">
-            <svg class="absolute left-3.5 top-1/2 -translate-y-1/2 text-soft pointer-events-none" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-              <circle cx="11" cy="11" r="8"></circle>
-              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-            </svg>
-            <input id="input-search-kasus" type="search" class="cyber-input !pl-9 !min-h-[38px] !py-1.5 text-xs"
-              placeholder="Cari studi kasus, kendala, atau solusi...">
-          </div>
-          <div id="case-category-bar" class="flex flex-wrap items-center gap-1.5" role="tablist">
-            <span class="inline-block w-36 h-8 cyber-skeleton rounded-full"></span>
-          </div>
+        <div id="case-studies-grid" class="w-full">
+          <div class="bento-subcard p-6 h-56 cyber-skeleton"></div>
         </div>
-      </div>
 
-      <div id="case-studies-grid" class="grid grid-cols-1 gap-4">
-        <div class="bento-card p-6 h-44 cyber-skeleton"></div>
-      </div>
-
-      <div id="case-pagination-wrap" class="hidden text-center">
-        <button id="btn-load-more-cases" type="button" class="btn-glass text-xs sm:text-sm" data-i18n="btnLoadMore">
-          Muat Studi Kasus Lainnya
-        </button>
+        <div id="case-pagination-wrap" class="hidden text-center">
+          <button id="btn-load-more-cases" type="button" class="btn-glass text-xs" data-i18n="btnLoadMore">
+            Muat Studi Kasus Lainnya
+          </button>
+        </div>
       </div>
     </section>
 
@@ -1974,9 +1992,6 @@
           "searchPlaceholder": "Cari studi kasus, kendala, atau solusi...",
           "casesTitle": "Studi Kasus NDA: Sebelum vs. Sesudah",
           "casesSubtitle": "Perbandingan nyata efisiensi operasional setelah beralih dari spreadsheet manual.",
-          "tabCompare": "Bandingkan",
-          "tabOld": "Proses Manual",
-          "tabNew": "Web Kustom",
           "panelOldTitle": "Kondisi Manual Sebelumnya",
           "panelNewTitle": "Solusi Web Kustom",
           "metricPrefix": "Dampak Terukur:",
@@ -2025,7 +2040,7 @@
           "footerLiveSync": "Dilindungi NDA 100% • Sinkronisasi Langsung Google Sheets",
           "alertSetupTitle": "Inisialisasi Database Diperlukan",
           "alertConnTitle": "Kendala Koneksi Server",
-          "adminUpgradeHintText": "Tab PortfolioProses belum aktif di Google Sheets Anda. Buka Google Sheets -> menu Irawan Labs Admin -> 1. Inisialisasi / Migrasi Aman Database agar daftar Proses Kerja langsung terisi otomatis.",
+          "adminUpgradeHintText": "Tab Proses belum aktif di Google Sheets Anda. Buka Google Sheets -> menu Irawan Labs Admin -> 1. Inisialisasi / Migrasi Aman Database agar daftar Proses Kerja langsung terisi otomatis.",
           "errLoadData": "Gagal memuat data dari Google Sheets.",
           "errConnLost": "Koneksi ke server terputus. Silakan coba kembali.",
           "errSearchFailed": "Gagal memuat hasil pencarian studi kasus.",
@@ -2139,9 +2154,6 @@
           "searchPlaceholder": "Search industries, challenges, or solutions...",
           "casesTitle": "NDA Case Studies: Before vs. After",
           "casesSubtitle": "Measurable operational gains after replacing fragile manual spreadsheets.",
-          "tabCompare": "Compare",
-          "tabOld": "Manual Process",
-          "tabNew": "Custom System",
           "panelOldTitle": "Legacy Manual Workflow",
           "panelNewTitle": "Custom Web Application",
           "metricPrefix": "Verified Impact:",
@@ -2190,7 +2202,7 @@
           "footerLiveSync": "100% NDA Protected • Live Google Sheets Sync",
           "alertSetupTitle": "Database Initialization Required",
           "alertConnTitle": "Server Connection Issue",
-          "adminUpgradeHintText": "PortfolioProses sheet is not initialized yet. Open Google Sheets -> menu Irawan Labs Admin -> 1. Inisialisasi / Migrasi Aman Database to populate Work Process.",
+          "adminUpgradeHintText": "Proses sheet is not initialized yet. Open Google Sheets -> menu Irawan Labs Admin -> 1. Inisialisasi / Migrasi Aman Database to populate Work Process.",
           "errLoadData": "Unable to load live data from Google Sheets.",
           "errConnLost": "Connection to the server was interrupted. Please try again.",
           "errSearchFailed": "Unable to load filtered case studies.",
@@ -2304,9 +2316,6 @@
           "searchPlaceholder": "搜索行业案例、痛点或解决方案...",
           "casesTitle": "NDA 保密案例：改造前 vs 改造后",
           "casesSubtitle": "摆脱易损手工表格后，在真实业务场景中实现的运营效率提升。",
-          "tabCompare": "并排对比",
-          "tabOld": "旧手工模式",
-          "tabNew": "定制系统",
           "panelOldTitle": "原有手工表格痛点",
           "panelNewTitle": "定制网页系统方案",
           "metricPrefix": "实测成效：",
@@ -2355,7 +2364,7 @@
           "footerLiveSync": "100% NDA 保密保护 • Google Sheets 实时同步",
           "alertSetupTitle": "需要初始化数据库",
           "alertConnTitle": "服务器连接异常",
-          "adminUpgradeHintText": "Google Sheets 尚未初始化 PortfolioProses 工作表。请在表格菜单点击 Irawan Labs Admin -> 1. 安全迁移数据库。",
+          "adminUpgradeHintText": "Google Sheets 尚未初始化 Proses 工作表。请在表格菜单点击 Irawan Labs Admin -> 1. 安全迁移数据库。",
           "errLoadData": "无法从 Google Sheets 加载数据。",
           "errConnLost": "与服务器的连接中断，请稍后重试。",
           "errSearchFailed": "加载案例筛选结果失败。",
@@ -2469,9 +2478,6 @@
           "searchPlaceholder": "業種・課題・ソリューションを検索...",
           "casesTitle": "NDA導入事例：導入前 vs 導入後",
           "casesSubtitle": "手作業のスプレッドシート運用から専用Webシステムへ移行した改善実績です。",
-          "tabCompare": "並列比較",
-          "tabOld": "従来の運用",
-          "tabNew": "専用システム",
           "panelOldTitle": "従来の手作業における課題",
           "panelNewTitle": "カスタムWebシステム導入後",
           "metricPrefix": "導入成果：",
@@ -2520,7 +2526,7 @@
           "footerLiveSync": "100% NDA 秘密保持対応 • Google Sheets リアルタイム連携",
           "alertSetupTitle": "データベースの初期設定が必要です",
           "alertConnTitle": "サーバー接続エラー",
-          "adminUpgradeHintText": "PortfolioProses シートが未作成です。Google Sheets メニュー「Irawan Labs Admin > 1. データベース安全移行」を実行してください。",
+          "adminUpgradeHintText": "Proses シートが未作成です。Google Sheets メニュー「Irawan Labs Admin > 1. データベース安全移行」を実行してください。",
           "errLoadData": "Google Sheets からデータを読み込めませんでした。",
           "errConnLost": "サーバーとの接続が中断されました。時間をおいて再度お試しください。",
           "errSearchFailed": "導入事例の検索結果を取得できませんでした。",
@@ -2634,9 +2640,6 @@
           "searchPlaceholder": "Tìm ngành nghề, vấn đề hoặc giải pháp...",
           "casesTitle": "Dự Án Bảo Mật NDA: Trước & Sau Triển Khai",
           "casesSubtitle": "Hiệu quả vận hành thực tế sau khi thay thế bảng tính thủ công bằng hệ thống web.",
-          "tabCompare": "So sánh",
-          "tabOld": "Thủ công cũ",
-          "tabNew": "Web tùy chỉnh",
           "panelOldTitle": "Quy trình thủ công trước đây",
           "panelNewTitle": "Giải pháp ứng dụng Web tùy chỉnh",
           "metricPrefix": "Hiệu quả đo lường:",
@@ -2685,7 +2688,7 @@
           "footerLiveSync": "Bảo mật NDA 100% • Đồng bộ trực tiếp Google Sheets",
           "alertSetupTitle": "Cần Khởi Tạo Cơ Sở Dữ Liệu",
           "alertConnTitle": "Sự Cố Kết Nối Máy Chủ",
-          "adminUpgradeHintText": "Trang tính PortfolioProses chưa được tạo. Hãy mở Google Sheets -> menu Irawan Labs Admin -> 1. Khởi tạo / Di chuyển an toàn.",
+          "adminUpgradeHintText": "Trang tính Proses chưa được tạo. Hãy mở Google Sheets -> menu Irawan Labs Admin -> 1. Khởi tạo / Di chuyển an toàn.",
           "errLoadData": "Không thể tải dữ liệu từ Google Sheets.",
           "errConnLost": "Kết nối đến máy chủ bị gián đoạn. Vui lòng thử lại.",
           "errSearchFailed": "Không thể tải kết quả tìm kiếm dự án.",
@@ -2799,9 +2802,6 @@
           "searchPlaceholder": "업종, 업무 과제 또는 솔루션 검색...",
           "casesTitle": "NDA 도입 사례: 도입 전 vs 도입 후",
           "casesSubtitle": "수작업 스프레드시트를 맞춤형 웹 시스템으로 전환하여 달성한 실제 운영 성과입니다.",
-          "tabCompare": "나란히 비교",
-          "tabOld": "기존 수작업",
-          "tabNew": "맞춤 시스템",
           "panelOldTitle": "기존 수작업의 한계",
           "panelNewTitle": "맞춤형 웹 시스템 도입 후",
           "metricPrefix": "검증된 성과:",
@@ -2850,7 +2850,7 @@
           "footerLiveSync": "100% NDA 비밀유지 보호 • Google Sheets 실시간 연동",
           "alertSetupTitle": "데이터베이스 초기화 필요",
           "alertConnTitle": "서버 연결 오류",
-          "adminUpgradeHintText": "PortfolioProses 시트가 아직 생성되지 않았습니다. Google Sheets 메뉴에서 Irawan Labs Admin > 1. 데이터베이스 안전 마이그레이션을 실행해 주십시오.",
+          "adminUpgradeHintText": "Proses 시트가 아직 생성되지 않았습니다. Google Sheets 메뉴에서 Irawan Labs Admin > 1. 데이터베이스 안전 마이그레이션을 실행해 주십시오.",
           "errLoadData": "Google Sheets에서 데이터를 불러오지 못했습니다.",
           "errConnLost": "서버와의 연결이 중단되었습니다. 잠시 후 다시 시도해 주십시오.",
           "errSearchFailed": "사례 검색 결과를 불러오지 못했습니다.",
@@ -2941,9 +2941,8 @@
         activePresetName: '',
         activeCategoryKey: 'Semua',
         searchKeyword: '',
-        caseTabModes: {},
         currentCases: [],
-        caseMeta: { total: 0, offset: 0, limit: 6, hasMore: false },
+        caseMeta: { total: 0, offset: 0, limit: 50, hasMore: false },
         langCache: {},
         caseQueryCache: {},
         lastWaText: '',
@@ -3415,7 +3414,7 @@
           : [{ key: 'Semua', label: t('badge') }];
         STATE.currentCases = Array.isArray(res.studiKasus) ? res.studiKasus : [];
         STATE.caseMeta = res.studiKasusMeta || {
-          total: STATE.currentCases.length, offset: 0, limit: 6, hasMore: false
+          total: STATE.currentCases.length, offset: 0, limit: 50, hasMore: false
         };
         STATE.fetchedAt = res.fetchedAt || '';
         STATE.activeCategoryKey = 'Semua';
@@ -3887,6 +3886,56 @@
         bar.innerHTML = html;
       }
 
+      function buildCaseMarqueeCardHtml(item) {
+        return '<article class="bento-subcard case-marquee-card p-3.5 sm:p-4">' +
+          '<div>' +
+          '<div class="pb-2.5 border-b border-soft space-y-1.5">' +
+          '<div class="flex flex-wrap items-center gap-1.5">' +
+          '<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-extrabold text-cyan-accent" ' +
+          'style="background: var(--cyan-soft); border: 1px solid rgba(34,211,238,0.28);">' +
+          SHIELD_ICON_SM + '<span>' + escapeHtml(item.labelNda || 'NDA') + '</span></span>' +
+          '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold text-muted" style="background: var(--glass-bg); border: 1px solid var(--border-soft);">' + escapeHtml(item.kategori || '') + '</span>' +
+          '</div>' +
+          '<h3 class="text-sm sm:text-[15px] font-extrabold tracking-tight text-main leading-snug">' + escapeHtml(item.sektor || '') + '</h3>' +
+          '</div>' +
+          '<div class="mt-2.5 space-y-2">' +
+          '<div class="panel-before p-2.5 sm:p-3">' +
+          '<p class="text-[10px] font-extrabold uppercase tracking-wider" style="color: var(--rose);">' + escapeHtml(t('panelOldTitle')) + '</p>' +
+          '<p class="mt-1 text-[11.5px] sm:text-xs text-main leading-relaxed">' + escapeHtml(item.masalahLama || '') + '</p>' +
+          '</div>' +
+          '<div class="panel-after p-2.5 sm:p-3">' +
+          '<p class="text-[10px] font-extrabold uppercase tracking-wider" style="color: var(--emerald);">' + escapeHtml(t('panelNewTitle')) + '</p>' +
+          '<p class="mt-1 text-[11.5px] sm:text-xs text-main leading-relaxed">' + escapeHtml(item.solusiSistem || '') + '</p>' +
+          '</div>' +
+          '</div>' +
+          '</div>' +
+          '<div class="mt-3 pt-2.5 border-t border-soft flex items-start gap-2">' +
+          '<span class="w-5 h-5 rounded-full flex items-center justify-center shrink-0 mt-0.5" style="background: var(--cyan-soft); color: var(--cyan);">' + CHECK_ICON_SM + '</span>' +
+          '<p class="text-[11.5px] sm:text-xs font-bold text-main leading-snug"><span class="text-muted font-semibold">' + escapeHtml(t('metricPrefix')) + ' </span>' + escapeHtml(item.metrikHasil || '') + '</p>' +
+          '</div>' +
+          '</article>';
+      }
+
+      function renderMarqueeTrackHtml(items, cardBuilderFn, secPerItem, minDurationSec) {
+        var baseSet = [];
+        while (baseSet.length < 6) {
+          for (var i = 0; i < items.length; i++) {
+            baseSet.push(items[i]);
+          }
+        }
+        var cardsHtml = '';
+        for (var j = 0; j < baseSet.length; j++) {
+          cardsHtml += cardBuilderFn(baseSet[j]);
+        }
+        var durSec = Math.max(minDurationSec || 24, Math.round(baseSet.length * (secPerItem || 5.5)));
+        return '<div class="testi-marquee-viewport">' +
+          '<div class="testi-marquee-track" style="--marquee-dur:' + durSec + 's;">' +
+          '<div class="testi-marquee-half">' + cardsHtml + '</div>' +
+          '<div class="testi-marquee-half" aria-hidden="true">' + cardsHtml + '</div>' +
+          '</div>' +
+          '</div>';
+      }
+
       function renderCaseStudies() {
         var grid = byId('case-studies-grid');
         var pagWrap = byId('case-pagination-wrap');
@@ -3894,7 +3943,7 @@
 
         if (!STATE.currentCases || STATE.currentCases.length === 0) {
           grid.innerHTML =
-            '<div class="bento-card p-8 text-center">' +
+            '<div class="bento-subcard p-6 text-center">' +
             '<p class="text-sm font-extrabold text-main">' + escapeHtml(t('emptyCasesTitle')) + '</p>' +
             '<p class="text-xs text-muted mt-1">' + escapeHtml(t('emptyCasesSub')) + '</p>' +
             '</div>';
@@ -3902,55 +3951,7 @@
           return;
         }
 
-        var html = '';
-        for (var i = 0; i < STATE.currentCases.length; i++) {
-          var item = STATE.currentCases[i];
-          var cardId = item.id || ('case-' + i);
-          var mode = STATE.caseTabModes[cardId] || 'compare';
-
-          var showOld = mode === 'compare' || mode === 'old';
-          var showNew = mode === 'compare' || mode === 'new';
-          var colsClass = mode === 'compare' ? 'grid-cols-1 md:grid-cols-2' : 'grid-cols-1';
-
-          html +=
-            '<article class="bento-card p-5 sm:p-6 animate-fade-up">' +
-            '<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 pb-4 border-b border-soft">' +
-            '<div class="space-y-1.5">' +
-            '<div class="flex flex-wrap items-center gap-2">' +
-            '<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-extrabold text-cyan-accent" ' +
-            'style="background: var(--cyan-soft); border: 1px solid rgba(34,211,238,0.28);">' +
-            SHIELD_ICON_SM + '<span>' + escapeHtml(item.labelNda || 'NDA') + '</span></span>' +
-            '<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold text-muted bento-subcard">' + escapeHtml(item.kategori || '') + '</span>' +
-            '</div>' +
-            '<h3 class="text-base sm:text-lg font-extrabold tracking-tight text-main">' + escapeHtml(item.sektor || '') + '</h3>' +
-            '</div>' +
-            '<div class="inline-flex items-center gap-1 p-1 rounded-full bento-subcard self-start lg:self-auto">' +
-            '<button type="button" data-case-toggle="' + escapeHtml(cardId) + '" data-mode="compare" class="case-mode-btn filter-pill !py-1 !px-3 !text-[11px] !border-0' + (mode === 'compare' ? ' is-active' : '') + '">' + escapeHtml(t('tabCompare')) + '</button>' +
-            '<button type="button" data-case-toggle="' + escapeHtml(cardId) + '" data-mode="old" class="case-mode-btn filter-pill !py-1 !px-3 !text-[11px] !border-0' + (mode === 'old' ? ' is-active' : '') + '">' + escapeHtml(t('tabOld')) + '</button>' +
-            '<button type="button" data-case-toggle="' + escapeHtml(cardId) + '" data-mode="new" class="case-mode-btn filter-pill !py-1 !px-3 !text-[11px] !border-0' + (mode === 'new' ? ' is-active' : '') + '">' + escapeHtml(t('tabNew')) + '</button>' +
-            '</div>' +
-            '</div>' +
-            '<div class="mt-4 grid ' + colsClass + ' gap-3.5">' +
-            (showOld
-              ? '<div class="panel-before p-4">' +
-                '<p class="text-[11px] font-extrabold uppercase tracking-wider" style="color: var(--rose);">' + escapeHtml(t('panelOldTitle')) + '</p>' +
-                '<p class="mt-2 text-xs sm:text-sm text-main leading-relaxed">' + escapeHtml(item.masalahLama || '') + '</p>' +
-                '</div>'
-              : '') +
-            (showNew
-              ? '<div class="panel-after p-4">' +
-                '<p class="text-[11px] font-extrabold uppercase tracking-wider" style="color: var(--emerald);">' + escapeHtml(t('panelNewTitle')) + '</p>' +
-                '<p class="mt-2 text-xs sm:text-sm text-main leading-relaxed">' + escapeHtml(item.solusiSistem || '') + '</p>' +
-                '</div>'
-              : '') +
-            '</div>' +
-            '<div class="mt-4 pt-3.5 border-t border-soft flex items-center gap-2.5">' +
-            '<span class="w-6 h-6 rounded-full flex items-center justify-center shrink-0" style="background: var(--cyan-soft); color: var(--cyan);">' + CHECK_ICON_SM + '</span>' +
-            '<p class="text-xs sm:text-sm font-bold text-main"><span class="text-muted font-semibold">' + escapeHtml(t('metricPrefix')) + ' </span>' + escapeHtml(item.metrikHasil || '') + '</p>' +
-            '</div>' +
-            '</article>';
-        }
-        grid.innerHTML = html;
+        grid.innerHTML = renderMarqueeTrackHtml(STATE.currentCases, buildCaseMarqueeCardHtml, 6.5, 28);
 
         if (pagWrap) {
           if (STATE.caseMeta && STATE.caseMeta.hasMore) pagWrap.classList.remove('hidden');
@@ -3984,7 +3985,7 @@
             STATE.caseMeta = {
               total: res.total || STATE.currentCases.length,
               offset: res.offset || 0,
-              limit: res.limit || 6,
+              limit: res.limit || 50,
               hasMore: res.hasMore === true
             };
             if (!appendMode) {
@@ -3999,7 +4000,7 @@
             lang: STATE.lang,
             kategori: STATE.activeCategoryKey,
             keyword: STATE.searchKeyword,
-            limit: 6,
+            limit: 50,
             offset: offset || 0
           });
       }
@@ -4323,27 +4324,7 @@
           return;
         }
 
-        // Gandakan set kartu secukupnya agar 1 half selalu memenuhi viewport sebelum di-loop CSS -50%
-        var baseSet = [];
-        while (baseSet.length < 6) {
-          for (var i = 0; i < list.length; i++) {
-            baseSet.push(list[i]);
-          }
-        }
-
-        var cardsHtml = '';
-        for (var j = 0; j < baseSet.length; j++) {
-          cardsHtml += buildTestimonialMarqueeCardHtml(baseSet[j]);
-        }
-
-        var durSec = Math.max(24, Math.round(baseSet.length * 5.5));
-        stage.innerHTML =
-          '<div class="testi-marquee-viewport">' +
-          '<div class="testi-marquee-track" style="--marquee-dur:' + durSec + 's;">' +
-          '<div class="testi-marquee-half">' + cardsHtml + '</div>' +
-          '<div class="testi-marquee-half" aria-hidden="true">' + cardsHtml + '</div>' +
-          '</div>' +
-          '</div>';
+        stage.innerHTML = renderMarqueeTrackHtml(list, buildTestimonialMarqueeCardHtml, 5.5, 24);
       }
 
       function renderByTheNumbers() {
@@ -5610,24 +5591,10 @@
           });
         }
 
-        var caseGrid = byId('case-studies-grid');
-        if (caseGrid) {
-          caseGrid.addEventListener('click', function (e) {
-            var modeBtn = e.target.closest('.case-mode-btn');
-            if (!modeBtn) return;
-            var cardId = modeBtn.getAttribute('data-case-toggle');
-            var mode = modeBtn.getAttribute('data-mode') || 'compare';
-            if (cardId) {
-              STATE.caseTabModes[cardId] = mode;
-              renderCaseStudies();
-            }
-          });
-        }
-
         var loadMoreCasesBtn = byId('btn-load-more-cases');
         if (loadMoreCasesBtn) {
           loadMoreCasesBtn.addEventListener('click', function () {
-            var nextOffset = (STATE.caseMeta.offset || 0) + (STATE.caseMeta.limit || 6);
+            var nextOffset = (STATE.caseMeta.offset || 0) + (STATE.caseMeta.limit || 50);
             runCaseQuery(STATE.activeCategoryKey, STATE.searchKeyword, nextOffset, true);
           });
         }

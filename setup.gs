@@ -31,6 +31,7 @@ function onOpen() {
       .addSeparator()
       .addItem('4. Bersihkan Cache 6 Bahasa', 'clearAppCache')
       .addItem('5. Bersihkan Tab & Data Usang (Konfirmasi)', 'cleanupLegacyDatabaseItems')
+      .addItem('6. Migrasi & Gabung Nama Tab Sesuai Menu Web (Aman)', 'migrateTabsToWebMenuNames')
       .addToUi();
   } catch (e) {
     // Abaikan jika dijalankan di luar konteks UI Google Sheets
@@ -242,7 +243,7 @@ function cleanupLegacyDatabaseItems() {
   }
 
   var removedKeys = 0;
-  var profilSheet = ss.getSheetByName('PortfolioProfil');
+  var profilSheet = ss.getSheetByName('Beranda') || ss.getSheetByName('PortfolioProfil');
   if (profilSheet && profilSheet.getLastRow() > 1) {
     var lastRow = profilSheet.getLastRow();
     var keyVals = profilSheet.getRange(2, 1, lastRow - 1, 1).getValues();
@@ -260,7 +261,7 @@ function cleanupLegacyDatabaseItems() {
   }
 
   var msg = 'Selesai! Tab dihapus: ' + (removedTabs.length ? removedTabs.join(', ') : '-') +
-    ' | Baris PortfolioProfil dihapus: ' + removedKeys + ' | Cache 6 bahasa dibersihkan.';
+    ' | Baris profil usang dihapus: ' + removedKeys + ' | Cache 6 bahasa dibersihkan.';
   try {
     SpreadsheetApp.getUi().alert(msg);
   } catch (e) {}
@@ -268,13 +269,133 @@ function cleanupLegacyDatabaseItems() {
 }
 
 /**
- * Definisi skema 8 tab Google Sheets (4 Layanan + 4 Portfolio, tanpa underscore pada nama tab)
+ * Mengubah nama tab Google Sheets lama agar sama dengan Menu Web (7 tab)
+ * sekaligus menggabungkan isi tab Pengaturan ke dalam tab Beranda tanpa menghapus data.
+ */
+function migrateTabsToWebMenuNames() {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  if (!ss) {
+    throw new Error('Spreadsheet aktif tidak ditemukan.');
+  }
+
+  try {
+    var ui = SpreadsheetApp.getUi();
+    var confirmResp = ui.alert(
+      'Konfirmasi Penyeragaman Nama Tab',
+      'Ubah nama tab lama (PortfolioProfil -> Beranda, Modul -> Estimasi Custom Web Apps, StudiKasus -> Studi Kasus, PortfolioProses -> Proses, PortfolioKarya -> Karya, PortfolioTestimoni -> Testimoni, RiwayatEstimasi -> Riwayat Estimasi) serta gabungkan isi Pengaturan ke Beranda tanpa menghilangkan data?',
+      ui.ButtonSet.YES_NO
+    );
+    if (confirmResp !== ui.Button.YES) {
+      return { ok: false, cancelled: true };
+    }
+  } catch (uiErr) {}
+
+  var renamePairs = [
+    ['PortfolioProfil', 'Beranda'],
+    ['Modul', 'Estimasi Custom Web Apps'],
+    ['StudiKasus', 'Studi Kasus'],
+    ['PortfolioProses', 'Proses'],
+    ['PortfolioKarya', 'Karya'],
+    ['PortfolioTestimoni', 'Testimoni'],
+    ['RiwayatEstimasi', 'Riwayat Estimasi']
+  ];
+
+  var renamed = [];
+  var skipped = [];
+  for (var i = 0; i < renamePairs.length; i++) {
+    var oldName = renamePairs[i][0];
+    var newName = renamePairs[i][1];
+    var oldSheet = ss.getSheetByName(oldName);
+    if (!oldSheet) continue;
+    if (ss.getSheetByName(newName)) {
+      skipped.push(oldName + ' (tab ' + newName + ' sudah ada)');
+      continue;
+    }
+    oldSheet.setName(newName);
+    renamed.push(oldName + ' -> ' + newName);
+  }
+
+  // Gabungkan isi Pengaturan ke dalam Beranda
+  var mergedCount = 0;
+  var deletedPengaturan = false;
+  var settingSheet = ss.getSheetByName('Pengaturan');
+  var berandaSheet = ss.getSheetByName('Beranda');
+
+  if (settingSheet && !berandaSheet) {
+    settingSheet.setName('Beranda');
+    renamed.push('Pengaturan -> Beranda');
+    berandaSheet = settingSheet;
+    settingSheet = null;
+  }
+
+  if (settingSheet && berandaSheet) {
+    if (berandaSheet.getLastRow() === 0) {
+      berandaSheet.getRange(1, 1, 1, 3).setValues([['kunci', 'nilai', 'keterangan']]);
+    }
+    var existingMap = {};
+    var bLast = berandaSheet.getLastRow();
+    if (bLast > 1) {
+      var bKeys = berandaSheet.getRange(2, 1, bLast - 1, 1).getValues();
+      for (var b = 0; b < bKeys.length; b++) {
+        var bk = String(bKeys[b][0] || '').trim();
+        if (bk) existingMap[bk] = true;
+      }
+    }
+
+    var sLast = settingSheet.getLastRow();
+    if (sLast > 1) {
+      var sVals = settingSheet.getRange(2, 1, sLast - 1, 3).getValues();
+      var sDisp = settingSheet.getRange(2, 1, sLast - 1, 3).getDisplayValues();
+      for (var r = 0; r < sVals.length; r++) {
+        var key = String(sVals[r][0] || '').trim();
+        if (!key || existingMap[key]) continue;
+        var dispVal = String(sDisp[r][1] || '');
+        var rawVal = sVals[r][1];
+        var valToWrite = (dispVal.indexOf('%') !== -1 || /^\s*[+0]/.test(dispVal)) ? dispVal : rawVal;
+        var nextRow = berandaSheet.getLastRow() + 1;
+        var cellVal = berandaSheet.getRange(nextRow, 2);
+        if (typeof valToWrite === 'string' && (valToWrite.indexOf('%') !== -1 || /^\s*[+0]/.test(valToWrite))) {
+          cellVal.setNumberFormat('@');
+        }
+        berandaSheet.getRange(nextRow, 1, 1, 3).setValues([[key, valToWrite, sVals[r][2] || '']]);
+        existingMap[key] = true;
+        mergedCount++;
+      }
+    }
+
+    if (ss.getSheets().length > 1) {
+      ss.deleteSheet(settingSheet);
+      deletedPengaturan = true;
+    }
+  }
+
+  if (typeof clearAppCache === 'function') {
+    clearAppCache();
+  }
+
+  var summaryMsg =
+    'Migrasi Nama Tab Selesai!\n' +
+    '- Diubah nama: ' + (renamed.length ? renamed.join(', ') : 'sudah sesuai') + '\n' +
+    '- Kunci Pengaturan digabung ke Beranda: ' + mergedCount + (deletedPengaturan ? ' (tab Pengaturan dihapus)' : '') +
+    (skipped.length ? ('\n- Dilewati: ' + skipped.join(', ')) : '') +
+    '\n- Cache 6 bahasa dibersihkan.';
+
+  try {
+    SpreadsheetApp.getUi().alert(summaryMsg);
+  } catch (e) {}
+
+  return { ok: true, renamed: renamed, mergedCount: mergedCount, deletedPengaturan: deletedPengaturan, skipped: skipped };
+}
+
+/**
+ * Definisi skema 7 tab Google Sheets (sesuai penamaan Menu Web, gabungan Pengaturan ke Beranda)
  * beserta data contoh awal yang realistis.
  */
 function getDatabaseSchemas_() {
   return [
     {
-      name: 'Modul',
+      name: 'Estimasi Custom Web Apps',
+      legacyNames: ['Modul'],
       headers: [
         'id',
         'nama_modul',
@@ -351,7 +472,8 @@ function getDatabaseSchemas_() {
       ]
     },
     {
-      name: 'StudiKasus',
+      name: 'Studi Kasus',
+      legacyNames: ['StudiKasus'],
       headers: [
         'sektor',
         'masalah_lama',
@@ -390,64 +512,8 @@ function getDatabaseSchemas_() {
       ]
     },
     {
-      name: 'Pengaturan',
-      headers: [
-        'kunci',
-        'nilai',
-        'keterangan'
-      ],
-      columnWidths: [200, 380, 360],
-      currencyColumns: [],
-      seedRows: [
-        [
-          'nama_brand',
-          'Irawan Labs',
-          'Nama brand utama yang tampil pada Header, Footer, dan pesan WhatsApp.'
-        ],
-        [
-          'nomor_wa',
-          '6281234567890',
-          'WAJIB DIGANTI: Nomor WhatsApp bisnis tujuan konsultasi (format 628xxx tanpa + atau spasi).'
-        ],
-        [
-          'tagline_kecil',
-          'Jasa Pengembangan Aplikasi Web Operasional Kustom',
-          'Label ringkas di atas judul utama pada bagian Hero.'
-        ],
-        [
-          'headline_hero',
-          'Gantikan Spreadsheet Rawan Rusak dengan Aplikasi Web Operasional 100% Sesuai SOP Anda',
-          'Judul utama pada bagian Hero.'
-        ],
-        [
-          'subheadline_hero',
-          'Tinggalkan file manual yang mudah tertimpa serta biaya langganan SaaS yang membengkak—miliki sistem web kustom tanpa biaya per pengguna (No Per-Seat Fee).',
-          'Subjudul utama pada bagian Hero.'
-        ],
-        [
-          'sla_min_hari',
-          '2',
-          'Batas minimal estimasi durasi pengerjaan (hari kerja).'
-        ],
-        [
-          'sla_maks_hari',
-          '6',
-          'Batas maksimal estimasi durasi pengerjaan paralel agar selaras dengan SLA.'
-        ],
-        [
-          'garansi_bulan',
-          '3',
-          'Durasi garansi perbaikan bug dalam bulan.'
-        ],
-        [
-          'disclaimer_harga',
-          'Estimasi biaya mencakup konfigurasi alur kerja standar. Nilai investasi final disepakati secara transparan setelah sesi pembahasan format data sebelum pengembangan dimulai.',
-          'Teks disclaimer transparansi di bawah ringkasan kalkulator.'
-        ]
-      ]
-    },
-    {
-      name: 'RiwayatEstimasi',
+      name: 'Riwayat Estimasi',
+      legacyNames: ['RiwayatEstimasi'],
       headers: [
         'id_estimasi',
         'waktu_simulasi',
@@ -464,19 +530,29 @@ function getDatabaseSchemas_() {
       seedRows: [] // Sengaja dikosongkan agar hanya berisi data prospek riil
     },
     {
-      name: 'PortfolioProfil',
+      name: 'Beranda',
+      legacyNames: ['PortfolioProfil', 'Pengaturan'],
       headers: [
         'kunci',
         'nilai',
         'keterangan'
       ],
-      columnWidths: [200, 420, 320],
+      columnWidths: [200, 420, 340],
       currencyColumns: [],
       seedRows: [
-        ['sapaan', 'HALO!', 'Teks sapaan pembuka di atas nama pada Hero Portfolio.'],
+        ['nama_brand', 'Irawan Labs', 'Nama brand utama yang tampil pada Header, Footer, dan pesan WhatsApp.'],
+        ['nomor_wa', '6281234567890', 'WAJIB DIGANTI: Nomor WhatsApp bisnis tujuan konsultasi (format 628xxx tanpa + atau spasi).'],
+        ['tagline_kecil', 'Jasa Pengembangan Aplikasi Web Operasional Kustom', 'Label ringkas di atas judul utama pada bagian Hero.'],
+        ['headline_hero', 'Gantikan Spreadsheet Rawan Rusak dengan Aplikasi Web Operasional 100% Sesuai SOP Anda', 'Judul utama pada bagian Hero.'],
+        ['subheadline_hero', 'Tinggalkan file manual yang mudah tertimpa serta biaya langganan SaaS yang membengkak—miliki sistem web kustom tanpa biaya per pengguna (No Per-Seat Fee).', 'Subjudul utama pada bagian Hero.'],
+        ['sla_min_hari', '2', 'Batas minimal estimasi durasi pengerjaan (hari kerja).'],
+        ['sla_maks_hari', '6', 'Batas maksimal estimasi durasi pengerjaan paralel agar selaras dengan SLA.'],
+        ['garansi_bulan', '3', 'Durasi garansi perbaikan bug dalam bulan.'],
+        ['disclaimer_harga', 'Estimasi biaya mencakup konfigurasi alur kerja standar. Nilai investasi final disepakati secara transparan setelah sesi pembahasan format data sebelum pengembangan dimulai.', 'Teks disclaimer transparansi di bawah ringkasan kalkulator.'],
+        ['sapaan', 'HALO!', 'Teks sapaan pembuka di atas nama pada Hero.'],
         ['nama_lengkap', 'Deni Irawan', 'Nama lengkap yang tampil menonjol pada Hero.'],
         ['jabatan', 'PENGEMBANG APLIKASI WEB OPERASIONAL & ARSITEK SISTEM', 'Peran profesional di badge atas Hero.'],
-        ['bio_singkat', 'Membantu pemilik bisnis dan tim operasional beralih dari spreadsheet manual yang rentan salah ke aplikasi web kustom yang cepat, aman, dan 100% sesuai SOP internal.', 'Paragraf singkat pada Hero Portfolio.'],
+        ['bio_singkat', 'Membantu pemilik bisnis dan tim operasional beralih dari spreadsheet manual yang rentan salah ke aplikasi web kustom yang cepat, aman, dan 100% sesuai SOP internal.', 'Paragraf singkat pada Hero.'],
         ['foto_profil_url', '', 'URL foto profil atau hasil upload Google Drive (kosong = tampilkan monogram resmi).'],
         ['stat1_angka', '5+', 'Angka pencapaian statistik 1.'],
         ['stat1_label', 'TAHUN PENGALAMAN', 'Label statistik 1.'],
@@ -496,7 +572,8 @@ function getDatabaseSchemas_() {
       ]
     },
     {
-      name: 'PortfolioKarya',
+      name: 'Karya',
+      legacyNames: ['PortfolioKarya'],
       headers: [
         'id',
         'judul',
@@ -558,7 +635,8 @@ function getDatabaseSchemas_() {
       ]
     },
     {
-      name: 'PortfolioTestimoni',
+      name: 'Testimoni',
+      legacyNames: ['PortfolioTestimoni'],
       headers: [
         'id',
         'nama',
@@ -610,7 +688,8 @@ function getDatabaseSchemas_() {
       ]
     },
     {
-      name: 'PortfolioProses',
+      name: 'Proses',
+      legacyNames: ['PortfolioProses'],
       headers: [
         'id',
         'nomor',
@@ -680,6 +759,15 @@ function getDatabaseSchemas_() {
  */
 function migrateSheetSafely_(ss, schema) {
   var sheet = ss.getSheetByName(schema.name);
+  if (!sheet && Array.isArray(schema.legacyNames)) {
+    for (var l = 0; l < schema.legacyNames.length; l++) {
+      var legacySheet = ss.getSheetByName(schema.legacyNames[l]);
+      if (legacySheet) {
+        sheet = legacySheet;
+        break;
+      }
+    }
+  }
   var isNewSheet = false;
 
   if (!sheet) {
@@ -730,8 +818,8 @@ function migrateSheetSafely_(ss, schema) {
     }
   }
 
-  // Khusus tab key-value (Pengaturan & PortfolioProfil): sinkronkan kunci baru tanpa menimpa editan admin
-  if ((schema.name === 'Pengaturan' || schema.name === 'PortfolioProfil') && !isNewSheet && currentLastRow > 1) {
+  // Khusus tab key-value (Beranda): sinkronkan kunci baru tanpa menimpa editan admin
+  if ((schema.name === 'Beranda' || sheet.getName() === 'PortfolioProfil') && !isNewSheet && currentLastRow > 1) {
     seededCount += syncMissingSettingsSafely_(sheet, schema.seedRows);
   }
 

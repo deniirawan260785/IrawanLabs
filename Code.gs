@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * IRAWAN LABS — BACKEND CONTROLLER GOOGLE APPS SCRIPT (Code.gs) v2.6.0
+ * IRAWAN LABS — BACKEND CONTROLLER GOOGLE APPS SCRIPT (Code.gs) v2.7.0
  * ============================================================================
  * Arsitektur:
  * - Index-Based Column Mapping (kebal terhadap perubahan teks label header).
@@ -13,15 +13,36 @@
  */
 
 var SHEET_NAMES = {
-  MODUL: 'Modul',
-  KASUS: 'StudiKasus',
-  SETTING: 'Pengaturan',
-  LEAD: 'RiwayatEstimasi',
-  P_PROFIL: 'PortfolioProfil',
-  P_KARYA: 'PortfolioKarya',
-  P_TESTI: 'PortfolioTestimoni',
-  P_PROSES: 'PortfolioProses'
+  MODUL: 'Estimasi Custom Web Apps',
+  KASUS: 'Studi Kasus',
+  SETTING: 'Beranda',
+  LEAD: 'Riwayat Estimasi',
+  P_PROFIL: 'Beranda',
+  P_KARYA: 'Karya',
+  P_TESTI: 'Testimoni',
+  P_PROSES: 'Proses'
 };
+
+var LEGACY_SHEET_FALLBACKS = {
+  MODUL: ['Estimasi Custom Web Apps', 'Modul'],
+  KASUS: ['Studi Kasus', 'StudiKasus'],
+  SETTING: ['Beranda', 'Pengaturan'],
+  LEAD: ['Riwayat Estimasi', 'RiwayatEstimasi'],
+  P_PROFIL: ['Beranda', 'PortfolioProfil'],
+  P_KARYA: ['Karya', 'PortfolioKarya'],
+  P_TESTI: ['Testimoni', 'PortfolioTestimoni'],
+  P_PROSES: ['Proses', 'PortfolioProses']
+};
+
+function getSheetByKey_(ss, sheetKey) {
+  if (!ss) return null;
+  var candidates = LEGACY_SHEET_FALLBACKS[sheetKey] || (SHEET_NAMES[sheetKey] ? [SHEET_NAMES[sheetKey]] : []);
+  for (var i = 0; i < candidates.length; i++) {
+    var found = ss.getSheetByName(candidates[i]);
+    if (found) return found;
+  }
+  return null;
+}
 
 // Konstanta pemetaan indeks kolom 0-based (Index-Based Mapping)
 var COL_MODUL = {
@@ -123,7 +144,7 @@ var PORTFOLIO_MEDIA_FOLDER_NAME = 'IrawanLabsPortfolioMedia';
 function doGet(e) {
   if (e && e.parameter && String(e.parameter.ping || '') === '1') {
     return ContentService
-      .createTextOutput(JSON.stringify({ ok: true, service: 'Irawan Labs API', version: '2.6.0' }))
+      .createTextOutput(JSON.stringify({ ok: true, service: 'Irawan Labs API', version: '2.7.0' }))
       .setMimeType(ContentService.MimeType.JSON);
   }
   var template = HtmlService.createTemplateFromFile('Index');
@@ -252,7 +273,7 @@ function getPricingAndPortfolioData(forceRefresh, lang) {
       return dataset;
     }
 
-    var pageLimit = 6;
+    var pageLimit = 50;
     var initialCases = dataset.studiKasus.slice(0, pageLimit);
 
     return {
@@ -302,7 +323,7 @@ function queryStudiKasus(params) {
     var offset = parseInt(opts.offset, 10);
 
     if (isNaN(limit) || limit < 1 || limit > 50) {
-      limit = 6;
+      limit = 50;
     }
     if (isNaN(offset) || offset < 0) {
       offset = 0;
@@ -484,12 +505,12 @@ function saveEstimationLead(payload) {
       return { ok: false, message: 'Spreadsheet aktif tidak ditemukan.' };
     }
 
-    var leadSheet = ss.getSheetByName(SHEET_NAMES.LEAD);
+    var leadSheet = getSheetByKey_(ss, 'LEAD');
     if (!leadSheet) {
       return {
         ok: false,
         needsSetup: true,
-        message: 'Tab RiwayatEstimasi belum dibuat. Jalankan setupDatabase() di setup.gs terlebih dahulu.'
+        message: 'Tab Riwayat Estimasi belum dibuat. Jalankan setupDatabase() di setup.gs terlebih dahulu.'
       };
     }
 
@@ -620,9 +641,9 @@ function readBaseDatasetFromSheets_() {
     };
   }
 
-  var modulSheet = ss.getSheetByName(SHEET_NAMES.MODUL);
-  var kasusSheet = ss.getSheetByName(SHEET_NAMES.KASUS);
-  var settingSheet = ss.getSheetByName(SHEET_NAMES.SETTING);
+  var modulSheet = getSheetByKey_(ss, 'MODUL');
+  var kasusSheet = getSheetByKey_(ss, 'KASUS');
+  var settingSheet = getSheetByKey_(ss, 'SETTING');
 
   var missingTabs = [];
   if (!modulSheet) missingTabs.push(SHEET_NAMES.MODUL);
@@ -1395,9 +1416,9 @@ function savePortfolioProfile(token, profileObj) {
     locked = true;
 
     var ss = SpreadsheetApp.getActiveSpreadsheet();
-    var sheet = ss ? ss.getSheetByName(SHEET_NAMES.P_PROFIL) : null;
+    var sheet = ss ? getSheetByKey_(ss, 'P_PROFIL') : null;
     if (!sheet) {
-      return { ok: false, needsSetup: true, message: 'Tab PortfolioProfil belum tersedia. Jalankan setupDatabase().' };
+      return { ok: false, needsSetup: true, message: 'Tab Beranda belum tersedia. Jalankan setupDatabase().' };
     }
 
     var allowedKeys = [
@@ -1485,8 +1506,8 @@ function savePortfolioWorkItem(token, item) {
     locked = true;
 
     var ss = SpreadsheetApp.getActiveSpreadsheet();
-    var sheet = ss ? ss.getSheetByName(SHEET_NAMES.P_KARYA) : null;
-    if (!sheet) return { ok: false, needsSetup: true, message: 'Tab PortfolioKarya belum tersedia.' };
+    var sheet = ss ? getSheetByKey_(ss, 'P_KARYA') : null;
+    if (!sheet) return { ok: false, needsSetup: true, message: 'Tab Karya belum tersedia.' };
 
     // Auto-upgrade header kolom ke-9 (video_url) secara aman jika sheet lama baru punya 8 kolom
     if (sheet.getLastColumn() < 9) {
@@ -1525,7 +1546,7 @@ function savePortfolioWorkItem(token, item) {
 }
 
 function deletePortfolioWorkItem(token, id) {
-  return deleteRowByIdProtected_(token, SHEET_NAMES.P_KARYA, COL_P_KARYA.ID, id, 'Karya portfolio berhasil dihapus.');
+  return deleteRowByIdProtected_(token, 'P_KARYA', COL_P_KARYA.ID, id, 'Karya portfolio berhasil dihapus.');
 }
 
 /**
@@ -1557,8 +1578,8 @@ function savePortfolioTestimonialItem(token, item) {
     locked = true;
 
     var ss = SpreadsheetApp.getActiveSpreadsheet();
-    var sheet = ss ? ss.getSheetByName(SHEET_NAMES.P_TESTI) : null;
-    if (!sheet) return { ok: false, needsSetup: true, message: 'Tab PortfolioTestimoni belum tersedia.' };
+    var sheet = ss ? getSheetByKey_(ss, 'P_TESTI') : null;
+    if (!sheet) return { ok: false, needsSetup: true, message: 'Tab Testimoni belum tersedia.' };
 
     var id = String(payload.id || '').trim();
     var existingRow = id ? findRowIndexById_(sheet, COL_P_TESTI.ID, id) : -1;
@@ -1590,7 +1611,7 @@ function savePortfolioTestimonialItem(token, item) {
 }
 
 function deletePortfolioTestimonialItem(token, id) {
-  return deleteRowByIdProtected_(token, SHEET_NAMES.P_TESTI, COL_P_TESTI.ID, id, 'Testimoni berhasil dihapus.');
+  return deleteRowByIdProtected_(token, 'P_TESTI', COL_P_TESTI.ID, id, 'Testimoni berhasil dihapus.');
 }
 
 /**
@@ -1624,12 +1645,12 @@ function savePortfolioProcessItem(token, item) {
     locked = true;
 
     var ss = SpreadsheetApp.getActiveSpreadsheet();
-    var sheet = ss ? ss.getSheetByName(SHEET_NAMES.P_PROSES) : null;
+    var sheet = ss ? getSheetByKey_(ss, 'P_PROSES') : null;
     if (!sheet) {
       return {
         ok: false,
         needsSetup: true,
-        message: 'Tab PortfolioProses belum tersedia. Jalankan menu Google Sheets "Irawan Labs Admin > 1. Inisialisasi / Migrasi Aman Database".'
+        message: 'Tab Proses belum tersedia. Jalankan menu Google Sheets "Irawan Labs Admin > 1. Inisialisasi / Migrasi Aman Database".'
       };
     }
 
@@ -1662,7 +1683,7 @@ function savePortfolioProcessItem(token, item) {
 }
 
 function deletePortfolioProcessItem(token, id) {
-  return deleteRowByIdProtected_(token, SHEET_NAMES.P_PROSES, COL_P_PROSES.ID, id, 'Langkah proses kerja berhasil dihapus.');
+  return deleteRowByIdProtected_(token, 'P_PROSES', COL_P_PROSES.ID, id, 'Langkah proses kerja berhasil dihapus.');
 }
 
 /**
@@ -1911,7 +1932,7 @@ function findRowIndexById_(sheet, idColIdx, targetId) {
   return -1;
 }
 
-function deleteRowByIdProtected_(token, sheetName, idColIdx, id, successMsg) {
+function deleteRowByIdProtected_(token, sheetKey, idColIdx, id, successMsg) {
   var auth = checkAdminToken_(token, true);
   if (!auth.ok) return { ok: false, unauthorized: true, message: auth.message };
 
@@ -1925,8 +1946,9 @@ function deleteRowByIdProtected_(token, sheetName, idColIdx, id, successMsg) {
     locked = true;
 
     var ss = SpreadsheetApp.getActiveSpreadsheet();
-    var sheet = ss ? ss.getSheetByName(sheetName) : null;
-    if (!sheet) return { ok: false, message: 'Tab ' + sheetName + ' tidak ditemukan.' };
+    var sheet = ss ? getSheetByKey_(ss, sheetKey) : null;
+    var displayName = SHEET_NAMES[sheetKey] || sheetKey;
+    if (!sheet) return { ok: false, message: 'Tab ' + displayName + ' tidak ditemukan.' };
 
     var rowIdx = findRowIndexById_(sheet, idColIdx, cleanId);
     if (rowIdx === -1) return { ok: false, message: 'Data dengan ID ' + cleanId + ' tidak ditemukan.' };
@@ -2026,9 +2048,9 @@ function readBasePortfolioFromSheets_() {
     return { ok: false, needsSetup: true, message: 'Spreadsheet aktif tidak terhubung.' };
   }
 
-  var profilSheet = ss.getSheetByName(SHEET_NAMES.P_PROFIL);
-  var karyaSheet = ss.getSheetByName(SHEET_NAMES.P_KARYA);
-  var testiSheet = ss.getSheetByName(SHEET_NAMES.P_TESTI);
+  var profilSheet = getSheetByKey_(ss, 'P_PROFIL');
+  var karyaSheet = getSheetByKey_(ss, 'P_KARYA');
+  var testiSheet = getSheetByKey_(ss, 'P_TESTI');
 
   var missing = [];
   if (!profilSheet) missing.push(SHEET_NAMES.P_PROFIL);
@@ -2046,7 +2068,7 @@ function readBasePortfolioFromSheets_() {
   var profilMap = readSettingRows_(profilSheet);
   var karyaRes = readPortfolioKaryaRows_(karyaSheet);
   var testiList = readPortfolioTestimoniRows_(testiSheet);
-  var prosesSheet = ss.getSheetByName(SHEET_NAMES.P_PROSES);
+  var prosesSheet = getSheetByKey_(ss, 'P_PROSES');
   var prosesList = prosesSheet ? readPortfolioProcessRows_(prosesSheet) : [];
   var needsPortfolioUpgrade = !prosesSheet;
 
