@@ -1063,17 +1063,17 @@
     <!-- ==================================================================== -->
     <!-- 2. SELECTED WORK / PORTFOLIO GALLERY (3-KOLOM BENTO GLASS)           -->
     <!-- ==================================================================== -->
-    <section id="karya" class="scroll-mt-24">
-      <div class="bento-card p-5 sm:p-7 space-y-5">
-        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+    <section id="karya" class="scroll-mt-[68px]">
+      <div class="bento-card p-4 sm:p-5 space-y-3.5">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
           <div class="flex items-center gap-2.5">
             <span class="w-9 h-9 rounded-xl flex items-center justify-center text-cyan-accent"
               style="background: var(--cyan-soft); border: 1px solid rgba(34, 211, 238, 0.28);">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>
             </span>
             <div>
-              <h2 class="text-lg sm:text-2xl font-extrabold tracking-tight text-main" data-i18n="workTitle">Selected Work</h2>
-              <p class="text-xs text-muted" data-i18n="workSubtitle">Karya sistem web operasional &amp; otomasi bisnis pilihan.</p>
+              <h2 class="text-lg sm:text-xl font-extrabold tracking-tight text-main" data-i18n="workTitle">Selected Work</h2>
+              <p class="text-[11.5px] text-muted" data-i18n="workSubtitle">Karya sistem web operasional &amp; otomasi bisnis pilihan.</p>
             </div>
           </div>
 
@@ -1087,15 +1087,16 @@
           </div>
         </div>
 
-        <!-- 3-Column Card Grid -->
-        <div id="pf-works-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-          <div class="bento-subcard h-64 cyber-skeleton"></div>
-          <div class="bento-subcard h-64 cyber-skeleton"></div>
-          <div class="bento-subcard h-64 cyber-skeleton"></div>
+        <!-- 4-Column x 2-Row Fit Card Grid -->
+        <div id="pf-works-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+          <div class="bento-subcard h-52 cyber-skeleton"></div>
+          <div class="bento-subcard h-52 cyber-skeleton"></div>
+          <div class="bento-subcard h-52 cyber-skeleton"></div>
+          <div class="bento-subcard h-52 cyber-skeleton"></div>
         </div>
 
-        <div id="pf-works-more-wrap" class="hidden text-center pt-1">
-          <button id="btn-pf-load-more" type="button" class="btn-glass text-xs" data-i18n="pfBtnLoadMoreWorks">
+        <div id="pf-works-more-wrap" class="hidden text-center pt-0.5">
+          <button id="btn-pf-load-more" type="button" class="btn-glass text-xs !min-h-[38px] !py-1.5" data-i18n="pfBtnLoadMoreWorks">
             Muat Karya Lainnya
           </button>
         </div>
@@ -1599,7 +1600,7 @@
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
         </button>
       </div>
-      <div id="preview-work-media-tabs" class="hidden mt-4 flex items-center gap-2"></div>
+      <div id="preview-work-media-tabs" class="hidden mt-4 flex flex-wrap items-center gap-2"></div>
       <div id="preview-work-image-wrap" class="mt-3 rounded-2xl overflow-hidden bento-subcard flex items-center justify-center min-h-[200px]"></div>
       <p id="preview-work-desc" class="mt-4 text-sm text-muted leading-relaxed">-</p>
       <div class="mt-5 flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-soft">
@@ -2091,7 +2092,13 @@
           "pfVideoUploading": "Mengunggah video ke Google Drive...",
           "pfVideoUploadDone": "Video berhasil diunggah ke Google Drive.",
           "pfVideoUploadInvalid": "Pilih file video valid (MP4, WEBM, atau MOV, maks. 15 MB).",
-          "pfVideoNoBackend": "Upload video membutuhkan koneksi backend Google Apps Script."
+          "pfVideoNoBackend": "Upload video membutuhkan koneksi backend Google Apps Script.",
+          "pfBtnCardDemo": "Demo",
+          "pfDemoUnavailable": "Link demo belum tersedia",
+          "pfAudioMuted": "Bisu",
+          "pfAudioOn": "Suara",
+          "pfBtnMute": "Matikan Suara",
+          "pfBtnUnmute": "Hidupkan Suara"
         },
         "en": {
           "badge": "EN",
@@ -2250,7 +2257,13 @@
           "pfVideoUploading": "Uploading video to Google Drive...",
           "pfVideoUploadDone": "Video uploaded to Google Drive successfully.",
           "pfVideoUploadInvalid": "Please select a valid video file (MP4, WEBM, or MOV, max 15 MB).",
-          "pfVideoNoBackend": "Video upload requires an active Google Apps Script backend connection."
+          "pfVideoNoBackend": "Video upload requires an active Google Apps Script backend connection.",
+          "pfBtnCardDemo": "Demo",
+          "pfDemoUnavailable": "Demo link unavailable",
+          "pfAudioMuted": "Muted",
+          "pfAudioOn": "Sound",
+          "pfBtnMute": "Mute Sound",
+          "pfBtnUnmute": "Unmute Sound"
         },
         "zh-CN": {
           "badge": "中文",
@@ -2409,7 +2422,13 @@
           "pfVideoUploading": "正在将视频上传至 Google Drive...",
           "pfVideoUploadDone": "视频已成功上传至 Google Drive。",
           "pfVideoUploadInvalid": "请选择有效的视频文件（MP4、WEBM 或 MOV，最大 15 MB）。",
-          "pfVideoNoBackend": "视频上传需要连接 Google Apps Script 后端。"
+          "pfVideoNoBackend": "视频上传需要连接 Google Apps Script 后端。",
+          "pfBtnCardDemo": "在线演示",
+          "pfDemoUnavailable": "演示链接暂不可用",
+          "pfAudioMuted": "静音",
+          "pfAudioOn": "声音",
+          "pfBtnMute": "关闭声音",
+          "pfBtnUnmute": "开启声音"
         },
         "ja": {
           "badge": "日本語",
@@ -2568,7 +2587,13 @@
           "pfVideoUploading": "Google Drive に動画をアップロードしています...",
           "pfVideoUploadDone": "Google Drive への動画アップロードが完了いたしました。",
           "pfVideoUploadInvalid": "有効な動画ファイル（MP4・WEBM・MOV、最大15MB）をご選択ください。",
-          "pfVideoNoBackend": "動画アップロードには Google Apps Script バックエンド接続が必要です。"
+          "pfVideoNoBackend": "動画アップロードには Google Apps Script バックエンド接続が必要です。",
+          "pfBtnCardDemo": "デモ",
+          "pfDemoUnavailable": "デモリンクはまだありません",
+          "pfAudioMuted": "消音",
+          "pfAudioOn": "音声",
+          "pfBtnMute": "ミュートにする",
+          "pfBtnUnmute": "音声をオンにする"
         },
         "vi": {
           "badge": "VI",
@@ -2727,7 +2752,13 @@
           "pfVideoUploading": "Đang tải video lên Google Drive...",
           "pfVideoUploadDone": "Đã tải video lên Google Drive thành công.",
           "pfVideoUploadInvalid": "Vui lòng chọn tệp video hợp lệ (MP4, WEBM hoặc MOV, tối đa 15 MB).",
-          "pfVideoNoBackend": "Tải video lên yêu cầu kết nối máy chủ Google Apps Script."
+          "pfVideoNoBackend": "Tải video lên yêu cầu kết nối máy chủ Google Apps Script.",
+          "pfBtnCardDemo": "Demo",
+          "pfDemoUnavailable": "Chưa có liên kết demo",
+          "pfAudioMuted": "Tắt tiếng",
+          "pfAudioOn": "Âm thanh",
+          "pfBtnMute": "Tắt âm thanh",
+          "pfBtnUnmute": "Bật âm thanh"
         },
         "ko": {
           "badge": "한국어",
@@ -2886,7 +2917,13 @@
           "pfVideoUploading": "Google Drive에 영상을 업로드하는 중...",
           "pfVideoUploadDone": "영상이 Google Drive에 업로드되었습니다.",
           "pfVideoUploadInvalid": "유효한 영상 파일(MP4, WEBM 또는 MOV, 최대 15MB)을 선택해 주십시오.",
-          "pfVideoNoBackend": "영상 업로드에는 Google Apps Script 백엔드 연결이 필요합니다."
+          "pfVideoNoBackend": "영상 업로드에는 Google Apps Script 백엔드 연결이 필요합니다.",
+          "pfBtnCardDemo": "데모",
+          "pfDemoUnavailable": "데모 링크가 아직 없습니다",
+          "pfAudioMuted": "음소거",
+          "pfAudioOn": "소리",
+          "pfBtnMute": "음소거",
+          "pfBtnUnmute": "음소거 해제"
         }
       };
 
@@ -2917,9 +2954,10 @@
         portfolioWorkQueryCache: {},
         portfolioCategoryKey: 'Semua',
         portfolioWorks: [],
-        portfolioWorksMeta: { total: 0, offset: 0, limit: 12, hasMore: false },
+        portfolioWorksMeta: { total: 0, offset: 0, limit: 8, hasMore: false },
         previewWorkItem: null,
         previewWorkMediaMode: 'image',
+        previewWorkMuted: false,
         adminToken: '',
         adminUsername: '',
         adminMasterData: null
@@ -2963,6 +3001,9 @@
       var SHIELD_ICON_SM = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><path d="M9 12l2 2 4-4"></path></svg>';
       var PLAY_ICON_SM = '<svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" stroke="none"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>';
       var IMAGE_ICON_SM = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>';
+      var EXT_LINK_ICON_SM = '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>';
+      var SOUND_ON_ICON_SM = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>';
+      var SOUND_OFF_ICON_SM = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line></svg>';
 
       function byId(id) { return document.getElementById(id); }
 
@@ -3013,8 +3054,11 @@
           return {
             type: 'iframe',
             provider: 'youtube',
-            embedUrl: 'https://www.youtube-nocookie.com/embed/' + ytMatch[1] + '?rel=0',
+            videoId: ytMatch[1],
+            cardEmbedUrl: 'https://www.youtube-nocookie.com/embed/' + ytMatch[1] + '?autoplay=1&mute=1&loop=1&playlist=' + ytMatch[1] + '&controls=0&modestbranding=1&rel=0&playsinline=1&enablejsapi=1',
+            embedUrl: 'https://www.youtube-nocookie.com/embed/' + ytMatch[1] + '?autoplay=1&mute=0&rel=0&playsinline=1&enablejsapi=1',
             posterUrl: 'https://i.ytimg.com/vi/' + ytMatch[1] + '/hqdefault.jpg',
+            canControlAudio: true,
             originalUrl: url
           };
         }
@@ -3022,10 +3066,12 @@
         var gdMatch = url.match(/drive\.google\.com\/(?:file\/d\/|open\?(?:[^#]*&)?id=|uc\?(?:[^#]*&)?id=)([A-Za-z0-9_-]{10,})/);
         if (gdMatch && gdMatch[1]) {
           return {
-            type: 'iframe',
+            type: 'video',
             provider: 'gdrive',
+            streamUrl: 'https://drive.google.com/uc?export=download&id=' + gdMatch[1],
             embedUrl: 'https://drive.google.com/file/d/' + gdMatch[1] + '/preview',
             posterUrl: '',
+            canControlAudio: true,
             originalUrl: url
           };
         }
@@ -3035,8 +3081,9 @@
           return {
             type: 'iframe',
             provider: 'vimeo',
-            embedUrl: 'https://player.vimeo.com/video/' + vmMatch[1],
+            embedUrl: 'https://player.vimeo.com/video/' + vmMatch[1] + '?autoplay=1',
             posterUrl: '',
+            canControlAudio: false,
             originalUrl: url
           };
         }
@@ -3045,8 +3092,10 @@
           return {
             type: 'video',
             provider: 'direct',
+            streamUrl: url,
             embedUrl: url,
             posterUrl: '',
+            canControlAudio: true,
             originalUrl: url
           };
         }
@@ -3056,6 +3105,7 @@
           provider: 'external',
           embedUrl: '',
           posterUrl: '',
+          canControlAudio: false,
           originalUrl: url
         };
       }
@@ -3407,7 +3457,7 @@
         STATE.portfolioCategoryKey = 'Semua';
         STATE.portfolioWorks = Array.isArray(res.karya) ? res.karya : [];
         STATE.portfolioWorksMeta = res.karyaMeta || {
-          total: STATE.portfolioWorks.length, offset: 0, limit: 12, hasMore: false
+          total: STATE.portfolioWorks.length, offset: 0, limit: 8, hasMore: false
         };
         renderBrandAndHero();
         renderWorkCategories();
@@ -3536,6 +3586,110 @@
         bar.innerHTML = html;
       }
 
+      function syncCardVideoMuteButton(btn, isMuted) {
+        if (!btn) return;
+        btn.setAttribute('data-muted', isMuted ? '1' : '0');
+        btn.setAttribute('aria-label', isMuted ? t('pfBtnUnmute') : t('pfBtnMute'));
+        btn.innerHTML =
+          (isMuted ? SOUND_OFF_ICON_SM : SOUND_ON_ICON_SM) +
+          '<span>' + escapeHtml(isMuted ? t('pfAudioMuted') : t('pfAudioOn')) + '</span>';
+        if (isMuted) {
+          btn.style.background = 'rgba(4, 14, 34, 0.84)';
+          btn.style.borderColor = 'rgba(34, 211, 238, 0.45)';
+          btn.style.color = '#E2E8F0';
+        } else {
+          btn.style.background = 'rgba(34, 211, 238, 0.94)';
+          btn.style.borderColor = 'rgba(103, 232, 249, 0.9)';
+          btn.style.color = '#02111F';
+        }
+      }
+
+      function muteAllCardVideos(exceptId) {
+        var grid = byId('pf-works-grid');
+        if (!grid) return;
+        var vids = grid.querySelectorAll('video[data-card-video]');
+        for (var i = 0; i < vids.length; i++) {
+          var vid = vids[i];
+          var id = vid.getAttribute('data-card-video');
+          if (exceptId && id === exceptId) continue;
+          vid.muted = true;
+        }
+        var yts = grid.querySelectorAll('iframe[data-card-yt]');
+        for (var j = 0; j < yts.length; j++) {
+          var yt = yts[j];
+          var ytId = yt.getAttribute('data-card-yt');
+          if (exceptId && ytId === exceptId) continue;
+          try {
+            if (yt.contentWindow) {
+              yt.contentWindow.postMessage(JSON.stringify({ event: 'command', func: 'mute', args: [] }), '*');
+            }
+          } catch (ignore) {}
+        }
+        var btns = grid.querySelectorAll('button[data-card-video-mute]');
+        for (var k = 0; k < btns.length; k++) {
+          var b = btns[k];
+          if (exceptId && b.getAttribute('data-card-video-mute') === exceptId) continue;
+          syncCardVideoMuteButton(b, true);
+        }
+      }
+
+      function toggleCardVideoMute(workId, btn) {
+        var grid = byId('pf-works-grid');
+        if (!grid || !workId) return;
+        var currentlyMuted = !btn || btn.getAttribute('data-muted') !== '0';
+        var nextMuted = !currentlyMuted;
+
+        if (!nextMuted) {
+          muteAllCardVideos(workId);
+        }
+
+        var vid = grid.querySelector('video[data-card-video="' + workId + '"]');
+        if (vid) {
+          vid.muted = nextMuted;
+          if (!nextMuted && vid.paused) {
+            try { vid.play().catch(function () {}); } catch (ignore) {}
+          }
+        }
+
+        var yt = grid.querySelector('iframe[data-card-yt="' + workId + '"]');
+        if (yt && yt.contentWindow) {
+          try {
+            yt.contentWindow.postMessage(
+              JSON.stringify({ event: 'command', func: nextMuted ? 'mute' : 'unMute', args: [] }),
+              '*'
+            );
+          } catch (ignore) {}
+        }
+
+        syncCardVideoMuteButton(btn, nextMuted);
+      }
+
+      function bindCardVideoElements() {
+        var grid = byId('pf-works-grid');
+        if (!grid) return;
+        var vids = grid.querySelectorAll('video[data-card-video]');
+        for (var i = 0; i < vids.length; i++) {
+          (function (vid) {
+            vid.muted = true;
+            try {
+              var playPromise = vid.play();
+              if (playPromise && typeof playPromise.catch === 'function') {
+                playPromise.catch(function () {});
+              }
+            } catch (ignore) {}
+            var workId = vid.getAttribute('data-card-video');
+            var handleStreamErr = function () {
+              vid.style.display = 'none';
+              var muteBtn = grid.querySelector('button[data-card-video-mute="' + workId + '"]');
+              if (muteBtn) muteBtn.classList.add('hidden');
+            };
+            var srcEl = vid.querySelector('source');
+            if (srcEl) srcEl.addEventListener('error', handleStreamErr);
+            vid.addEventListener('error', handleStreamErr);
+          })(vids[i]);
+        }
+      }
+
       function renderWorksGrid() {
         var grid = byId('pf-works-grid');
         var moreWrap = byId('pf-works-more-wrap');
@@ -3544,7 +3698,7 @@
         var items = STATE.portfolioWorks || [];
         if (items.length === 0) {
           grid.innerHTML =
-            '<div class="sm:col-span-2 lg:col-span-3 bento-subcard p-8 text-center text-sm text-muted">' +
+            '<div class="sm:col-span-2 lg:col-span-4 bento-subcard p-8 text-center text-sm text-muted">' +
             escapeHtml(t('pfEmptyWorks')) + '</div>';
           if (moreWrap) moreWrap.classList.add('hidden');
           return;
@@ -3554,8 +3708,10 @@
         for (var i = 0; i < items.length; i++) {
           var item = items[i];
           var videoInfo = resolvePortfolioVideo(item.videoUrl);
+          var hasCustomImg = isSafeImageSrc(item.gambarUrl);
+          var hasDemoLink = Boolean(item.tautanDemo && /^https?:\/\//i.test(item.tautanDemo));
           var visualHtml = '';
-          if (isSafeImageSrc(item.gambarUrl)) {
+          if (hasCustomImg) {
             visualHtml = '<img src="' + escapeHtml(item.gambarUrl) + '" alt="' + escapeHtml(item.judul) +
               '" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105">';
           } else if (videoInfo && videoInfo.posterUrl) {
@@ -3563,26 +3719,59 @@
               '" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105">';
           } else {
             visualHtml =
-              '<div class="w-full h-full flex flex-col items-center justify-center p-5 text-center relative overflow-hidden" ' +
+              '<div class="w-full h-full flex flex-col items-center justify-center p-3.5 text-center relative overflow-hidden" ' +
               'style="background: radial-gradient(circle at 30% 25%, rgba(34,211,238,0.22), rgba(7,18,38,0.95) 75%);">' +
-              '<span class="w-11 h-11 rounded-xl flex items-center justify-center text-cyan-accent mb-2.5" ' +
+              '<span class="w-9 h-9 rounded-xl flex items-center justify-center text-cyan-accent mb-2" ' +
               'style="background: rgba(34,211,238,0.14); border: 1px solid rgba(34,211,238,0.34);">' +
               (videoInfo
-                ? '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" stroke="none"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>'
-                : '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>') +
+                ? '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" stroke="none"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>'
+                : '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>') +
               '</span>' +
-              '<span class="text-xs font-extrabold text-white/90 line-clamp-2 max-w-[85%]">' + escapeHtml(item.judul) + '</span>' +
+              '<span class="text-[11px] font-extrabold text-white/90 line-clamp-2 max-w-[90%]">' + escapeHtml(item.judul) + '</span>' +
               '</div>';
           }
 
+          var videoPlayerOverlayHtml = '';
+          var posterAttr = hasCustomImg ? (' poster="' + escapeHtml(item.gambarUrl) + '"') : '';
+          if (videoInfo && videoInfo.streamUrl) {
+            videoPlayerOverlayHtml =
+              '<video data-card-video="' + escapeHtml(item.id) + '" autoplay muted loop playsinline preload="metadata" ' +
+              'class="absolute inset-0 w-full h-full object-cover z-[1]"' + posterAttr + '>' +
+              '<source src="' + escapeHtml(videoInfo.streamUrl) + '">' +
+              '</video>';
+          } else if (videoInfo && videoInfo.provider === 'youtube' && videoInfo.cardEmbedUrl) {
+            videoPlayerOverlayHtml =
+              '<iframe data-card-yt="' + escapeHtml(item.id) + '" src="' + escapeHtml(videoInfo.cardEmbedUrl) + '" ' +
+              'title="' + escapeHtml(item.judul) + '" class="absolute inset-0 w-full h-full border-0 z-[1] pointer-events-none" ' +
+              'allow="autoplay; encrypted-media; picture-in-picture" tabindex="-1" loading="lazy"></iframe>';
+          }
+
           var videoBadgeHtml = videoInfo
-            ? '<span class="absolute top-3 left-3 inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10.5px] font-extrabold backdrop-blur-md" ' +
+            ? '<span class="absolute top-2 left-2 z-10 inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-extrabold backdrop-blur-md" ' +
               'style="background: rgba(34, 211, 238, 0.92); color: #02111F; box-shadow: 0 6px 18px rgba(34, 211, 238, 0.35);">' +
               PLAY_ICON_SM + '<span>' + escapeHtml(t('pfBadgeVideo')) + '</span></span>'
             : '';
 
+          var cardMuteBtnHtml = (videoInfo && videoInfo.canControlAudio)
+            ? '<button type="button" data-card-video-mute="' + escapeHtml(item.id) + '" data-muted="1" ' +
+              'aria-label="' + escapeHtml(t('pfBtnUnmute')) + '" ' +
+              'class="absolute bottom-2 right-2 z-10 inline-flex items-center gap-1 px-2 py-1 rounded-full text-[10px] font-extrabold backdrop-blur-md transition-all border cursor-pointer" ' +
+              'style="background: rgba(4, 14, 34, 0.84); border-color: rgba(34, 211, 238, 0.45); color: #E2E8F0;">' +
+              SOUND_OFF_ICON_SM + '<span>' + escapeHtml(t('pfAudioMuted')) + '</span></button>'
+            : '';
+
+          var demoBtnHtml = hasDemoLink
+            ? '<a href="' + escapeHtml(item.tautanDemo) + '" target="_blank" rel="noopener noreferrer" data-pf-demo-link="1" ' +
+              'class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[10.5px] font-extrabold transition-all shrink-0" ' +
+              'style="background: var(--cyan-soft); border: 1px solid rgba(34, 211, 238, 0.38); color: var(--cyan);">' +
+              EXT_LINK_ICON_SM + '<span>' + escapeHtml(t('pfBtnCardDemo')) + '</span></a>'
+            : '<button type="button" disabled aria-disabled="true" data-pf-demo-disabled="1" title="' + escapeHtml(t('pfDemoUnavailable')) + '" ' +
+              'class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[10.5px] font-bold opacity-45 cursor-not-allowed text-muted shrink-0" ' +
+              'style="background: var(--glass-bg); border: 1px solid var(--border-soft);">' +
+              EXT_LINK_ICON_SM + '<span>' + escapeHtml(t('pfBtnCardDemo')) + '</span></button>';
+
           var adminRow = STATE.adminToken
-            ? '<div class="flex items-center gap-1.5 pt-3 mt-3 border-t border-soft">' +
+            ? '<div class="flex items-center gap-1.5 pt-2.5 mt-2.5 border-t border-soft">' +
               '<button type="button" data-pf-edit-work="' + escapeHtml(item.id) + '" class="btn-admin-chip flex-1">' + EDIT_ICON_SM + ' ' + escapeHtml(t('pfBtnEdit')) + '</button>' +
               '<button type="button" data-pf-del-work="' + escapeHtml(item.id) + '" class="btn-admin-chip btn-admin-danger flex-1">' + TRASH_ICON_SM + ' ' + escapeHtml(t('pfBtnDelete')) + '</button>' +
               '</div>'
@@ -3590,28 +3779,33 @@
 
           html +=
             '<article class="bento-subcard bento-card-hover overflow-hidden flex flex-col group">' +
-            '<div data-pf-preview-work="' + escapeHtml(item.id) + '" class="relative aspect-[16/10] w-full overflow-hidden cursor-pointer border-b border-soft">' +
+            '<div data-pf-preview-work="' + escapeHtml(item.id) + '" class="relative aspect-[16/9] w-full overflow-hidden cursor-pointer border-b border-soft bg-slate-950">' +
             visualHtml +
+            videoPlayerOverlayHtml +
             videoBadgeHtml +
-            '<span class="absolute top-3 right-3 px-2.5 py-1 rounded-full text-[10.5px] font-extrabold backdrop-blur-md" ' +
+            cardMuteBtnHtml +
+            '<span class="absolute top-2 right-2 z-10 px-2 py-0.5 rounded-full text-[10px] font-extrabold backdrop-blur-md" ' +
             'style="background: rgba(4, 14, 34, 0.78); border: 1px solid rgba(34, 211, 238, 0.45); color: #67E8F9;">' +
             escapeHtml(item.kategori) + '</span>' +
             '</div>' +
-            '<div class="p-4 sm:p-5 flex-1 flex flex-col justify-between">' +
+            '<div class="p-3 flex-1 flex flex-col justify-between">' +
             '<div>' +
-            '<h3 data-pf-preview-work="' + escapeHtml(item.id) + '" class="text-sm sm:text-base font-extrabold text-main leading-snug cursor-pointer hover:text-cyan-accent transition-colors">' +
+            '<h3 data-pf-preview-work="' + escapeHtml(item.id) + '" class="text-[13.5px] font-extrabold text-main leading-snug line-clamp-1 cursor-pointer hover:text-cyan-accent transition-colors">' +
             escapeHtml(item.judul) + '</h3>' +
-            '<p class="text-xs text-muted mt-1.5 leading-relaxed line-clamp-2">' + escapeHtml(item.deskripsi) + '</p>' +
+            '<p class="text-[11.5px] text-muted mt-1 leading-snug line-clamp-2">' + escapeHtml(item.deskripsi) + '</p>' +
             '</div>' +
             '<div>' +
-            '<div class="mt-4 flex items-center justify-between gap-2">' +
-            '<div class="flex items-center gap-1.5 flex-wrap">' +
-            '<span class="px-2.5 py-0.5 rounded-md text-[10.5px] font-bold text-muted" style="background: var(--glass-bg); border: 1px solid var(--border-soft);">' + escapeHtml(item.kategori) + '</span>' +
-            (item.tahun ? '<span class="px-2.5 py-0.5 rounded-md text-[10.5px] font-bold text-cyan-accent" style="background: var(--cyan-soft);">' + escapeHtml(item.tahun) + '</span>' : '') +
+            '<div class="mt-2.5 flex items-center justify-between gap-1.5">' +
+            '<div class="flex items-center gap-1 flex-wrap min-w-0">' +
+            '<span class="px-2 py-0.5 rounded-md text-[10px] font-bold text-muted truncate max-w-[92px]" style="background: var(--glass-bg); border: 1px solid var(--border-soft);">' + escapeHtml(item.kategori) + '</span>' +
+            (item.tahun ? '<span class="px-2 py-0.5 rounded-md text-[10px] font-bold text-cyan-accent" style="background: var(--cyan-soft);">' + escapeHtml(item.tahun) + '</span>' : '') +
             '</div>' +
-            '<button type="button" data-pf-preview-work="' + escapeHtml(item.id) + '" class="btn-icon-glass !w-8 !h-8 !rounded-lg shrink-0" aria-label="Detail">' +
-            '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>' +
+            '<div class="flex items-center gap-1 shrink-0">' +
+            demoBtnHtml +
+            '<button type="button" data-pf-preview-work="' + escapeHtml(item.id) + '" class="btn-icon-glass !w-7 !h-7 !rounded-lg shrink-0" aria-label="Detail">' +
+            '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>' +
             '</button>' +
+            '</div>' +
             '</div>' +
             adminRow +
             '</div>' +
@@ -3619,6 +3813,7 @@
             '</article>';
         }
         grid.innerHTML = html;
+        bindCardVideoElements();
 
         if (moreWrap) {
           if (STATE.portfolioWorksMeta && STATE.portfolioWorksMeta.hasMore) moreWrap.classList.remove('hidden');
@@ -3648,7 +3843,7 @@
             STATE.portfolioWorksMeta = {
               total: res.total || STATE.portfolioWorks.length,
               offset: res.offset || 0,
-              limit: res.limit || 12,
+              limit: res.limit || 8,
               hasMore: res.hasMore === true
             };
             if (!appendMode) {
@@ -3666,7 +3861,7 @@
             lang: STATE.lang,
             kategori: STATE.portfolioCategoryKey,
             keyword: '',
-            limit: 12,
+            limit: 8,
             offset: offset || 0
           });
       }
@@ -4265,6 +4460,41 @@
         stopWorkPreviewMedia();
       }
 
+      function updatePreviewWorkMuteButton() {
+        var btn = byId('btn-preview-work-mute');
+        if (!btn) return;
+        var isMuted = Boolean(STATE.previewWorkMuted);
+        btn.innerHTML =
+          (isMuted ? SOUND_OFF_ICON_SM : SOUND_ON_ICON_SM) +
+          '<span>' + escapeHtml(isMuted ? t('pfBtnUnmute') : t('pfBtnMute')) + '</span>';
+        if (isMuted) {
+          btn.classList.remove('is-active');
+        } else {
+          btn.classList.add('is-active');
+        }
+      }
+
+      function togglePreviewWorkMute() {
+        STATE.previewWorkMuted = !STATE.previewWorkMuted;
+        var vid = byId('preview-work-video-el');
+        if (vid) {
+          vid.muted = STATE.previewWorkMuted;
+          if (!STATE.previewWorkMuted && vid.paused) {
+            try { vid.play().catch(function () {}); } catch (ignore) {}
+          }
+        }
+        var yt = byId('preview-work-yt-iframe');
+        if (yt && yt.contentWindow) {
+          try {
+            yt.contentWindow.postMessage(
+              JSON.stringify({ event: 'command', func: STATE.previewWorkMuted ? 'mute' : 'unMute', args: [] }),
+              '*'
+            );
+          } catch (ignore) {}
+        }
+        updatePreviewWorkMuteButton();
+      }
+
       function renderWorkPreviewMedia() {
         var found = STATE.previewWorkItem;
         var imgWrap = byId('preview-work-image-wrap');
@@ -4274,15 +4504,26 @@
         var videoInfo = resolvePortfolioVideo(found.videoUrl);
         var hasCustomImg = isSafeImageSrc(found.gambarUrl);
         var hasAnyImg = hasCustomImg || Boolean(videoInfo && videoInfo.posterUrl);
+        var showAudioBtn = Boolean(STATE.previewWorkMediaMode === 'video' && videoInfo && videoInfo.canControlAudio);
 
         if (tabsEl) {
-          if (videoInfo && hasAnyImg) {
+          if ((videoInfo && hasAnyImg) || showAudioBtn) {
             var isVid = STATE.previewWorkMediaMode === 'video';
-            tabsEl.innerHTML =
-              '<button type="button" data-preview-media-mode="video" class="filter-pill inline-flex items-center gap-1.5 !py-1.5 !px-3.5 text-xs' + (isVid ? ' is-active' : '') + '">' +
-              PLAY_ICON_SM + '<span>' + escapeHtml(t('pfTabPlayVideo')) + '</span></button>' +
-              '<button type="button" data-preview-media-mode="image" class="filter-pill inline-flex items-center gap-1.5 !py-1.5 !px-3.5 text-xs' + (!isVid ? ' is-active' : '') + '">' +
-              IMAGE_ICON_SM + '<span>' + escapeHtml(t('pfTabViewImage')) + '</span></button>';
+            var tabsHtml = '';
+            if (videoInfo && hasAnyImg) {
+              tabsHtml +=
+                '<button type="button" data-preview-media-mode="video" class="filter-pill inline-flex items-center gap-1.5 !py-1.5 !px-3.5 text-xs' + (isVid ? ' is-active' : '') + '">' +
+                PLAY_ICON_SM + '<span>' + escapeHtml(t('pfTabPlayVideo')) + '</span></button>' +
+                '<button type="button" data-preview-media-mode="image" class="filter-pill inline-flex items-center gap-1.5 !py-1.5 !px-3.5 text-xs' + (!isVid ? ' is-active' : '') + '">' +
+                IMAGE_ICON_SM + '<span>' + escapeHtml(t('pfTabViewImage')) + '</span></button>';
+            }
+            if (showAudioBtn) {
+              tabsHtml +=
+                '<button type="button" id="btn-preview-work-mute" data-preview-toggle-mute="1" class="filter-pill inline-flex items-center gap-1.5 !py-1.5 !px-3.5 text-xs ml-auto' + (!STATE.previewWorkMuted ? ' is-active' : '') + '">' +
+                (STATE.previewWorkMuted ? SOUND_OFF_ICON_SM : SOUND_ON_ICON_SM) +
+                '<span>' + escapeHtml(STATE.previewWorkMuted ? t('pfBtnUnmute') : t('pfBtnMute')) + '</span></button>';
+            }
+            tabsEl.innerHTML = tabsHtml;
             tabsEl.classList.remove('hidden');
           } else {
             tabsEl.innerHTML = '';
@@ -4291,19 +4532,53 @@
         }
 
         if (STATE.previewWorkMediaMode === 'video' && videoInfo) {
-          if (videoInfo.type === 'iframe') {
+          if (videoInfo.type === 'video' && videoInfo.streamUrl) {
+            var posterAttr = hasCustomImg ? (' poster="' + escapeHtml(found.gambarUrl) + '"') : '';
+            imgWrap.innerHTML =
+              '<video id="preview-work-video-el" controls autoplay playsinline preload="metadata" class="w-full max-h-[380px] bg-black"' + posterAttr + '>' +
+              '<source src="' + escapeHtml(videoInfo.streamUrl) + '">' +
+              '</video>';
+            var modalVid = byId('preview-work-video-el');
+            if (modalVid) {
+              modalVid.muted = Boolean(STATE.previewWorkMuted);
+              modalVid.addEventListener('volumechange', function () {
+                STATE.previewWorkMuted = Boolean(modalVid.muted || modalVid.volume === 0);
+                updatePreviewWorkMuteButton();
+              });
+              var onStreamFallback = function () {
+                if (videoInfo.provider === 'gdrive' && videoInfo.embedUrl) {
+                  imgWrap.innerHTML =
+                    '<div class="w-full aspect-video bg-black">' +
+                    '<iframe src="' + escapeHtml(videoInfo.embedUrl) + '" title="' + escapeHtml(found.judul || 'Video Demo') + '" ' +
+                    'class="w-full h-full border-0" allow="autoplay; fullscreen" allowfullscreen></iframe>' +
+                    '</div>';
+                  var mBtn = byId('btn-preview-work-mute');
+                  if (mBtn) mBtn.classList.add('hidden');
+                }
+              };
+              var modalSrc = modalVid.querySelector('source');
+              if (modalSrc) modalSrc.addEventListener('error', onStreamFallback);
+              modalVid.addEventListener('error', onStreamFallback);
+              try {
+                var p = modalVid.play();
+                if (p && typeof p.catch === 'function') {
+                  p.catch(function () {});
+                }
+              } catch (ignore) {}
+            }
+          } else if (videoInfo.type === 'iframe') {
+            var ytAttr = videoInfo.provider === 'youtube' ? ' id="preview-work-yt-iframe"' : '';
+            var embedSrc = videoInfo.embedUrl;
+            if (videoInfo.provider === 'youtube' && videoInfo.videoId) {
+              embedSrc = 'https://www.youtube-nocookie.com/embed/' + videoInfo.videoId +
+                '?autoplay=1&mute=' + (STATE.previewWorkMuted ? '1' : '0') + '&rel=0&playsinline=1&enablejsapi=1';
+            }
             imgWrap.innerHTML =
               '<div class="w-full aspect-video bg-black">' +
-              '<iframe src="' + escapeHtml(videoInfo.embedUrl) + '" title="' + escapeHtml(found.judul || 'Video Demo') + '" ' +
+              '<iframe' + ytAttr + ' src="' + escapeHtml(embedSrc) + '" title="' + escapeHtml(found.judul || 'Video Demo') + '" ' +
               'class="w-full h-full border-0" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" ' +
               'allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe>' +
               '</div>';
-          } else if (videoInfo.type === 'video') {
-            var posterAttr = hasCustomImg ? (' poster="' + escapeHtml(found.gambarUrl) + '"') : '';
-            imgWrap.innerHTML =
-              '<video controls playsinline preload="metadata" class="w-full max-h-[380px] bg-black"' + posterAttr + '>' +
-              '<source src="' + escapeHtml(videoInfo.embedUrl) + '">' +
-              '</video>';
           } else {
             imgWrap.innerHTML =
               '<div class="p-8 text-center space-y-3">' +
@@ -4332,7 +4607,9 @@
         }
         if (!found) return;
 
+        muteAllCardVideos();
         STATE.previewWorkItem = found;
+        STATE.previewWorkMuted = false;
         var videoInfo = resolvePortfolioVideo(found.videoUrl);
         STATE.previewWorkMediaMode = videoInfo ? 'video' : 'image';
 
@@ -5260,6 +5537,10 @@
           var editProf = e.target.closest('[data-pf-edit="profile"]');
           if (editProf) { openEditProfileModal(); return; }
 
+          var demoEl = e.target.closest('[data-pf-demo-link], [data-pf-demo-disabled]');
+          if (demoEl) { e.stopPropagation(); return; }
+          var cardMuteBtn = e.target.closest('[data-card-video-mute]');
+          if (cardMuteBtn) { e.stopPropagation(); toggleCardVideoMute(cardMuteBtn.getAttribute('data-card-video-mute'), cardMuteBtn); return; }
           var editWork = e.target.closest('[data-pf-edit-work]');
           if (editWork) { e.stopPropagation(); openEditWorkModal(editWork.getAttribute('data-pf-edit-work')); return; }
           var delWork = e.target.closest('[data-pf-del-work]');
@@ -5283,6 +5564,12 @@
             return;
           }
 
+          var previewMuteBtn = e.target.closest('[data-preview-toggle-mute]');
+          if (previewMuteBtn) {
+            togglePreviewWorkMute();
+            return;
+          }
+
           var mediaModeBtn = e.target.closest('[data-preview-media-mode]');
           if (mediaModeBtn) {
             var nextMode = mediaModeBtn.getAttribute('data-preview-media-mode');
@@ -5297,7 +5584,7 @@
         var btnMoreWorks = byId('btn-pf-load-more');
         if (btnMoreWorks) {
           btnMoreWorks.addEventListener('click', function () {
-            var nextOff = (STATE.portfolioWorksMeta.offset || 0) + (STATE.portfolioWorksMeta.limit || 12);
+            var nextOff = (STATE.portfolioWorksMeta.offset || 0) + (STATE.portfolioWorksMeta.limit || 8);
             runPortfolioWorkQuery(STATE.portfolioCategoryKey, nextOff, true);
           });
         }

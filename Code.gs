@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * IRAWAN LABS — BACKEND CONTROLLER GOOGLE APPS SCRIPT (Code.gs) v2.5.0
+ * IRAWAN LABS — BACKEND CONTROLLER GOOGLE APPS SCRIPT (Code.gs) v2.6.0
  * ============================================================================
  * Arsitektur:
  * - Index-Based Column Mapping (kebal terhadap perubahan teks label header).
@@ -123,7 +123,7 @@ var PORTFOLIO_MEDIA_FOLDER_NAME = 'IrawanLabsPortfolioMedia';
 function doGet(e) {
   if (e && e.parameter && String(e.parameter.ping || '') === '1') {
     return ContentService
-      .createTextOutput(JSON.stringify({ ok: true, service: 'Irawan Labs API', version: '2.5.0' }))
+      .createTextOutput(JSON.stringify({ ok: true, service: 'Irawan Labs API', version: '2.6.0' }))
       .setMimeType(ContentService.MimeType.JSON);
   }
   var template = HtmlService.createTemplateFromFile('Index');
@@ -1194,7 +1194,7 @@ function getPortfolioData(forceRefresh, lang) {
       return dataset;
     }
 
-    var pageLimit = 12;
+    var pageLimit = 8;
     var initialWorks = dataset.karya.slice(0, pageLimit);
 
     return {
@@ -1239,7 +1239,7 @@ function queryPortfolioKarya(params) {
     var keyword = String(opts.keyword || '').trim().toLowerCase();
     var limit = parseInt(opts.limit, 10);
     var offset = parseInt(opts.offset, 10);
-    if (isNaN(limit) || limit < 1 || limit > 50) limit = 12;
+    if (isNaN(limit) || limit < 1 || limit > 50) limit = 8;
     if (isNaN(offset) || offset < 0) offset = 0;
 
     var allLabelLower = String(SUPPORTED_LANGS[langCode].allCategory || 'Semua').toLowerCase();
