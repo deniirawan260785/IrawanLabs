@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * IRAWAN LABS — BACKEND CONTROLLER GOOGLE APPS SCRIPT (Code.gs) v2.7.0
+ * IRAWAN LABS — BACKEND CONTROLLER GOOGLE APPS SCRIPT (Code.gs) v2.8.0
  * ============================================================================
  * Arsitektur:
  * - Index-Based Column Mapping (kebal terhadap perubahan teks label header).
@@ -144,7 +144,7 @@ var PORTFOLIO_MEDIA_FOLDER_NAME = 'IrawanLabsPortfolioMedia';
 function doGet(e) {
   if (e && e.parameter && String(e.parameter.ping || '') === '1') {
     return ContentService
-      .createTextOutput(JSON.stringify({ ok: true, service: 'Irawan Labs API', version: '2.7.0' }))
+      .createTextOutput(JSON.stringify({ ok: true, service: 'Irawan Labs API', version: '2.8.0' }))
       .setMimeType(ContentService.MimeType.JSON);
   }
   var template = HtmlService.createTemplateFromFile('Index');
@@ -539,7 +539,7 @@ function saveEstimationLead(payload) {
       .setNumberFormat('"Rp"#,##0');
 
     var brandName = String(baseDataset.pengaturan.nama_brand || 'Irawan Labs').trim();
-    var nomorWa = normalizeWhatsAppNumber_(baseDataset.pengaturan.nomor_wa || '');
+    var nomorWa = normalizeWhatsAppNumber_(baseDataset.pengaturan.kontak_telepon || baseDataset.pengaturan.nomor_wa || '');
     var waText = buildLocalizedWhatsAppText_(
       langCode,
       brandName,
@@ -705,8 +705,8 @@ function translateDatasetBatch_(baseDataset, langCode) {
     entries.push({ text: str, setter: setter });
   }
 
-  // 1. Pengaturan terpilih (jangan terjemahkan nama_brand, nomor_wa, atau angka SLA)
-  var settingKeysToTranslate = ['tagline_kecil', 'headline_hero', 'subheadline_hero', 'disclaimer_harga'];
+  // 1. Pengaturan terpilih (jangan terjemahkan nama_brand, kontak_telepon, atau angka SLA)
+  var settingKeysToTranslate = ['headline_hero', 'disclaimer_harga'];
   for (var s = 0; s < settingKeysToTranslate.length; s++) {
     (function (k) {
       if (cloned.pengaturan && cloned.pengaturan[k]) {
@@ -1422,11 +1422,11 @@ function savePortfolioProfile(token, profileObj) {
     }
 
     var allowedKeys = [
-      'sapaan', 'nama_lengkap', 'jabatan', 'bio_singkat', 'foto_profil_url',
+      'sapaan', 'nama_lengkap', 'jabatan', 'headline_hero', 'bio_singkat', 'foto_profil_url',
       'ketersediaan', 'badge_kode',
       'stat1_angka', 'stat1_label', 'stat2_angka', 'stat2_label',
       'stat3_angka', 'stat3_label', 'stat4_angka', 'stat4_label',
-      'kontak_intro', 'kontak_email', 'kontak_telepon', 'kontak_website', 'kontak_penutup'
+      'kontak_intro', 'kontak_email', 'kontak_telepon', 'kontak_website'
     ];
     var allowedMap = {};
     for (var a = 0; a < allowedKeys.length; a++) allowedMap[allowedKeys[a]] = true;
@@ -1468,8 +1468,8 @@ function savePortfolioProfile(token, profileObj) {
       sheet.getRange(sheet.getLastRow() + 1, 1, rowsToAppend.length, 3).setValues(rowsToAppend);
     }
 
-    clearPortfolioCache_();
-    return { ok: true, message: 'Profil & informasi Portfolio berhasil diperbarui.' };
+    clearAppCache();
+    return { ok: true, message: 'Profil & informasi Beranda berhasil diperbarui.' };
   } catch (err) {
     return { ok: false, message: 'Gagal menyimpan profil: ' + err.message };
   } finally {
@@ -2197,10 +2197,10 @@ function translatePortfolioBatch_(baseDataset, langCode) {
 
   // 1. Profil keys yang boleh diterjemahkan (JANGAN terjemahkan nama_lengkap, url, email, telepon, website, angka statistik)
   var profilKeys = [
-    'sapaan', 'jabatan', 'bio_singkat',
+    'sapaan', 'jabatan', 'headline_hero', 'bio_singkat',
     'ketersediaan', 'badge_kode',
     'stat1_label', 'stat2_label', 'stat3_label', 'stat4_label',
-    'kontak_intro', 'kontak_penutup'
+    'kontak_intro'
   ];
   for (var p = 0; p < profilKeys.length; p++) {
     (function (k) {

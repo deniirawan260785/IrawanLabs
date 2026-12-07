@@ -216,14 +216,18 @@ function cleanupLegacyDatabaseItems() {
     layanan2_ikon: true,
     layanan3_judul: true,
     layanan3_desc: true,
-    layanan3_ikon: true
+    layanan3_ikon: true,
+    nomor_wa: true,
+    subheadline_hero: true,
+    tagline_kecil: true,
+    kontak_penutup: true
   };
 
   try {
     var ui = SpreadsheetApp.getUi();
     var confirm = ui.alert(
       'Konfirmasi Bersihkan Data Usang',
-      'Hapus tab usang (PaketPreset, PortfolioResume, PortfolioSkill jika ada) serta baris About/Layanan di PortfolioProfil dari Google Sheets sekarang?',
+      'Hapus tab usang (PaketPreset, PortfolioResume, PortfolioSkill jika ada) serta baris duplikat/usang di tab Beranda (nomor_wa, subheadline_hero, tagline_kecil, kontak_penutup, About/Layanan) sekarang?',
       ui.ButtonSet.YES_NO
     );
     if (confirm !== ui.Button.YES) {
@@ -540,20 +544,14 @@ function getDatabaseSchemas_() {
       columnWidths: [200, 420, 340],
       currencyColumns: [],
       seedRows: [
-        ['nama_brand', 'Irawan Labs', 'Nama brand utama yang tampil pada Header, Footer, dan pesan WhatsApp.'],
-        ['nomor_wa', '6281234567890', 'WAJIB DIGANTI: Nomor WhatsApp bisnis tujuan konsultasi (format 628xxx tanpa + atau spasi).'],
-        ['tagline_kecil', 'Jasa Pengembangan Aplikasi Web Operasional Kustom', 'Label ringkas di atas judul utama pada bagian Hero.'],
-        ['headline_hero', 'Gantikan Spreadsheet Rawan Rusak dengan Aplikasi Web Operasional 100% Sesuai SOP Anda', 'Judul utama pada bagian Hero.'],
-        ['subheadline_hero', 'Tinggalkan file manual yang mudah tertimpa serta biaya langganan SaaS yang membengkak—miliki sistem web kustom tanpa biaya per pengguna (No Per-Seat Fee).', 'Subjudul utama pada bagian Hero.'],
-        ['sla_min_hari', '2', 'Batas minimal estimasi durasi pengerjaan (hari kerja).'],
-        ['sla_maks_hari', '6', 'Batas maksimal estimasi durasi pengerjaan paralel agar selaras dengan SLA.'],
-        ['garansi_bulan', '3', 'Durasi garansi perbaikan bug dalam bulan.'],
-        ['disclaimer_harga', 'Estimasi biaya mencakup konfigurasi alur kerja standar. Nilai investasi final disepakati secara transparan setelah sesi pembahasan format data sebelum pengembangan dimulai.', 'Teks disclaimer transparansi di bawah ringkasan kalkulator.'],
-        ['sapaan', 'HALO!', 'Teks sapaan pembuka di atas nama pada Hero.'],
-        ['nama_lengkap', 'Deni Irawan', 'Nama lengkap yang tampil menonjol pada Hero.'],
-        ['jabatan', 'PENGEMBANG APLIKASI WEB OPERASIONAL & ARSITEK SISTEM', 'Peran profesional di badge atas Hero.'],
-        ['bio_singkat', 'Membantu pemilik bisnis dan tim operasional beralih dari spreadsheet manual yang rentan salah ke aplikasi web kustom yang cepat, aman, dan 100% sesuai SOP internal.', 'Paragraf singkat pada Hero.'],
+        ['sapaan', 'HALO!', 'Teks sapaan pembuka di Hero Beranda.'],
+        ['nama_lengkap', 'Deni Irawan', 'Nama lengkap yang tampil di Hero Beranda & label Admin.'],
+        ['jabatan', 'PENGEMBANG APLIKASI WEB OPERASIONAL & ARSITEK SISTEM', 'Peran profesional di badge atas Hero Beranda.'],
+        ['headline_hero', 'Gantikan Spreadsheet Rawan Rusak dengan Aplikasi Web Operasional 100% Sesuai SOP Anda', 'Judul utama (headline) pada Hero Beranda.'],
+        ['bio_singkat', 'Membantu pemilik bisnis dan tim operasional beralih dari spreadsheet manual yang rentan salah ke aplikasi web kustom yang cepat, aman, dan 100% sesuai SOP internal.', 'Paragraf penjelasan singkat pada Hero Beranda.'],
         ['foto_profil_url', '', 'URL foto profil atau hasil upload Google Drive (kosong = tampilkan monogram resmi).'],
+        ['badge_kode', 'Clean Code • Scalable Solutions • 100% Sesuai SOP', 'Lencana keunggulan di bawah foto profil Hero.'],
+        ['ketersediaan', 'Terbuka untuk Proyek Baru', 'Status ketersediaan proyek pada bagian Kontak.'],
         ['stat1_angka', '5+', 'Angka pencapaian statistik 1.'],
         ['stat1_label', 'TAHUN PENGALAMAN', 'Label statistik 1.'],
         ['stat2_angka', '60+', 'Angka pencapaian statistik 2.'],
@@ -562,13 +560,15 @@ function getDatabaseSchemas_() {
         ['stat3_label', 'KLIEN PUAS', 'Label statistik 3.'],
         ['stat4_angka', '99%', 'Angka pencapaian statistik 4.'],
         ['stat4_label', 'TEPAT WAKTU SLA', 'Label statistik 4.'],
-        ['kontak_intro', 'Tertarik mendiskusikan sistem operasional untuk bisnis Anda? Hubungi saya langsung melalui saluran di bawah ini.', 'Teks pembuka bagian Contact.'],
+        ['kontak_intro', 'Tertarik mendiskusikan sistem operasional untuk bisnis Anda? Hubungi saya langsung melalui saluran di bawah ini.', 'Teks pembuka bagian Kontak.'],
         ['kontak_email', 'irawanlabs@example.com', 'Alamat email kontak profesional.'],
-        ['kontak_telepon', '+62 812-3456-7890', 'Nomor telepon atau WhatsApp kontak.'],
-        ['kontak_website', 'irawanlabs.id', 'Tautan website atau profil bisnis.'],
-        ['kontak_penutup', 'TERIMA KASIH TELAH BERKUNJUNG!', 'Kalimat penutup bagian Contact.'],
-        ['ketersediaan', 'Terbuka untuk Proyek Baru', 'Status ketersediaan proyek pada Contact.'],
-        ['badge_kode', 'Clean Code • Scalable Solutions • 100% Sesuai SOP', 'Lencana keunggulan di bawah foto profil Hero.']
+        ['kontak_telepon', '+62 812-3456-7890', 'Nomor telepon & WhatsApp utama (dipakai di Kontak dan Checkout Estimasi).'],
+        ['kontak_website', 'irawanlabs.vercel.app', 'Tautan website atau profil bisnis.'],
+        ['nama_brand', 'Irawan Labs', 'Nama brand utama yang tampil pada Header, Footer, dan pesan WhatsApp.'],
+        ['sla_min_hari', '2', 'Batas minimal estimasi durasi pengerjaan (hari kerja).'],
+        ['sla_maks_hari', '6', 'Batas maksimal estimasi durasi pengerjaan paralel agar selaras dengan SLA.'],
+        ['garansi_bulan', '3', 'Durasi garansi perbaikan bug dalam bulan.'],
+        ['disclaimer_harga', 'Estimasi biaya mencakup konfigurasi alur kerja standar. Nilai investasi final disepakati secara transparan setelah sesi pembahasan format data sebelum pengembangan dimulai.', 'Teks disclaimer transparansi di bawah ringkasan kalkulator.']
       ]
     },
     {

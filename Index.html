@@ -977,8 +977,19 @@
             </span>
           </div>
 
+          <!-- Greeting & Identity Row (Directly Synced with Beranda Tab) -->
+          <p id="hero-greeting-line" class="text-xs sm:text-sm font-extrabold tracking-wide flex flex-wrap items-center gap-2">
+            <span id="hero-sapaan" class="text-cyan-accent uppercase tracking-widest">
+              <span class="inline-block w-12 h-3.5 cyber-skeleton align-middle"></span>
+            </span>
+            <span class="opacity-45 text-muted">&bull;</span>
+            <span id="hero-nama-lengkap" class="text-main">
+              <span class="inline-block w-28 h-3.5 cyber-skeleton align-middle"></span>
+            </span>
+          </p>
+
           <!-- Big Hero Headline with Electric Cyan Accent -->
-          <h1 id="hero-main-headline" class="text-3xl sm:text-[36px] lg:text-[38px] xl:text-[44px] font-extrabold tracking-tight leading-[1.08] text-main">
+          <h1 id="hero-main-headline" class="text-2xl sm:text-[34px] lg:text-[36px] xl:text-[42px] font-extrabold tracking-tight leading-[1.08] text-main">
             <span class="block w-11/12 h-10 cyber-skeleton mb-2"></span>
             <span class="block w-8/12 h-10 cyber-skeleton"></span>
           </h1>
@@ -1656,6 +1667,7 @@
             <div><label class="block text-xs font-bold text-muted mb-1">Jabatan / Role Badge</label><input id="ep-jabatan" type="text" class="cyber-input"></div>
             <div><label class="block text-xs font-bold text-muted mb-1">Lencana Kode (&lt;/&gt; Badge)</label><input id="ep-badge-kode" type="text" class="cyber-input" placeholder="Clean Code • Scalable Solutions"></div>
           </div>
+          <div><label class="block text-xs font-bold text-muted mb-1">Headline Utama Hero</label><input id="ep-headline-hero" type="text" class="cyber-input"></div>
           <div><label class="block text-xs font-bold text-muted mb-1">Bio Singkat Hero</label><textarea id="ep-bio" rows="2" class="cyber-input"></textarea></div>
 
           <div class="bento-subcard p-3.5 space-y-2.5">
@@ -1700,10 +1712,9 @@
           <div><label class="block text-xs font-bold text-muted mb-1">Kalimat Pembuka Kontak</label><input id="ep-kontak-intro" type="text" class="cyber-input"></div>
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
             <div><label class="block text-xs font-bold text-muted mb-1">Email</label><input id="ep-kontak-email" type="text" class="cyber-input"></div>
-            <div><label class="block text-xs font-bold text-muted mb-1">Telepon / WA</label><input id="ep-kontak-telp" type="text" class="cyber-input"></div>
+            <div><label class="block text-xs font-bold text-muted mb-1">Telepon / WhatsApp Utama</label><input id="ep-kontak-telp" type="text" class="cyber-input"></div>
             <div><label class="block text-xs font-bold text-muted mb-1">Website</label><input id="ep-kontak-web" type="text" class="cyber-input"></div>
           </div>
-          <div><label class="block text-xs font-bold text-muted mb-1">Kalimat Penutup</label><input id="ep-kontak-penutup" type="text" class="cyber-input"></div>
         </div>
 
         <div class="flex items-center justify-end gap-2 pt-3 border-t border-soft">
@@ -3489,21 +3500,34 @@
         var cfg = STATE.pengaturan || {};
         var profil = (STATE.portfolioData && STATE.portfolioData.profil) ? STATE.portfolioData.profil : {};
 
-        var brandName = cfg.nama_brand || profil.nama_lengkap || 'Irawan Labs';
+        var brandName = cfg.nama_brand || profil.nama_brand || profil.nama_lengkap || 'Irawan Labs';
         setText('nav-brand-name', brandName);
         setText('footer-brand-name', brandName);
 
-        var roleText = profil.jabatan || t('brandSubtitle');
+        var roleText = profil.jabatan || cfg.jabatan || t('brandSubtitle');
         setText('hero-role-pill', roleText);
 
-        var headlineRaw = cfg.headline_hero || cfg.hero_headline || brandName;
+        var sapaanText = String(profil.sapaan || cfg.sapaan || '').trim();
+        var fullNameText = String(profil.nama_lengkap || cfg.nama_lengkap || '').trim();
+        var greetLineEl = byId('hero-greeting-line');
+        if (greetLineEl) {
+          if (sapaanText || fullNameText) {
+            greetLineEl.classList.remove('hidden');
+            setText('hero-sapaan', sapaanText || 'HALO!');
+            setText('hero-nama-lengkap', fullNameText || brandName);
+          } else {
+            greetLineEl.classList.add('hidden');
+          }
+        }
+
+        var headlineRaw = profil.headline_hero || cfg.headline_hero || cfg.hero_headline || brandName;
         var headlineEl = byId('hero-main-headline');
         if (headlineEl) headlineEl.innerHTML = buildAccentHeadlineHtml(headlineRaw);
 
-        var bioRaw = profil.bio_singkat || cfg.subheadline_hero || cfg.hero_subheadline || '';
+        var bioRaw = profil.bio_singkat || cfg.bio_singkat || cfg.subheadline_hero || cfg.hero_subheadline || '';
         if (bioRaw) setText('hero-bio-text', bioRaw);
 
-        var codeBadgeText = profil.badge_kode || cfg.tagline_kecil || cfg.tagline_sla || 'Clean Code • Scalable Solutions';
+        var codeBadgeText = profil.badge_kode || cfg.badge_kode || 'Clean Code • Scalable Solutions';
         setText('hero-code-badge', codeBadgeText);
 
         // Portrait / Monogram inside Luminous Halo
@@ -4354,8 +4378,8 @@
         var cfg = STATE.pengaturan || {};
 
         var email = profil.kontak_email || '';
-        var phoneDisp = profil.kontak_telepon || cfg.nomor_wa || '';
-        var waDigits = normalizeWaDigits(cfg.nomor_wa || profil.kontak_telepon || '');
+        var phoneDisp = profil.kontak_telepon || cfg.kontak_telepon || cfg.nomor_wa || '';
+        var waDigits = normalizeWaDigits(profil.kontak_telepon || cfg.kontak_telepon || cfg.nomor_wa || '');
         var waUrl = waDigits ? ('https://wa.me/' + waDigits) : '#cek-harga';
         var webRaw = profil.kontak_website || 'irawanlabs.vercel.app';
         var webUrl = webRaw ? (/^https?:\/\//i.test(webRaw) ? webRaw : 'https://' + webRaw) : '#beranda';
@@ -4392,7 +4416,7 @@
         if (!name || !message) return;
 
         var profil = (STATE.portfolioData && STATE.portfolioData.profil) ? STATE.portfolioData.profil : {};
-        var waDigits = normalizeWaDigits(STATE.pengaturan.nomor_wa || profil.kontak_telepon || '');
+        var waDigits = normalizeWaDigits(profil.kontak_telepon || STATE.pengaturan.kontak_telepon || STATE.pengaturan.nomor_wa || '');
 
         var lines = [
           t('qcWaIntro'),
@@ -4762,12 +4786,19 @@
           .getPortfolioAdminData(STATE.adminToken);
       }
 
-      function afterAdminMutationSuccess(msg) {
+      function afterAdminMutationSuccess(msg, reloadServicesAlso) {
         STATE.adminMasterData = null;
         STATE.portfolioCache = {};
         STATE.portfolioWorkQueryCache = {};
+        if (reloadServicesAlso) {
+          STATE.langCache = {};
+          STATE.caseQueryCache = {};
+        }
         showToast(msg || t('pfToastSaved'), 'success');
         fetchPortfolioForLanguage(true, STATE.lang, false);
+        if (reloadServicesAlso) {
+          fetchDataForLanguage(true, STATE.lang, false);
+        }
       }
 
       // === HYBRID IMAGE FIELD HELPERS (DRIVE + INLINE DATA URI FALLBACK) ===
@@ -4811,6 +4842,7 @@
           setInputVal('ep-nama', p.nama_lengkap || '');
           setInputVal('ep-jabatan', p.jabatan || '');
           setInputVal('ep-badge-kode', p.badge_kode || '');
+          setInputVal('ep-headline-hero', p.headline_hero || STATE.pengaturan.headline_hero || '');
           setInputVal('ep-bio', p.bio_singkat || '');
           setImageFieldValue('ep-foto', p.foto_profil_url || '');
           setInputVal('ep-ketersediaan', p.ketersediaan || '');
@@ -4826,7 +4858,6 @@
           setInputVal('ep-kontak-email', p.kontak_email || '');
           setInputVal('ep-kontak-telp', p.kontak_telepon || '');
           setInputVal('ep-kontak-web', p.kontak_website || '');
-          setInputVal('ep-kontak-penutup', p.kontak_penutup || '');
           openModal('modal-edit-profile');
         });
       }
@@ -4841,6 +4872,7 @@
           nama_lengkap: getInputVal('ep-nama'),
           jabatan: getInputVal('ep-jabatan'),
           badge_kode: getInputVal('ep-badge-kode'),
+          headline_hero: getInputVal('ep-headline-hero'),
           bio_singkat: getInputVal('ep-bio'),
           foto_profil_url: getImageFieldValue('ep-foto'),
           ketersediaan: getInputVal('ep-ketersediaan'),
@@ -4855,8 +4887,7 @@
           kontak_intro: getInputVal('ep-kontak-intro'),
           kontak_email: getInputVal('ep-kontak-email'),
           kontak_telepon: getInputVal('ep-kontak-telp'),
-          kontak_website: getInputVal('ep-kontak-web'),
-          kontak_penutup: getInputVal('ep-kontak-penutup')
+          kontak_website: getInputVal('ep-kontak-web')
         };
 
         window.google.script.run
@@ -4868,7 +4899,7 @@
               return;
             }
             closeModal('modal-edit-profile');
-            afterAdminMutationSuccess(res.message);
+            afterAdminMutationSuccess(res.message, true);
           })
           .withFailureHandler(function (err) {
             if (btn) { btn.disabled = false; btn.textContent = t('pfBtnSave'); }
