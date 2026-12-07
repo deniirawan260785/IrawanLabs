@@ -30,6 +30,7 @@ function onOpen() {
       .addItem('3. Aktifkan Izin Upload Google Drive (Opsional HD)', 'aktifkanIzinGoogleDrive')
       .addSeparator()
       .addItem('4. Bersihkan Cache 6 Bahasa', 'clearAppCache')
+      .addItem('5. Hapus Tab Usang PaketPreset (Konfirmasi)', 'removeLegacyPaketPresetSheet')
       .addToUi();
   } catch (e) {
     // Abaikan jika dijalankan di luar konteks UI Google Sheets
@@ -191,7 +192,46 @@ function setupDatabase() {
 }
 
 /**
- * Definisi skema 11 tab Google Sheets (5 Layanan + 6 Portfolio, tanpa underscore pada nama tab)
+ * Menghapus tab usang `PaketPreset` dari Google Sheets dengan konfirmasi eksplisit admin,
+ * lalu membersihkan cache 6 bahasa agar sinkron dengan penghapusan fitur Paket Preset.
+ */
+function removeLegacyPaketPresetSheet() {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  if (!ss) {
+    throw new Error('Spreadsheet aktif tidak ditemukan.');
+  }
+  var sheet = ss.getSheetByName('PaketPreset');
+  if (!sheet) {
+    try {
+      SpreadsheetApp.getUi().alert('Tab "PaketPreset" sudah tidak ada di spreadsheet ini.');
+    } catch (e) {}
+    if (typeof clearAppCache === 'function') clearAppCache();
+    return { ok: true, removed: false, message: 'Tab PaketPreset sudah tidak ada.' };
+  }
+
+  try {
+    var ui = SpreadsheetApp.getUi();
+    var confirm = ui.alert(
+      'Konfirmasi Hapus Tab PaketPreset',
+      'Tab "PaketPreset" sudah tidak digunakan lagi. Hapus tab dan seluruh datanya dari Google Sheets sekarang?',
+      ui.ButtonSet.YES_NO
+    );
+    if (confirm !== ui.Button.YES) {
+      return { ok: false, removed: false, message: 'Dibatalkan oleh pengguna.' };
+    }
+  } catch (uiErr) {
+    // Jika dipanggil langsung dari Apps Script editor tanpa UI prompt
+  }
+
+  ss.deleteSheet(sheet);
+  if (typeof clearAppCache === 'function') {
+    clearAppCache();
+  }
+  return { ok: true, removed: true, message: 'Tab PaketPreset dihapus dan cache dibersihkan.' };
+}
+
+/**
+ * Definisi skema 10 tab Google Sheets (4 Layanan + 6 Portfolio, tanpa underscore pada nama tab)
  * beserta data contoh awal yang realistis.
  */
 function getDatabaseSchemas_() {
@@ -309,41 +349,6 @@ function getDatabaseSchemas_() {
           'Tingkat keterlambatan pembayaran turun 75% dan rekonsiliasi kas tuntas dalam 15 menit.',
           'Properti',
           'Dilindungi NDA 100% • Identitas Klien Disamarkan'
-        ]
-      ]
-    },
-    {
-      name: 'PaketPreset',
-      headers: [
-        'id_preset',
-        'nama_paket',
-        'deskripsi_paket',
-        'daftar_modul_id',
-        'badge_tag'
-      ],
-      columnWidths: [100, 220, 320, 220, 160],
-      currencyColumns: [],
-      seedRows: [
-        [
-          'PRE-01',
-          'Paket Kasir & UMKM',
-          'Pencatatan transaksi harian dari perangkat seluler, dashboard rekap omzet otomatis, dan cetak nota PDF instan.',
-          'MOD-01,MOD-03,MOD-04',
-          'Paling Efisien'
-        ],
-        [
-          'PRE-02',
-          'Paket Operasional Gudang',
-          'Pengendalian keluar-masuk barang berjenjang, dashboard stok real-time, serta alur persetujuan audit anti-selisih.',
-          'MOD-01,MOD-02,MOD-03,MOD-05',
-          'Anti-Selisih Stok'
-        ],
-        [
-          'PRE-03',
-          'Paket Absensi & Shift Staf',
-          'Pencatatan kehadiran dan laporan shift lapangan, verifikasi supervisor, dashboard kehadiran, serta notifikasi WhatsApp otomatis.',
-          'MOD-01,MOD-02,MOD-03,MOD-06',
-          'Kontrol Tim Lapangan'
         ]
       ]
     },

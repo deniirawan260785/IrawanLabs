@@ -15,7 +15,6 @@
 var SHEET_NAMES = {
   MODUL: 'Modul',
   KASUS: 'StudiKasus',
-  PRESET: 'PaketPreset',
   SETTING: 'Pengaturan',
   LEAD: 'RiwayatEstimasi',
   P_PROFIL: 'PortfolioProfil',
@@ -45,14 +44,6 @@ var COL_KASUS = {
   METRIK_HASIL: 3,     // Kolom D
   KATEGORI: 4,         // Kolom E
   LABEL_NDA: 5         // Kolom F
-};
-
-var COL_PRESET = {
-  ID: 0,               // Kolom A
-  NAMA: 1,             // Kolom B
-  DESKRIPSI: 2,        // Kolom C
-  DAFTAR_MODUL_ID: 3,  // Kolom D
-  BADGE_TAG: 4         // Kolom E
 };
 
 var COL_SETTING = {
@@ -269,7 +260,7 @@ function clearPortfolioCache_() {
 }
 
 /**
- * API Utama: Mengambil data Modul, StudiKasus (halaman awal), PaketPreset, dan Pengaturan
+ * API Utama: Mengambil data Modul, StudiKasus (halaman awal), dan Pengaturan
  * dalam bahasa yang diminta (id, en, zh-CN, ja, vi, ko) dengan CacheService 6 jam per bahasa.
  *
  * @param {boolean=} forceRefresh Jika true, lewati cache dan tarik ulang dari Sheets.
@@ -295,7 +286,6 @@ function getPricingAndPortfolioData(forceRefresh, lang) {
       fetchedAt: dataset.fetchedAt,
       pengaturan: dataset.pengaturan,
       modul: dataset.modul,
-      paketPreset: dataset.paketPreset,
       kategoriKasus: dataset.kategoriKasus,
       studiKasus: initialCases,
       studiKasusMeta: {
@@ -641,7 +631,7 @@ function loadLocalizedDataset_(forceRefresh, langCode) {
 }
 
 /**
- * Membaca seluruh data master langsung dari 4 tab Google Sheets (Index-Based).
+ * Membaca seluruh data master langsung dari 3 tab layanan Google Sheets (Index-Based).
  */
 function readBaseDatasetFromSheets_() {
   var ss = SpreadsheetApp.getActiveSpreadsheet();
@@ -655,13 +645,11 @@ function readBaseDatasetFromSheets_() {
 
   var modulSheet = ss.getSheetByName(SHEET_NAMES.MODUL);
   var kasusSheet = ss.getSheetByName(SHEET_NAMES.KASUS);
-  var presetSheet = ss.getSheetByName(SHEET_NAMES.PRESET);
   var settingSheet = ss.getSheetByName(SHEET_NAMES.SETTING);
 
   var missingTabs = [];
   if (!modulSheet) missingTabs.push(SHEET_NAMES.MODUL);
   if (!kasusSheet) missingTabs.push(SHEET_NAMES.KASUS);
-  if (!presetSheet) missingTabs.push(SHEET_NAMES.PRESET);
   if (!settingSheet) missingTabs.push(SHEET_NAMES.SETTING);
 
   if (missingTabs.length > 0) {
@@ -677,7 +665,6 @@ function readBaseDatasetFromSheets_() {
 
   var modulList = readModulRows_(modulSheet);
   var kasusResult = readStudiKasusRows_(kasusSheet);
-  var presetList = readPresetRows_(presetSheet);
   var pengaturanMap = readSettingRows_(settingSheet);
 
   var tz = Session.getScriptTimeZone() || 'Asia/Jakarta';
@@ -690,8 +677,7 @@ function readBaseDatasetFromSheets_() {
     pengaturan: pengaturanMap,
     modul: modulList,
     studiKasus: kasusResult.items,
-    kategoriKasus: kasusResult.categories,
-    paketPreset: presetList
+    kategoriKasus: kasusResult.categories
   };
 }
 
@@ -764,21 +750,6 @@ function translateDatasetBatch_(baseDataset, langCode) {
         });
       }
     })(c);
-  }
-
-  // 4. PaketPreset
-  for (var p = 0; p < cloned.paketPreset.length; p++) {
-    (function (idx) {
-      pushEntry(cloned.paketPreset[idx].namaPaket, function (tr) {
-        cloned.paketPreset[idx].namaPaket = tr;
-      });
-      pushEntry(cloned.paketPreset[idx].deskripsiPaket, function (tr) {
-        cloned.paketPreset[idx].deskripsiPaket = tr;
-      });
-      pushEntry(cloned.paketPreset[idx].badgeTag, function (tr) {
-        cloned.paketPreset[idx].badgeTag = tr;
-      });
-    })(p);
   }
 
   // Terjemahkan secara batch HTML (pecah per chunk ~3.500 karakter agar sangat aman)
@@ -1083,45 +1054,6 @@ function readStudiKasusRows_(sheet) {
   }
 
   return { items: items, categories: categories };
-}
-
-/**
- * Membaca tab PaketPreset menggunakan pemetaan indeks kolom COL_PRESET.
- */
-function readPresetRows_(sheet) {
-  var lastRow = sheet.getLastRow();
-  if (lastRow <= 1) return [];
-
-  var numCols = Math.max(sheet.getLastColumn(), 5);
-  var values = sheet.getRange(2, 1, lastRow - 1, numCols).getValues();
-  var items = [];
-
-  for (var i = 0; i < values.length; i++) {
-    var row = values[i];
-    var id = String(row[COL_PRESET.ID] || '').trim();
-    var nama = String(row[COL_PRESET.NAMA] || '').trim();
-    if (!id || !nama) continue;
-
-    var modulRaw = String(row[COL_PRESET.DAFTAR_MODUL_ID] || '').trim();
-    var modulIds = [];
-    if (modulRaw) {
-      var parts = modulRaw.split(',');
-      for (var p = 0; p < parts.length; p++) {
-        var modId = String(parts[p] || '').trim();
-        if (modId) modulIds.push(modId);
-      }
-    }
-
-    items.push({
-      id: id,
-      namaPaket: nama,
-      deskripsiPaket: String(row[COL_PRESET.DESKRIPSI] || '').trim(),
-      daftarModulIds: modulIds,
-      badgeTag: String(row[COL_PRESET.BADGE_TAG] || '').trim()
-    });
-  }
-
-  return items;
 }
 
 /**

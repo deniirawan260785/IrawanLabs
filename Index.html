@@ -188,13 +188,20 @@
       position: relative;
       display: inline-flex;
       align-items: center;
-      padding: 8px 4px;
-      font-size: 13.5px;
+      padding: 8px 3px;
+      font-size: 12.5px;
       font-weight: 600;
       color: var(--text-muted);
       text-decoration: none;
       transition: color 0.18s ease;
       white-space: nowrap;
+    }
+
+    @media (min-width: 1280px) {
+      .nav-link {
+        padding: 8px 4px;
+        font-size: 13px;
+      }
     }
 
     .nav-link:hover,
@@ -793,13 +800,13 @@
       </a>
 
       <!-- Center: Desktop Anchor Navigation -->
-      <nav class="hidden lg:flex items-center gap-4 xl:gap-5" id="desktop-nav-list" aria-label="Navigasi Utama" data-i18n-aria="ariaMainNav">
+      <nav class="hidden lg:flex items-center gap-2.5 xl:gap-4" id="desktop-nav-list" aria-label="Navigasi Utama" data-i18n-aria="ariaMainNav">
         <a href="#beranda" data-nav-target="beranda" class="nav-link is-active" data-i18n="navHome">Beranda</a>
         <a href="#tentang" data-nav-target="tentang" class="nav-link" data-i18n="navAbout">Tentang</a>
         <a href="#karya" data-nav-target="karya" class="nav-link" data-i18n="navWork">Karya</a>
         <a href="#studi-kasus" data-nav-target="studi-kasus" class="nav-link" data-i18n="navCases">Studi Kasus</a>
         <a href="#proses" data-nav-target="proses" class="nav-link" data-i18n="navProcess">Proses</a>
-        <a href="#cek-harga" data-nav-target="cek-harga" class="nav-link" data-i18n="navCalculator">Estimasi</a>
+        <a href="#cek-harga" data-nav-target="cek-harga" class="nav-link" data-i18n="navCalculator">Estimasi Custom Web Apps</a>
         <a href="#testimoni" data-nav-target="testimoni" class="nav-link" data-i18n="navTestimonials">Testimoni</a>
         <a href="#kontak" data-nav-target="kontak" class="nav-link" data-i18n="navContact">Kontak</a>
       </nav>
@@ -925,7 +932,7 @@
         <a href="#karya" data-nav-target="karya" class="mobile-nav-link px-3 py-2.5 rounded-xl text-xs font-bold text-main bento-subcard no-underline text-center" data-i18n="navWork">Karya</a>
         <a href="#studi-kasus" data-nav-target="studi-kasus" class="mobile-nav-link px-3 py-2.5 rounded-xl text-xs font-bold text-main bento-subcard no-underline text-center" data-i18n="navCases">Studi Kasus</a>
         <a href="#proses" data-nav-target="proses" class="mobile-nav-link px-3 py-2.5 rounded-xl text-xs font-bold text-main bento-subcard no-underline text-center" data-i18n="navProcess">Proses</a>
-        <a href="#cek-harga" data-nav-target="cek-harga" class="mobile-nav-link px-3 py-2.5 rounded-xl text-xs font-bold text-main bento-subcard no-underline text-center" data-i18n="navCalculator">Estimasi</a>
+        <a href="#cek-harga" data-nav-target="cek-harga" class="mobile-nav-link px-3 py-2.5 rounded-xl text-xs font-bold text-main bento-subcard no-underline text-center" data-i18n="navCalculator">Estimasi Custom Web Apps</a>
         <a href="#testimoni" data-nav-target="testimoni" class="mobile-nav-link px-3 py-2.5 rounded-xl text-xs font-bold text-main bento-subcard no-underline text-center" data-i18n="navTestimonials">Testimoni</a>
         <a href="#kontak" data-nav-target="kontak" class="mobile-nav-link px-3 py-2.5 rounded-xl text-xs font-bold text-main bento-subcard no-underline text-center" data-i18n="navContact">Kontak</a>
       </div>
@@ -1379,23 +1386,16 @@
           </span>
           <div>
             <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight text-main" data-i18n="calcTitle">
-              Kalkulator Estimasi Investasi
+              Estimasi Custom Web Apps
             </h2>
             <p class="text-xs sm:text-sm text-muted mt-0.5" data-i18n="calcSubtitle">
-              Pilih paket rekomendasi atau aktifkan sakelar modul sesuai alur kerja tim Anda.
+              Aktifkan sakelar modul sesuai kebutuhan alur kerja tim Anda.
             </p>
           </div>
         </div>
         <button id="btn-reset-estimator" type="button" class="btn-glass !min-h-[40px] !py-2 !px-4 text-xs self-start sm:self-auto" data-i18n="btnResetBase">
           Kembalikan ke Modul Dasar
         </button>
-      </div>
-
-      <!-- 3 Paket Preset Cepat Dinamis -->
-      <div id="preset-buttons-wrap" class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <div class="h-24 cyber-skeleton rounded-[18px]"></div>
-        <div class="h-24 cyber-skeleton rounded-[18px]"></div>
-        <div class="h-24 cyber-skeleton rounded-[18px]"></div>
       </div>
 
       <!-- Bento 2 Kolom: Modul Toggles + Sticky Summary -->
@@ -1505,16 +1505,16 @@
     <!-- ==================================================================== -->
     <!-- 7. INFINITE CLIENT TESTIMONIALS SLIDER (FULL-WIDTH) + BY THE NUMBERS -->
     <!-- ==================================================================== -->
-    <section id="testimoni" class="scroll-mt-24 space-y-5">
+    <section id="testimoni" class="scroll-mt-[68px] space-y-3.5">
       <!-- Top Full-Width Bento: What Clients Say (Infinite Marquee Slider) -->
-      <article class="bento-card p-6 sm:p-7 flex flex-col gap-5">
+      <article class="bento-card p-4 sm:p-5 flex flex-col gap-3">
         <div class="flex items-center justify-between gap-2">
           <div class="flex items-center gap-2.5">
-            <span class="w-8 h-8 rounded-lg flex items-center justify-center text-cyan-accent font-black text-base"
+            <span class="w-7 h-7 rounded-lg flex items-center justify-center text-cyan-accent font-black text-sm"
               style="background: var(--cyan-soft); border: 1px solid rgba(34, 211, 238, 0.28);">
               &ldquo;
             </span>
-            <h2 class="text-lg sm:text-xl font-extrabold tracking-tight text-main" data-i18n="testiTitle">What Clients Say</h2>
+            <h2 class="text-base sm:text-lg font-extrabold tracking-tight text-main" data-i18n="testiTitle">What Clients Say</h2>
           </div>
 
           <button id="btn-pf-add-testi" type="button" class="pf-admin-only hidden btn-admin-chip">
@@ -1524,34 +1524,34 @@
 
         <!-- Infinite Horizontal Marquee Viewport -->
         <div id="pf-testi-stage" class="w-full">
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <div class="bento-subcard p-5 h-36 cyber-skeleton"></div>
-            <div class="bento-subcard p-5 h-36 cyber-skeleton hidden sm:block"></div>
-            <div class="bento-subcard p-5 h-36 cyber-skeleton hidden sm:block"></div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+            <div class="bento-subcard p-4 h-32 cyber-skeleton"></div>
+            <div class="bento-subcard p-4 h-32 cyber-skeleton hidden sm:block"></div>
+            <div class="bento-subcard p-4 h-32 cyber-skeleton hidden sm:block"></div>
           </div>
         </div>
       </article>
 
       <!-- Bottom Full-Width Bento: By The Numbers (4 Cyan Metric Cards) -->
-      <article class="bento-card p-6 sm:p-7 flex flex-col gap-5">
+      <article class="bento-card p-4 sm:p-5 flex flex-col gap-3">
         <div class="flex items-center justify-between gap-2">
           <div class="flex items-center gap-2.5">
-            <span class="w-8 h-8 rounded-lg flex items-center justify-center text-cyan-accent"
+            <span class="w-7 h-7 rounded-lg flex items-center justify-center text-cyan-accent"
               style="background: var(--cyan-soft); border: 1px solid rgba(34, 211, 238, 0.28);">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
             </span>
-            <h2 class="text-lg sm:text-xl font-extrabold tracking-tight text-main" data-i18n="numbersTitle">By The Numbers</h2>
+            <h2 class="text-base sm:text-lg font-extrabold tracking-tight text-main" data-i18n="numbersTitle">By The Numbers</h2>
           </div>
           <button type="button" data-pf-edit="profile" class="pf-admin-only hidden btn-admin-chip">
             <span data-i18n="pfBtnEdit">Edit</span>
           </button>
         </div>
 
-        <div id="pf-numbers-grid" class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
-          <div class="bento-subcard p-4 h-28 cyber-skeleton"></div>
-          <div class="bento-subcard p-4 h-28 cyber-skeleton"></div>
-          <div class="bento-subcard p-4 h-28 cyber-skeleton"></div>
-          <div class="bento-subcard p-4 h-28 cyber-skeleton"></div>
+        <div id="pf-numbers-grid" class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+          <div class="bento-subcard p-3.5 h-20 cyber-skeleton"></div>
+          <div class="bento-subcard p-3.5 h-20 cyber-skeleton"></div>
+          <div class="bento-subcard p-3.5 h-20 cyber-skeleton"></div>
+          <div class="bento-subcard p-3.5 h-20 cyber-skeleton"></div>
         </div>
       </article>
     </section>
@@ -1672,7 +1672,7 @@
       <div class="flex items-center gap-4">
         <a href="#beranda" class="text-muted hover:text-cyan-accent no-underline font-semibold" data-i18n="navHome">Beranda</a>
         <a href="#karya" class="text-muted hover:text-cyan-accent no-underline font-semibold" data-i18n="navWork">Karya</a>
-        <a href="#cek-harga" class="text-muted hover:text-cyan-accent no-underline font-semibold" data-i18n="navCalculator">Estimasi</a>
+        <a href="#cek-harga" class="text-muted hover:text-cyan-accent no-underline font-semibold" data-i18n="navCalculator">Estimasi Custom Web Apps</a>
         <a href="#kontak" class="text-muted hover:text-cyan-accent no-underline font-semibold" data-i18n="navContact">Kontak</a>
         <button id="btn-back-to-top" type="button" class="btn-icon-glass !w-8 !h-8 !rounded-full" aria-label="Kembali ke atas">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"></polyline></svg>
@@ -2211,7 +2211,7 @@
           "navWork": "Karya",
           "navCases": "Studi Kasus",
           "navProcess": "Proses",
-          "navCalculator": "Estimasi",
+          "navCalculator": "Estimasi Custom Web Apps",
           "navTestimonials": "Testimoni",
           "navContact": "Kontak",
           "navResume": "Resume",
@@ -2253,10 +2253,9 @@
           "emptyCasesTitle": "Studi kasus yang dicari tidak ditemukan.",
           "emptyCasesSub": "Gunakan kata kunci lain atau pilih kategori Semua.",
           "btnLoadMore": "Muat Studi Kasus Lainnya",
-          "calcTitle": "Kalkulator Estimasi Investasi",
-          "calcSubtitle": "Pilih paket rekomendasi atau aktifkan sakelar modul sesuai alur kerja tim Anda.",
+          "calcTitle": "Estimasi Custom Web Apps",
+          "calcSubtitle": "Aktifkan sakelar modul sesuai kebutuhan alur kerja tim Anda.",
           "btnResetBase": "Kembalikan ke Modul Dasar",
-          "modulesIncluded": "modul termasuk",
           "badgeMandatory": "Modul Wajib",
           "badgePrereq": "Prasyarat:",
           "workDaysBase": "hari kerja",
@@ -2303,7 +2302,6 @@
           "errGeneric": "Terjadi kendala saat memproses permintaan Anda.",
           "emptyModulesText": "Belum ada data modul pada lembar Modul Google Sheets.",
           "toastSynced": "Data terbaru berhasil disinkronkan.",
-          "toastPresetApplied": "Paket diterapkan:",
           "toastReset": "Pilihan dikembalikan ke modul dasar wajib.",
           "toastMandatoryLock": "Modul dasar ini wajib aktif sebagai fondasi utama sistem.",
           "toastPrereqNeed": "Aktifkan terlebih dahulu:",
@@ -2390,7 +2388,7 @@
           "navWork": "Projects",
           "navCases": "Case Studies",
           "navProcess": "Process",
-          "navCalculator": "Estimator",
+          "navCalculator": "Custom Web Apps Estimate",
           "navTestimonials": "Testimonials",
           "navContact": "Contact",
           "navResume": "Resume",
@@ -2432,10 +2430,9 @@
           "emptyCasesTitle": "No matching case studies found.",
           "emptyCasesSub": "Try a different keyword or switch back to All categories.",
           "btnLoadMore": "Load More Case Studies",
-          "calcTitle": "Interactive Investment Estimator",
-          "calcSubtitle": "Choose a recommended preset or toggle modules to match your internal SOP.",
+          "calcTitle": "Custom Web Apps Estimate",
+          "calcSubtitle": "Toggle modules on or off to match your internal operational SOP.",
           "btnResetBase": "Reset to Core Module",
-          "modulesIncluded": "modules included",
           "badgeMandatory": "Core Required",
           "badgePrereq": "Requires:",
           "workDaysBase": "working days",
@@ -2482,7 +2479,6 @@
           "errGeneric": "Unable to complete your request at this time.",
           "emptyModulesText": "No module entries found in the Modul sheet.",
           "toastSynced": "Latest data synced successfully.",
-          "toastPresetApplied": "Preset applied:",
           "toastReset": "Reset to mandatory core module.",
           "toastMandatoryLock": "This core module must remain active as the system foundation.",
           "toastPrereqNeed": "Please enable first:",
@@ -2569,7 +2565,7 @@
           "navWork": "精选作品",
           "navCases": "客户案例",
           "navProcess": "开发流程",
-          "navCalculator": "预算估算",
+          "navCalculator": "定制Web应用估算",
           "navTestimonials": "客户评价",
           "navContact": "联系合作",
           "navResume": "个人履历",
@@ -2611,10 +2607,9 @@
           "emptyCasesTitle": "未找到符合条件的案例。",
           "emptyCasesSub": "请尝试其他关键词，或切换回“全部”分类。",
           "btnLoadMore": "加载更多案例",
-          "calcTitle": "交互式项目预算估算器",
-          "calcSubtitle": "选择推荐套餐或按需开启功能模块，即时查看费用与工期。",
+          "calcTitle": "定制 Web 应用预算估算",
+          "calcSubtitle": "按需开启功能模块，即时查看费用与工期。",
           "btnResetBase": "重置为基础配置",
-          "modulesIncluded": "项功能模块",
           "badgeMandatory": "核心必选",
           "badgePrereq": "前置模块：",
           "workDaysBase": "个工作日",
@@ -2661,7 +2656,6 @@
           "errGeneric": "处理请求时出现异常，请稍后重试。",
           "emptyModulesText": "Google Sheets 的 Modul 工作表中暂无模块数据。",
           "toastSynced": "最新数据已同步完成。",
-          "toastPresetApplied": "已应用推荐套餐：",
           "toastReset": "已恢复至核心基础模块。",
           "toastMandatoryLock": "此核心模块为系统运行基础，必须保持开启。",
           "toastPrereqNeed": "请先开启前置模块：",
@@ -2748,7 +2742,7 @@
           "navWork": "制作実績",
           "navCases": "導入事例",
           "navProcess": "開発フロー",
-          "navCalculator": "お見積り",
+          "navCalculator": "カスタムWebアプリお見積り",
           "navTestimonials": "お客様の声",
           "navContact": "お問い合わせ",
           "navResume": "経歴",
@@ -2790,10 +2784,9 @@
           "emptyCasesTitle": "条件に一致する導入事例が見つかりませんでした。",
           "emptyCasesSub": "別のキーワードを入力するか、「すべて」を選択してください。",
           "btnLoadMore": "導入事例をさらに表示",
-          "calcTitle": "インタラクティブお見積りシミュレーター",
-          "calcSubtitle": "推奨パッケージを選ぶか必要な機能モジュールを切り替えて、概算費用と納期をご確認いただけます。",
+          "calcTitle": "カスタムWebアプリお見積り",
+          "calcSubtitle": "必要な機能モジュールを切り替えて、概算費用と納期をご確認いただけます。",
           "btnResetBase": "基本構成に戻す",
-          "modulesIncluded": "モジュール構成",
           "badgeMandatory": "必須基盤",
           "badgePrereq": "前提モジュール：",
           "workDaysBase": "営業日",
@@ -2840,7 +2833,6 @@
           "errGeneric": "処理中にエラーが発生しました。再度お試しください。",
           "emptyModulesText": "Modul シートにモジュールデータが登録されていません。",
           "toastSynced": "最新データを同期いたしました。",
-          "toastPresetApplied": "パッケージを適用しました：",
           "toastReset": "必須の基本モジュール構成に戻しました。",
           "toastMandatoryLock": "基本基盤モジュールは必須のためオフにできません。",
           "toastPrereqNeed": "先に前提モジュールを有効にしてください：",
@@ -2927,7 +2919,7 @@
           "navWork": "Dự án",
           "navCases": "Tình huống NDA",
           "navProcess": "Quy trình",
-          "navCalculator": "Ước tính",
+          "navCalculator": "Ước tính Web Apps",
           "navTestimonials": "Đánh giá",
           "navContact": "Liên hệ",
           "navResume": "Lý lịch",
@@ -2969,10 +2961,9 @@
           "emptyCasesTitle": "Không tìm thấy dự án phù hợp.",
           "emptyCasesSub": "Vui lòng thử từ khóa khác hoặc chọn lại danh mục Tất cả.",
           "btnLoadMore": "Xem Thêm Dự Án",
-          "calcTitle": "Công Cụ Ước Tính Ngân Sách Tương Tác",
-          "calcSubtitle": "Chọn gói đề xuất hoặc bật các mô-đun theo quy trình SOP của doanh nghiệp bạn.",
+          "calcTitle": "Ước Tính Custom Web Apps",
+          "calcSubtitle": "Bật hoặc tắt các mô-đun theo quy trình SOP của doanh nghiệp bạn.",
           "btnResetBase": "Đặt lại mô-đun cơ bản",
-          "modulesIncluded": "mô-đun bao gồm",
           "badgeMandatory": "Nền tảng bắt buộc",
           "badgePrereq": "Yêu cầu:",
           "workDaysBase": "ngày làm việc",
@@ -3019,7 +3010,6 @@
           "errGeneric": "Không thể hoàn tất yêu cầu vào lúc này.",
           "emptyModulesText": "Chưa có dữ liệu mô-đun trong trang tính Modul.",
           "toastSynced": "Đã đồng bộ dữ liệu mới nhất thành công.",
-          "toastPresetApplied": "Đã áp dụng gói:",
           "toastReset": "Đã khôi phục về mô-đun nền tảng bắt buộc.",
           "toastMandatoryLock": "Mô-đun nền tảng này bắt buộc phải được bật.",
           "toastPrereqNeed": "Vui lòng bật trước mô-đun:",
@@ -3106,7 +3096,7 @@
           "navWork": "프로젝트",
           "navCases": "도입 사례",
           "navProcess": "진행 절차",
-          "navCalculator": "견적 산출",
+          "navCalculator": "맞춤형 웹앱 견적",
           "navTestimonials": "고객 후기",
           "navContact": "문의하기",
           "navResume": "이력서",
@@ -3148,10 +3138,9 @@
           "emptyCasesTitle": "조건에 일치하는 도입 사례가 없습니다.",
           "emptyCasesSub": "다른 검색어를 입력하거나 전체 카테고리를 선택해 주십시오.",
           "btnLoadMore": "도입 사례 더 보기",
-          "calcTitle": "실시간 구축 견적 계산기",
-          "calcSubtitle": "추천 패키지를 선택하거나 귀사의 업무 절차에 맞는 모듈을 켜서 예상 비용을 확인하십시오.",
+          "calcTitle": "맞춤형 웹 앱 구축 견적",
+          "calcSubtitle": "귀사의 업무 절차에 맞는 모듈을 켜서 예상 비용을 확인하십시오.",
           "btnResetBase": "기본 모듈로 초기화",
-          "modulesIncluded": "개 모듈 포함",
           "badgeMandatory": "필수 기반",
           "badgePrereq": "선행 모듈:",
           "workDaysBase": "영업일",
@@ -3198,7 +3187,6 @@
           "errGeneric": "요청을 처리하는 중 오류가 발생했습니다.",
           "emptyModulesText": "Modul 시트에 등록된 모듈 데이터가 없습니다.",
           "toastSynced": "최신 데이터를 성공적으로 동기화했습니다.",
-          "toastPresetApplied": "패키지 적용됨:",
           "toastReset": "필수 기본 모듈 구성으로 초기화되었습니다.",
           "toastMandatoryLock": "핵심 기반 모듈은 필수 항목이므로 해제할 수 없습니다.",
           "toastPrereqNeed": "먼저 선행 모듈을 활성화해 주십시오:",
@@ -3283,10 +3271,8 @@
         submittingLead: false,
         pengaturan: {},
         modul: [],
-        paketPreset: [],
         kategoriKasus: [{ key: 'Semua', label: 'Semua' }],
         selectedModuleIds: {},
-        activePresetId: null,
         activePresetName: '',
         activeCategoryKey: 'Semua',
         searchKeyword: '',
@@ -3742,12 +3728,10 @@
 
       function hydrateServicesFromServer(res, preserveSelection) {
         var prevSelected = STATE.selectedModuleIds;
-        var prevPresetId = STATE.activePresetId;
 
         STATE.initialized = true;
         STATE.pengaturan = res.pengaturan || {};
         STATE.modul = Array.isArray(res.modul) ? res.modul : [];
-        STATE.paketPreset = Array.isArray(res.paketPreset) ? res.paketPreset : [];
         STATE.kategoriKasus = Array.isArray(res.kategoriKasus) && res.kategoriKasus.length > 0
           ? res.kategoriKasus
           : [{ key: 'Semua', label: t('badge') }];
@@ -3771,14 +3755,12 @@
             if (mItem.wajib || prevSelected[mItem.id]) nextSelection[mItem.id] = true;
           }
           STATE.selectedModuleIds = nextSelection;
-          STATE.activePresetId = prevPresetId;
-          syncPresetMatchState();
+          STATE.activePresetName = Object.keys(nextSelection).length <= 1 ? t('presetBaseName') : t('presetCustomName');
         } else {
           for (var i = 0; i < STATE.modul.length; i++) {
             if (STATE.modul[i].wajib) nextSelection[STATE.modul[i].id] = true;
           }
           STATE.selectedModuleIds = nextSelection;
-          STATE.activePresetId = null;
           STATE.activePresetName = t('presetBaseName');
         }
 
@@ -3786,7 +3768,6 @@
         renderSlaCards();
         renderCategoryFilterBar();
         renderCaseStudies();
-        renderPresetButtons();
         renderModulesList();
         recalculateEstimate();
         renderContactQuickLinks();
@@ -4326,40 +4307,7 @@
         grid.innerHTML = html;
       }
 
-      // === RENDER: ESTIMATOR PRESETS, MODULES & CALCULATION ===
-      function renderPresetButtons() {
-        var wrap = byId('preset-buttons-wrap');
-        if (!wrap) return;
-        if (!STATE.paketPreset || STATE.paketPreset.length === 0) {
-          wrap.innerHTML = '';
-          return;
-        }
-
-        var html = '';
-        for (var i = 0; i < STATE.paketPreset.length; i++) {
-          var p = STATE.paketPreset[i];
-          var isActive = STATE.activePresetId === p.id;
-          var borderStyle = isActive
-            ? 'border-color: var(--cyan); box-shadow: 0 0 24px -8px rgba(34, 211, 238, 0.55); background: var(--cyan-soft);'
-            : '';
-          html +=
-            '<button type="button" data-preset-id="' + escapeHtml(p.id) + '" ' +
-            'class="preset-btn bento-card bento-card-hover p-4 text-left cursor-pointer w-full" style="' + borderStyle + '">' +
-            '<div class="flex items-center justify-between gap-2">' +
-            '<span class="px-2.5 py-0.5 rounded-full text-[10.5px] font-extrabold text-cyan-accent" ' +
-            'style="background: var(--cyan-soft); border: 1px solid rgba(34,211,238,0.28);">' +
-            escapeHtml(p.badgeTag || 'Preset') + '</span>' +
-            '<span class="text-[11px] font-bold text-soft tabular-nums">' +
-            escapeHtml(String((p.daftarModulIds || []).length)) + ' ' + escapeHtml(t('modulesIncluded')) +
-            '</span>' +
-            '</div>' +
-            '<p class="mt-2.5 text-sm font-extrabold text-main">' + escapeHtml(p.namaPreset || '') + '</p>' +
-            '<p class="mt-1 text-xs text-muted leading-relaxed">' + escapeHtml(p.deskripsi || '') + '</p>' +
-            '</button>';
-        }
-        wrap.innerHTML = html;
-      }
-
+      // === RENDER: ESTIMATOR MODULES & CALCULATION ===
       function renderModulesList() {
         var wrap = byId('modules-list-wrap');
         if (!wrap) return;
@@ -4461,35 +4409,10 @@
           STATE.selectedModuleIds[moduleId] = true;
         }
 
-        syncPresetMatchState();
+        STATE.activePresetName = Object.keys(STATE.selectedModuleIds).length <= 1 ? t('presetBaseName') : t('presetCustomName');
         hideWaConfirmation();
-        renderPresetButtons();
         renderModulesList();
         recalculateEstimate();
-      }
-
-      function applyPreset(presetId) {
-        var chosen = null;
-        for (var i = 0; i < STATE.paketPreset.length; i++) {
-          if (STATE.paketPreset[i].id === presetId) { chosen = STATE.paketPreset[i]; break; }
-        }
-        if (!chosen) return;
-
-        var nextSel = {};
-        for (var m = 0; m < STATE.modul.length; m++) {
-          if (STATE.modul[m].wajib) nextSel[STATE.modul[m].id] = true;
-        }
-        var ids = chosen.daftarModulIds || [];
-        for (var j = 0; j < ids.length; j++) nextSel[ids[j]] = true;
-
-        STATE.selectedModuleIds = nextSel;
-        STATE.activePresetId = chosen.id;
-        STATE.activePresetName = chosen.namaPreset || t('presetCustomName');
-        hideWaConfirmation();
-        renderPresetButtons();
-        renderModulesList();
-        recalculateEstimate();
-        showToast(t('toastPresetApplied') + ' ' + STATE.activePresetName, 'success');
       }
 
       function resetToBaseModules() {
@@ -4498,33 +4421,11 @@
           if (STATE.modul[m].wajib) nextSel[STATE.modul[m].id] = true;
         }
         STATE.selectedModuleIds = nextSel;
-        STATE.activePresetId = null;
         STATE.activePresetName = t('presetBaseName');
         hideWaConfirmation();
-        renderPresetButtons();
         renderModulesList();
         recalculateEstimate();
         showToast(t('toastReset'), 'success');
-      }
-
-      function syncPresetMatchState() {
-        var activeIds = Object.keys(STATE.selectedModuleIds).sort();
-        var matched = null;
-        for (var i = 0; i < STATE.paketPreset.length; i++) {
-          var p = STATE.paketPreset[i];
-          var pIds = (p.daftarModulIds || []).slice().sort();
-          if (pIds.length === activeIds.length && pIds.join(',') === activeIds.join(',')) {
-            matched = p;
-            break;
-          }
-        }
-        if (matched) {
-          STATE.activePresetId = matched.id;
-          STATE.activePresetName = matched.namaPreset;
-        } else {
-          STATE.activePresetId = null;
-          STATE.activePresetName = activeIds.length <= 1 ? t('presetBaseName') : t('presetCustomName');
-        }
       }
 
       function recalculateEstimate() {
@@ -4639,8 +4540,8 @@
       function buildTestimonialMarqueeCardHtml(item) {
         var initials = String(item.nama || 'K').substring(0, 2).toUpperCase();
         var avatarHtml = isSafeImageSrc(item.fotoUrl)
-          ? '<img src="' + escapeHtml(item.fotoUrl) + '" alt="' + escapeHtml(item.nama) + '" class="w-11 h-11 rounded-full object-cover shrink-0 border-2 border-cyan-400/50">'
-          : '<span class="w-11 h-11 rounded-full flex items-center justify-center shrink-0 font-extrabold text-xs text-cyan-accent" ' +
+          ? '<img src="' + escapeHtml(item.fotoUrl) + '" alt="' + escapeHtml(item.nama) + '" class="w-9 h-9 rounded-full object-cover shrink-0 border-2 border-cyan-400/50">'
+          : '<span class="w-9 h-9 rounded-full flex items-center justify-center shrink-0 font-extrabold text-[11px] text-cyan-accent" ' +
             'style="background: var(--cyan-soft); border: 1.5px solid rgba(34,211,238,0.45);">' + escapeHtml(initials) + '</span>';
 
         var starsHtml = '';
@@ -4650,15 +4551,15 @@
         }
 
         var adminBtns = STATE.adminToken
-          ? '<div class="flex items-center gap-1.5 mt-3 pt-2.5 border-t border-soft">' +
-            '<button type="button" data-pf-edit-testi="' + escapeHtml(item.id) + '" class="btn-admin-chip">' + EDIT_ICON_SM + ' ' + escapeHtml(t('pfBtnEdit')) + '</button>' +
-            '<button type="button" data-pf-del-testi="' + escapeHtml(item.id) + '" class="btn-admin-chip btn-admin-danger">' + TRASH_ICON_SM + ' ' + escapeHtml(t('pfBtnDelete')) + '</button>' +
+          ? '<div class="flex items-center gap-1.5 mt-2 pt-2 border-t border-soft">' +
+            '<button type="button" data-pf-edit-testi="' + escapeHtml(item.id) + '" class="btn-admin-chip !py-1 !px-2.5">' + EDIT_ICON_SM + ' ' + escapeHtml(t('pfBtnEdit')) + '</button>' +
+            '<button type="button" data-pf-del-testi="' + escapeHtml(item.id) + '" class="btn-admin-chip btn-admin-danger !py-1 !px-2.5">' + TRASH_ICON_SM + ' ' + escapeHtml(t('pfBtnDelete')) + '</button>' +
             '</div>'
           : '';
 
-        return '<article class="bento-subcard testi-marquee-card p-4 sm:p-5">' +
-          '<div class="space-y-3">' +
-          '<div class="flex items-center justify-between gap-2.5">' +
+        return '<article class="bento-subcard testi-marquee-card p-3.5 sm:p-4">' +
+          '<div class="space-y-2">' +
+          '<div class="flex items-center justify-between gap-2">' +
           '<div class="flex items-center gap-2.5 min-w-0">' +
           avatarHtml +
           '<div class="min-w-0">' +
@@ -4668,7 +4569,7 @@
           '</div>' +
           '</div>' +
           '<div class="flex items-center gap-1">' + starsHtml + '</div>' +
-          '<p class="text-xs sm:text-[13px] text-main leading-relaxed italic line-clamp-3">&ldquo;' + escapeHtml(item.kutipan) + '&rdquo;</p>' +
+          '<p class="text-xs sm:text-[13px] text-main leading-snug italic">&ldquo;' + escapeHtml(item.kutipan) + '&rdquo;</p>' +
           '</div>' +
           adminBtns +
           '</article>';
@@ -4723,9 +4624,9 @@
         var html = '';
         for (var i = 0; i < cards.length; i++) {
           html +=
-            '<div class="bento-subcard p-4 sm:p-5 flex flex-col items-center justify-center text-center">' +
-            '<span class="text-2xl sm:text-3xl font-extrabold cyan-gradient-text tabular-nums leading-tight">' + escapeHtml(cards[i].num) + '</span>' +
-            '<span class="mt-1.5 text-[11px] font-bold text-muted uppercase tracking-wide leading-snug">' + escapeHtml(cards[i].lbl) + '</span>' +
+            '<div class="bento-subcard p-3 sm:p-3.5 flex flex-col items-center justify-center text-center">' +
+            '<span class="text-xl sm:text-2xl font-extrabold cyan-gradient-text tabular-nums leading-tight">' + escapeHtml(cards[i].num) + '</span>' +
+            '<span class="mt-1 text-[10.5px] font-bold text-muted uppercase tracking-wide leading-snug">' + escapeHtml(cards[i].lbl) + '</span>' +
             '</div>';
         }
         grid.innerHTML = html;
@@ -6143,14 +6044,6 @@
         }
 
         // Estimator Interactions
-        var presetWrap = byId('preset-buttons-wrap');
-        if (presetWrap) {
-          presetWrap.addEventListener('click', function (e) {
-            var pBtn = e.target.closest('.preset-btn');
-            if (pBtn) applyPreset(pBtn.getAttribute('data-preset-id'));
-          });
-        }
-
         var modWrap = byId('modules-list-wrap');
         if (modWrap) {
           modWrap.addEventListener('click', function (e) {
