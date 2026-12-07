@@ -1282,128 +1282,120 @@
     <!-- ==================================================================== -->
     <!-- 6. KALKULATOR ESTIMASI INVESTASI INTERAKTIF                          -->
     <!-- ==================================================================== -->
-    <section id="cek-harga" class="section-fit-screen space-y-3.5">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2.5">
-        <div class="flex items-start gap-3">
-          <span class="w-9 h-9 rounded-xl flex items-center justify-center shrink-0 text-cyan-accent mt-0.5"
-            style="background: var(--cyan-soft); border: 1px solid rgba(34, 211, 238, 0.30);">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><rect x="4" y="2" width="16" height="20" rx="2"></rect><line x1="8" y1="6" x2="16" y2="6"></line><line x1="8" y1="12" x2="16" y2="12"></line><line x1="8" y1="16" x2="12" y2="16"></line></svg>
-          </span>
-          <div>
-            <h2 class="text-lg sm:text-xl font-extrabold tracking-tight text-main" data-i18n="calcTitle">
-              Estimasi Custom Web Apps
-            </h2>
-            <p class="text-xs text-muted mt-0.5" data-i18n="calcSubtitle">
-              Aktifkan sakelar modul sesuai kebutuhan alur kerja tim Anda.
-            </p>
-          </div>
-        </div>
-        <button id="btn-reset-estimator" type="button" class="btn-glass !min-h-[38px] !py-1.5 !px-3.5 text-xs self-start sm:self-auto" data-i18n="btnResetBase">
-          Kembalikan ke Modul Dasar
-        </button>
-      </div>
-
-      <!-- Bento 2 Kolom: Modul Toggles + Sticky Summary -->
-      <div class="grid grid-cols-1 xl:grid-cols-12 gap-4 items-start">
-        <div class="xl:col-span-7 space-y-2.5" id="modules-list-wrap">
-          <div class="bento-card p-4 h-20 cyber-skeleton"></div>
-          <div class="bento-card p-4 h-20 cyber-skeleton"></div>
-          <div class="bento-card p-4 h-20 cyber-skeleton"></div>
-        </div>
-
-        <aside class="xl:col-span-5 xl:sticky xl:top-20">
-          <div class="bento-card p-4 sm:p-5">
-            <div class="flex items-center justify-between gap-2 pb-3 border-b border-soft">
-              <div>
-                <p class="text-[11px] font-extrabold uppercase tracking-wider text-cyan-accent" data-i18n="summaryTitle">
-                  Ringkasan Estimasi
-                </p>
-                <p id="summary-preset-label" class="text-sm font-extrabold text-main mt-0.5">-</p>
+    <section id="cek-harga" class="section-fit-screen space-y-3">
+      <!-- Top Full-Width Estimasi Harga & Control Bar -->
+      <div class="bento-card p-3.5 sm:p-4 space-y-2.5">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-2.5">
+          <!-- Left: Title & Active Config -->
+          <div class="flex items-start gap-2.5 min-w-0">
+            <span class="w-9 h-9 rounded-xl flex items-center justify-center shrink-0 text-cyan-accent mt-0.5"
+              style="background: var(--cyan-soft); border: 1px solid rgba(34, 211, 238, 0.30);">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><rect x="4" y="2" width="16" height="20" rx="2"></rect><line x1="8" y1="6" x2="16" y2="6"></line><line x1="8" y1="12" x2="16" y2="12"></line><line x1="8" y1="16" x2="12" y2="16"></line></svg>
+            </span>
+            <div class="min-w-0">
+              <div class="flex flex-wrap items-center gap-2">
+                <h2 class="text-lg sm:text-xl font-extrabold tracking-tight text-main" data-i18n="calcTitle">
+                  Estimasi Custom Web Apps
+                </h2>
+                <span id="summary-module-count"
+                  class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold text-cyan-accent"
+                  style="background: var(--cyan-soft); border: 1px solid rgba(34, 211, 238, 0.30);">
+                  0
+                </span>
+                <span id="summary-preset-label" class="text-[11px] font-bold text-muted">-</span>
               </div>
-              <span id="summary-module-count"
-                class="px-3 py-1 rounded-full text-xs font-extrabold text-cyan-accent"
-                style="background: var(--cyan-soft); border: 1px solid rgba(34, 211, 238, 0.30);">
-                0
-              </span>
+              <p class="text-[11.5px] text-muted mt-0.5" data-i18n="calcSubtitle">
+                Aktifkan sakelar modul sesuai kebutuhan alur kerja tim Anda.
+              </p>
             </div>
+          </div>
 
-            <!-- Harga & SLA -->
-            <div class="py-3.5 border-b border-soft">
-              <p class="text-xs font-bold text-muted" data-i18n="summaryInvestLabel">Estimasi Investasi Sekali Bayar</p>
-              <div class="mt-1 flex items-baseline flex-wrap gap-x-2">
-                <span class="text-xs sm:text-sm font-bold text-muted" data-i18n="startingFrom">Mulai dari</span>
-                <span id="summary-total-price" class="text-2xl sm:text-3xl font-extrabold tracking-tight cyan-gradient-text tabular-nums">Rp0</span>
+          <!-- Right: Estimasi Harga Inline + Tombol Reset -->
+          <div class="flex flex-wrap items-center gap-2 sm:gap-2.5 shrink-0">
+            <div class="bento-subcard px-3 py-1.5 flex flex-wrap items-center gap-x-2.5 gap-y-1">
+              <div class="flex items-baseline gap-1.5">
+                <span class="text-[11px] font-bold text-muted" data-i18n="startingFrom">Mulai dari</span>
+                <span id="summary-total-price" class="text-xl sm:text-2xl font-extrabold tracking-tight cyan-gradient-text tabular-nums leading-none">Rp0</span>
               </div>
-
-              <div class="mt-2.5 inline-flex items-center gap-2 px-3 py-1 rounded-full bento-subcard text-xs font-bold text-main">
-                <svg class="text-cyan-accent shrink-0" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <span class="hidden sm:inline-block w-px h-4 bg-white/15"></span>
+              <div class="inline-flex items-center gap-1.5 text-[11px] font-bold text-main">
+                <svg class="text-cyan-accent shrink-0" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
                   <circle cx="12" cy="12" r="10"></circle>
                   <polyline points="12 6 12 12 16 14"></polyline>
                 </svg>
                 <span id="summary-work-days">-</span>
               </div>
-
-              <p id="summary-parallel-note"
-                class="hidden mt-2.5 text-xs font-semibold px-3 py-2 rounded-xl text-main leading-relaxed"
-                style="background: var(--cyan-soft); border: 1px solid rgba(34, 211, 238, 0.25);"></p>
             </div>
 
-            <!-- Daftar Modul Terpilih -->
-            <div class="py-3 border-b border-soft">
-              <p class="text-[11px] font-extrabold uppercase tracking-wider text-soft mb-2" data-i18n="selectedModulesLabel">
-                Modul yang Dipilih
-              </p>
-              <ul id="summary-selected-list" class="space-y-1.5 text-xs text-main list-none p-0 m-0">
-                <li class="h-5 cyber-skeleton w-3/4"></li>
-              </ul>
-            </div>
-
-            <!-- Identitas Klien (Opsional) -->
-            <div class="pt-3">
-              <label for="input-client-identity" class="block text-xs font-bold text-muted mb-1" data-i18n="identityLabel">
-                Nama / Bidang Usaha (Opsional)
-              </label>
-              <input id="input-client-identity" type="text" maxlength="100"
-                placeholder="Contoh: Budi — Gudang Distribusi" class="cyber-input !py-2">
-            </div>
-
-            <!-- CTA WhatsApp -->
-            <div class="mt-3.5">
-              <button id="btn-whatsapp-cta" type="button" disabled class="btn-cyan w-full !min-h-[44px] text-sm">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
-                </svg>
-                <span id="btn-whatsapp-label" data-i18n="btnWhatsapp">Diskusikan Estimasi Ini via WhatsApp</span>
-              </button>
-            </div>
-
-            <!-- Konfirmasi Pasca-Klik Anti Pop-Up Blocker -->
-            <div id="wa-confirmation-card" class="hidden mt-4 panel-after p-4 animate-fade-up">
-              <p class="text-[11px] font-extrabold uppercase tracking-wider" style="color: var(--emerald);" data-i18n="waSavedTitle">
-                Estimasi Berhasil Tercatat
-              </p>
-              <p class="text-sm font-extrabold text-main mt-1">
-                <span data-i18n="waRefLabel">Kode Referensi:</span>
-                <span id="wa-ref-code" class="tabular-nums text-cyan-accent">-</span>
-              </p>
-              <p class="text-xs text-muted mt-1 leading-relaxed" data-i18n="waPopupFallback">
-                Apabila jendela WhatsApp tidak terbuka otomatis, gunakan tombol di bawah ini:
-              </p>
-              <div class="mt-3 flex flex-wrap gap-2">
-                <a id="wa-direct-link" href="#" target="_blank" rel="noopener noreferrer"
-                  class="btn-cyan !min-h-[38px] !py-1.5 !px-3.5 text-xs" data-i18n="waOpenNow">
-                  Buka WhatsApp Sekarang
-                </a>
-                <button id="btn-copy-wa-text" type="button"
-                  class="btn-glass !min-h-[38px] !py-1.5 !px-3.5 text-xs" data-i18n="waCopyMsg">
-                  Salin Pesan
-                </button>
-              </div>
-            </div>
-
-            <p id="summary-disclaimer" class="mt-4 text-[11.5px] text-soft leading-relaxed"></p>
+            <button id="btn-reset-estimator" type="button" class="btn-glass !min-h-[38px] !py-1.5 !px-3.5 text-xs font-extrabold">
+              <svg class="text-cyan-accent" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"></polyline><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path></svg>
+              <span data-i18n="btnResetBase">Reset</span>
+            </button>
           </div>
-        </aside>
+        </div>
+
+        <!-- Compact Summary Action Row: Selected Modules + Optional Identity + WhatsApp CTA -->
+        <div class="pt-2.5 border-t border-soft grid grid-cols-1 lg:grid-cols-12 gap-2.5 items-center">
+          <div class="lg:col-span-5 min-w-0">
+            <ul id="summary-selected-list" class="flex flex-wrap items-center gap-1.5 list-none p-0 m-0">
+              <li class="h-5 cyber-skeleton w-36"></li>
+            </ul>
+            <p id="summary-parallel-note"
+              class="hidden mt-1.5 text-[11px] font-semibold px-2.5 py-1 rounded-lg text-main leading-snug"
+              style="background: var(--cyan-soft); border: 1px solid rgba(34, 211, 238, 0.25);"></p>
+          </div>
+
+          <div class="lg:col-span-3">
+            <input id="input-client-identity" type="text" maxlength="100"
+              aria-label="Nama atau Bidang Usaha" data-i18n-placeholder="identityLabel"
+              placeholder="Contoh: Budi — Gudang Distribusi" class="cyber-input !min-h-[38px] !py-1.5 text-xs">
+          </div>
+
+          <div class="lg:col-span-4">
+            <button id="btn-whatsapp-cta" type="button" disabled class="btn-cyan w-full !min-h-[38px] !py-1.5 text-xs sm:text-sm">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+              </svg>
+              <span id="btn-whatsapp-label" data-i18n="btnWhatsapp">Diskusikan Estimasi Ini via WhatsApp</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Konfirmasi Pasca-Klik Anti Pop-Up Blocker -->
+        <div id="wa-confirmation-card" class="hidden panel-after p-3 animate-fade-up flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+          <div>
+            <p class="text-[11px] font-extrabold uppercase tracking-wider" style="color: var(--emerald);" data-i18n="waSavedTitle">
+              Estimasi Berhasil Tercatat
+            </p>
+            <p class="text-xs font-extrabold text-main mt-0.5">
+              <span data-i18n="waRefLabel">Kode Referensi:</span>
+              <span id="wa-ref-code" class="tabular-nums text-cyan-accent">-</span>
+              <span class="text-muted font-normal ml-1" data-i18n="waPopupFallback">Apabila jendela WhatsApp tidak terbuka otomatis, gunakan tombol di bawah ini:</span>
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2 shrink-0">
+            <a id="wa-direct-link" href="#" target="_blank" rel="noopener noreferrer"
+              class="btn-cyan !min-h-[34px] !py-1 !px-3 text-xs" data-i18n="waOpenNow">
+              Buka WhatsApp Sekarang
+            </a>
+            <button id="btn-copy-wa-text" type="button"
+              class="btn-glass !min-h-[34px] !py-1 !px-3 text-xs" data-i18n="waCopyMsg">
+              Salin Pesan
+            </button>
+          </div>
+        </div>
+
+        <p id="summary-disclaimer" class="text-[11px] text-soft leading-snug"></p>
+      </div>
+
+      <!-- 2-Column Module Checklist Grid (2 x 3 = 6 Modul Fit 1 Screen) -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5 items-stretch" id="modules-list-wrap">
+        <div class="bento-card p-4 h-24 cyber-skeleton"></div>
+        <div class="bento-card p-4 h-24 cyber-skeleton"></div>
+        <div class="bento-card p-4 h-24 cyber-skeleton"></div>
+        <div class="bento-card p-4 h-24 cyber-skeleton"></div>
+        <div class="bento-card p-4 h-24 cyber-skeleton"></div>
+        <div class="bento-card p-4 h-24 cyber-skeleton"></div>
       </div>
     </section>
 
@@ -2027,7 +2019,7 @@
           "btnLoadMore": "Muat Studi Kasus Lainnya",
           "calcTitle": "Estimasi Custom Web Apps",
           "calcSubtitle": "Aktifkan sakelar modul sesuai kebutuhan alur kerja tim Anda.",
-          "btnResetBase": "Kembalikan ke Modul Dasar",
+          "btnResetBase": "Reset",
           "badgeMandatory": "Modul Wajib",
           "badgePrereq": "Prasyarat:",
           "workDaysBase": "hari kerja",
@@ -2189,7 +2181,7 @@
           "btnLoadMore": "Load More Case Studies",
           "calcTitle": "Custom Web Apps Estimate",
           "calcSubtitle": "Toggle modules on or off to match your internal operational SOP.",
-          "btnResetBase": "Reset to Core Module",
+          "btnResetBase": "Reset",
           "badgeMandatory": "Core Required",
           "badgePrereq": "Requires:",
           "workDaysBase": "working days",
@@ -2351,7 +2343,7 @@
           "btnLoadMore": "加载更多案例",
           "calcTitle": "定制 Web 应用预算估算",
           "calcSubtitle": "按需开启功能模块，即时查看费用与工期。",
-          "btnResetBase": "重置为基础配置",
+          "btnResetBase": "重置",
           "badgeMandatory": "核心必选",
           "badgePrereq": "前置模块：",
           "workDaysBase": "个工作日",
@@ -2513,7 +2505,7 @@
           "btnLoadMore": "導入事例をさらに表示",
           "calcTitle": "カスタムWebアプリお見積り",
           "calcSubtitle": "必要な機能モジュールを切り替えて、概算費用と納期をご確認いただけます。",
-          "btnResetBase": "基本構成に戻す",
+          "btnResetBase": "リセット",
           "badgeMandatory": "必須基盤",
           "badgePrereq": "前提モジュール：",
           "workDaysBase": "営業日",
@@ -2675,7 +2667,7 @@
           "btnLoadMore": "Xem Thêm Dự Án",
           "calcTitle": "Ước Tính Custom Web Apps",
           "calcSubtitle": "Bật hoặc tắt các mô-đun theo quy trình SOP của doanh nghiệp bạn.",
-          "btnResetBase": "Đặt lại mô-đun cơ bản",
+          "btnResetBase": "Đặt lại",
           "badgeMandatory": "Nền tảng bắt buộc",
           "badgePrereq": "Yêu cầu:",
           "workDaysBase": "ngày làm việc",
@@ -2837,7 +2829,7 @@
           "btnLoadMore": "도입 사례 더 보기",
           "calcTitle": "맞춤형 웹 앱 구축 견적",
           "calcSubtitle": "귀사의 업무 절차에 맞는 모듈을 켜서 예상 비용을 확인하십시오.",
-          "btnResetBase": "기본 모듈로 초기화",
+          "btnResetBase": "초기화",
           "badgeMandatory": "필수 기반",
           "badgePrereq": "선행 모듈:",
           "workDaysBase": "영업일",
@@ -4088,7 +4080,7 @@
         var wrap = byId('modules-list-wrap');
         if (!wrap) return;
         if (!STATE.modul || STATE.modul.length === 0) {
-          wrap.innerHTML = '<div class="bento-card p-6 text-sm text-muted">' + escapeHtml(t('emptyModulesText')) + '</div>';
+          wrap.innerHTML = '<div class="md:col-span-2 bento-card p-6 text-sm text-muted">' + escapeHtml(t('emptyModulesText')) + '</div>';
           return;
         }
 
@@ -4113,19 +4105,19 @@
           var cardBorder = isOn ? 'border-color: rgba(34, 211, 238, 0.52); box-shadow: 0 0 22px -10px rgba(34, 211, 238, 0.36);' : '';
 
           html +=
-            '<article class="bento-card p-4 sm:p-5 flex items-start justify-between gap-4" style="' + cardBorder + '">' +
-            '<div class="flex items-start gap-3.5 min-w-0">' +
-            '<span class="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 text-cyan-accent mt-0.5" ' +
+            '<article class="bento-card p-3 sm:p-3.5 flex items-start justify-between gap-3 h-full" style="' + cardBorder + '">' +
+            '<div class="flex items-start gap-2.5 min-w-0">' +
+            '<span class="w-9 h-9 rounded-xl flex items-center justify-center shrink-0 text-cyan-accent mt-0.5" ' +
             'style="background: var(--cyan-soft); border: 1px solid rgba(34,211,238,0.28);">' + iconSvg + '</span>' +
             '<div class="min-w-0">' +
-            '<div class="flex flex-wrap items-center gap-2">' +
-            '<h3 class="text-sm sm:text-[15px] font-extrabold text-main">' + escapeHtml(mod.namaModul) + '</h3>' +
+            '<div class="flex flex-wrap items-center gap-1.5">' +
+            '<h3 class="text-xs sm:text-[13.5px] font-extrabold text-main leading-snug">' + escapeHtml(mod.namaModul) + '</h3>' +
             (isMandatory
               ? '<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-extrabold text-cyan-accent" style="background: var(--cyan-soft);">' + LOCK_ICON_SM + ' ' + escapeHtml(t('badgeMandatory')) + '</span>'
               : '') +
             '</div>' +
-            '<p class="mt-1 text-xs text-muted leading-relaxed">' + escapeHtml(mod.deskripsiSingkat || '') + '</p>' +
-            '<div class="mt-2.5 flex flex-wrap items-center gap-2 text-[11px] font-bold">' +
+            '<p class="mt-1 text-[11.5px] text-muted leading-snug line-clamp-2">' + escapeHtml(mod.deskripsiSingkat || '') + '</p>' +
+            '<div class="mt-1.5 flex flex-wrap items-center gap-1.5 text-[11px] font-bold">' +
             '<span class="text-cyan-accent tabular-nums">' + escapeHtml(formatCurrency(mod.hargaDasar)) + '</span>' +
             '<span class="text-soft">&bull;</span>' +
             '<span class="text-muted tabular-nums">+' + escapeHtml(String(mod.hariKerja || 0)) + ' ' + escapeHtml(t('workDaysBase')) + '</span>' +
@@ -4137,7 +4129,7 @@
             '</div>' +
             '<button type="button" role="switch" aria-checked="' + (isOn ? 'true' : 'false') + '" ' +
             'data-module-id="' + escapeHtml(mod.id) + '" ' +
-            'class="module-toggle-btn cyber-toggle mt-1' + (isOn ? ' is-on' : '') + (isMandatory ? ' is-locked' : '') + '" ' +
+            'class="module-toggle-btn cyber-toggle mt-0.5 shrink-0' + (isOn ? ' is-on' : '') + (isMandatory ? ' is-locked' : '') + '" ' +
             'aria-label="' + escapeHtml(mod.namaModul) + '"></button>' +
             '</article>';
         }
@@ -4244,12 +4236,10 @@
           var lHtml = '';
           for (var s = 0; s < selected.length; s++) {
             lHtml +=
-              '<li class="flex items-center justify-between gap-2">' +
-              '<span class="flex items-center gap-2 min-w-0">' +
+              '<li class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold text-main bento-subcard max-w-full">' +
               '<span class="text-cyan-accent shrink-0">' + CHECK_ICON_SM + '</span>' +
-              '<span class="truncate">' + escapeHtml(selected[s].namaModul) + '</span>' +
-              '</span>' +
-              '<span class="font-bold text-muted tabular-nums shrink-0">' + escapeHtml(formatCurrency(selected[s].hargaDasar)) + '</span>' +
+              '<span class="truncate max-w-[160px]">' + escapeHtml(selected[s].namaModul) + '</span>' +
+              '<span class="text-cyan-accent tabular-nums shrink-0">' + escapeHtml(formatCurrency(selected[s].hargaDasar)) + '</span>' +
               '</li>';
           }
           listEl.innerHTML = lHtml;
