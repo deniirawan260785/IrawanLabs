@@ -458,27 +458,10 @@
       box-shadow: 0 14px 28px -12px rgba(15, 23, 42, 0.14);
     }
 
-    /* Skill Progress Bars (My Expertise) */
-    .skill-track {
-      width: 100%;
-      height: 8px;
-      border-radius: 999px;
-      background: var(--bar-track);
-      overflow: hidden;
-    }
-
-    .skill-fill {
-      height: 100%;
-      border-radius: 999px;
-      background: linear-gradient(90deg, #0284C7 0%, #06B6D4 50%, #67E8F9 100%);
-      box-shadow: 0 0 14px rgba(34, 211, 238, 0.55);
-      transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
     /* Work Process Glowing Circles & Connector */
     .process-icon-circle {
-      width: 54px;
-      height: 54px;
+      width: 44px;
+      height: 44px;
       border-radius: 999px;
       background: var(--glass-bg-strong);
       border: 1.5px solid rgba(34, 211, 238, 0.50);
@@ -499,7 +482,7 @@
 
     .process-connector-line {
       position: absolute;
-      top: 27px;
+      top: 22px;
       left: 8%;
       right: 8%;
       height: 2px;
@@ -802,7 +785,6 @@
       <!-- Center: Desktop Anchor Navigation -->
       <nav class="hidden lg:flex items-center gap-2.5 xl:gap-4" id="desktop-nav-list" aria-label="Navigasi Utama" data-i18n-aria="ariaMainNav">
         <a href="#beranda" data-nav-target="beranda" class="nav-link is-active" data-i18n="navHome">Beranda</a>
-        <a href="#tentang" data-nav-target="tentang" class="nav-link" data-i18n="navAbout">Tentang</a>
         <a href="#karya" data-nav-target="karya" class="nav-link" data-i18n="navWork">Karya</a>
         <a href="#studi-kasus" data-nav-target="studi-kasus" class="nav-link" data-i18n="navCases">Studi Kasus</a>
         <a href="#proses" data-nav-target="proses" class="nav-link" data-i18n="navProcess">Proses</a>
@@ -928,7 +910,6 @@
       style="background: var(--modal-bg);">
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 max-w-7xl mx-auto">
         <a href="#beranda" data-nav-target="beranda" class="mobile-nav-link px-3 py-2.5 rounded-xl text-xs font-bold text-main bento-subcard no-underline text-center" data-i18n="navHome">Beranda</a>
-        <a href="#tentang" data-nav-target="tentang" class="mobile-nav-link px-3 py-2.5 rounded-xl text-xs font-bold text-main bento-subcard no-underline text-center" data-i18n="navAbout">Tentang</a>
         <a href="#karya" data-nav-target="karya" class="mobile-nav-link px-3 py-2.5 rounded-xl text-xs font-bold text-main bento-subcard no-underline text-center" data-i18n="navWork">Karya</a>
         <a href="#studi-kasus" data-nav-target="studi-kasus" class="mobile-nav-link px-3 py-2.5 rounded-xl text-xs font-bold text-main bento-subcard no-underline text-center" data-i18n="navCases">Studi Kasus</a>
         <a href="#proses" data-nav-target="proses" class="mobile-nav-link px-3 py-2.5 rounded-xl text-xs font-bold text-main bento-subcard no-underline text-center" data-i18n="navProcess">Proses</a>
@@ -949,7 +930,7 @@
       <div id="system-alert-box" class="bento-card p-4 sm:p-5" style="border-color: var(--amber-border); background: var(--amber-soft);"></div>
     </div>
 
-    <!-- Admin Upgrade Hint Banner (Shown ONLY to Admin if PortfolioSkill/PortfolioProses not migrated yet) -->
+    <!-- Admin Upgrade Hint Banner (Shown ONLY to Admin if PortfolioProses not migrated yet) -->
     <div id="admin-upgrade-hint" class="hidden pt-3">
       <div class="bento-card p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
         style="border-color: rgba(34, 211, 238, 0.42); background: var(--cyan-soft);">
@@ -959,7 +940,7 @@
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
           </span>
           <p class="text-xs sm:text-sm font-semibold text-main leading-relaxed" data-i18n="adminUpgradeHintText">
-            Tab PortfolioSkill &amp; PortfolioProses belum aktif di Google Sheets Anda. Buka Google Sheets &rarr; menu "Irawan Labs Admin" &rarr; "1. Inisialisasi / Migrasi Aman Database" agar daftar Keahlian &amp; Proses Kerja langsung terisi otomatis.
+            Tab PortfolioProses belum aktif di Google Sheets Anda. Buka Google Sheets &rarr; menu "Irawan Labs Admin" &rarr; "1. Inisialisasi / Migrasi Aman Database" agar daftar Proses Kerja langsung terisi otomatis.
           </p>
         </div>
       </div>
@@ -1040,14 +1021,6 @@
                 <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
               </svg>
             </a>
-            <button id="btn-hero-open-resume" type="button" class="btn-icon-glass !w-[38px] !h-[38px]" title="Resume" data-i18n-title="navResume">
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-                <polyline points="14 2 14 8 20 8"></polyline>
-                <line x1="16" y1="13" x2="8" y2="13"></line>
-                <line x1="16" y1="17" x2="8" y2="17"></line>
-              </svg>
-            </button>
           </div>
         </div>
 
@@ -1088,121 +1061,7 @@
     </section>
 
     <!-- ==================================================================== -->
-    <!-- 2. BENTO 2-KOLOM: ABOUT ME + MY EXPERTISE (SKILL BARS %)             -->
-    <!-- ==================================================================== -->
-    <section id="tentang" class="scroll-mt-24">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
-        <!-- Left Bento: About Me -->
-        <article class="lg:col-span-6 bento-card p-6 sm:p-7 flex flex-col justify-between gap-5">
-          <div class="space-y-4">
-            <div class="flex items-center justify-between gap-2">
-              <div class="flex items-center gap-2.5">
-                <span class="w-8 h-8 rounded-lg flex items-center justify-center text-cyan-accent"
-                  style="background: var(--cyan-soft); border: 1px solid rgba(34, 211, 238, 0.28);">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
-                </span>
-                <h2 class="text-lg sm:text-xl font-extrabold tracking-tight text-main" data-i18n="aboutTitle">About Me</h2>
-              </div>
-              <button type="button" data-pf-edit="profile" class="pf-admin-only hidden btn-admin-chip">
-                <span data-i18n="pfBtnEditAbout">Edit About</span>
-              </button>
-            </div>
-
-            <div class="space-y-2">
-              <h3 id="pf-about-heading" class="text-sm sm:text-base font-bold text-main leading-snug">
-                <span class="inline-block w-3/4 h-5 cyber-skeleton"></span>
-              </h3>
-              <p id="pf-about-desc" class="text-xs sm:text-sm text-muted leading-relaxed">
-                <span class="block w-full h-3.5 cyber-skeleton mb-1.5"></span>
-                <span class="block w-5/6 h-3.5 cyber-skeleton"></span>
-              </p>
-            </div>
-
-            <!-- 2x2 Info Grid (Name, Location, Email, Availability — Matching Reference Photo) -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
-              <div class="bento-subcard p-3 flex items-center gap-3">
-                <span class="w-8 h-8 rounded-lg flex items-center justify-center shrink-0 text-cyan-accent" style="background: var(--cyan-soft);">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
-                </span>
-                <div class="min-w-0">
-                  <p class="text-[10.5px] font-bold uppercase tracking-wider text-soft" data-i18n="metaName">Nama</p>
-                  <p id="about-meta-name" class="text-xs sm:text-[13px] font-bold text-main truncate">-</p>
-                </div>
-              </div>
-
-              <a id="about-meta-website-link" href="#beranda" target="_blank" rel="noopener noreferrer" class="bento-subcard p-3 flex items-center gap-3 no-underline">
-                <span class="w-8 h-8 rounded-lg flex items-center justify-center shrink-0 text-cyan-accent" style="background: var(--cyan-soft);">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
-                </span>
-                <div class="min-w-0">
-                  <p class="text-[10.5px] font-bold uppercase tracking-wider text-soft" data-i18n="metaWebsite">Website</p>
-                  <p id="about-meta-website" class="text-xs sm:text-[13px] font-bold text-main truncate">-</p>
-                </div>
-              </a>
-
-              <div class="bento-subcard p-3 flex items-center gap-3">
-                <span class="w-8 h-8 rounded-lg flex items-center justify-center shrink-0 text-cyan-accent" style="background: var(--cyan-soft);">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
-                </span>
-                <div class="min-w-0">
-                  <p class="text-[10.5px] font-bold uppercase tracking-wider text-soft">Email</p>
-                  <p id="about-meta-email" class="text-xs sm:text-[13px] font-bold text-main truncate">-</p>
-                </div>
-              </div>
-
-              <div class="bento-subcard p-3 flex items-center gap-3">
-                <span class="w-8 h-8 rounded-lg flex items-center justify-center shrink-0 text-emerald-400" style="background: var(--emerald-soft);">
-                  <span class="live-dot"></span>
-                </span>
-                <div class="min-w-0">
-                  <p class="text-[10.5px] font-bold uppercase tracking-wider text-soft" data-i18n="metaAvailability">Ketersediaan</p>
-                  <p id="about-meta-avail" class="text-xs sm:text-[13px] font-bold truncate" style="color: var(--emerald);">-</p>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Bottom Trigger: View Full Resume (Education & Experience) -->
-          <div class="pt-1 flex flex-wrap items-center gap-3">
-            <button id="btn-open-resume-modal" type="button" class="btn-glass !min-h-[40px] !py-2 !px-4 text-xs">
-              <span data-i18n="btnViewResume">Lihat Resume (Education &amp; Experience)</span>
-              <svg class="text-cyan-accent" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
-            </button>
-          </div>
-        </article>
-
-        <!-- Right Bento: My Expertise (Glowing Cyan Progress Bars %) -->
-        <article class="lg:col-span-6 bento-card p-6 sm:p-7 flex flex-col justify-between gap-4">
-          <div class="space-y-4">
-            <div class="flex items-center justify-between gap-2">
-              <div class="flex items-center gap-2.5">
-                <span class="w-8 h-8 rounded-lg flex items-center justify-center text-cyan-accent font-extrabold text-xs"
-                  style="background: var(--cyan-soft); border: 1px solid rgba(34, 211, 238, 0.28);">
-                  &lt;/&gt;
-                </span>
-                <h2 class="text-lg sm:text-xl font-extrabold tracking-tight text-main" data-i18n="expertiseTitle">My Expertise</h2>
-              </div>
-              <button id="btn-pf-add-skill" type="button" class="pf-admin-only hidden btn-admin-chip">
-                + <span data-i18n="btnAddSkill">Tambah Skill</span>
-              </button>
-            </div>
-
-            <div id="pf-skills-list" class="space-y-4">
-              <div class="space-y-1.5"><div class="h-4 w-48 cyber-skeleton"></div><div class="h-2 w-full cyber-skeleton"></div></div>
-              <div class="space-y-1.5"><div class="h-4 w-44 cyber-skeleton"></div><div class="h-2 w-full cyber-skeleton"></div></div>
-              <div class="space-y-1.5"><div class="h-4 w-52 cyber-skeleton"></div><div class="h-2 w-full cyber-skeleton"></div></div>
-              <div class="space-y-1.5"><div class="h-4 w-40 cyber-skeleton"></div><div class="h-2 w-full cyber-skeleton"></div></div>
-            </div>
-          </div>
-
-          <!-- Core Focus Tags (From PortfolioProfil layanan1..3) -->
-          <div id="pf-services-chips" class="flex flex-wrap gap-2 pt-3 border-t border-soft"></div>
-        </article>
-      </div>
-    </section>
-
-    <!-- ==================================================================== -->
-    <!-- 3. SELECTED WORK / PORTFOLIO GALLERY (3-KOLOM BENTO GLASS)           -->
+    <!-- 2. SELECTED WORK / PORTFOLIO GALLERY (3-KOLOM BENTO GLASS)           -->
     <!-- ==================================================================== -->
     <section id="karya" class="scroll-mt-24">
       <div class="bento-card p-5 sm:p-7 space-y-5">
@@ -1291,83 +1150,83 @@
     </section>
 
     <!-- ==================================================================== -->
-    <!-- 5. MY WORK PROCESS (01-06) + GARANSI & SLA                           -->
+    <!-- 4. MY WORK PROCESS (01-06) + GARANSI & SLA                           -->
     <!-- ==================================================================== -->
-    <section id="proses" class="scroll-mt-24 space-y-5">
+    <section id="proses" class="scroll-mt-[68px] space-y-3.5">
       <!-- Top Bento: My Work Process 01-06 Horizontal Connected Timeline -->
-      <div class="bento-card p-5 sm:p-7 space-y-6">
-        <div class="flex flex-wrap items-center justify-between gap-3">
+      <div class="bento-card p-4 sm:p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2.5">
           <div class="flex items-center gap-2.5">
-            <span class="w-9 h-9 rounded-xl flex items-center justify-center text-cyan-accent"
+            <span class="w-8 h-8 rounded-lg flex items-center justify-center text-cyan-accent"
               style="background: var(--cyan-soft); border: 1px solid rgba(34, 211, 238, 0.28);">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
             </span>
             <div>
-              <h2 class="text-lg sm:text-2xl font-extrabold tracking-tight text-main" data-i18n="processTitle">My Work Process</h2>
-              <p class="text-xs text-muted" data-i18n="processSubtitle">Tahapan terstruktur dari analisis SOP hingga serah terima 100% milik klien.</p>
+              <h2 class="text-base sm:text-xl font-extrabold tracking-tight text-main" data-i18n="processTitle">My Work Process</h2>
+              <p class="text-[11.5px] sm:text-xs text-muted" data-i18n="processSubtitle">Tahapan terstruktur dari analisis SOP hingga serah terima 100% milik klien.</p>
             </div>
           </div>
 
-          <button id="btn-pf-add-process" type="button" class="pf-admin-only hidden btn-admin-chip !py-2 !px-3">
+          <button id="btn-pf-add-process" type="button" class="pf-admin-only hidden btn-admin-chip !py-1.5 !px-3">
             + <span data-i18n="btnAddProcess">Tambah Langkah</span>
           </button>
         </div>
 
-        <div class="relative pt-2">
+        <div class="relative pt-1">
           <div class="hidden lg:block process-connector-line"></div>
-          <div id="pf-process-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 sm:gap-5 relative z-10">
-            <div class="h-36 cyber-skeleton rounded-2xl"></div>
-            <div class="h-36 cyber-skeleton rounded-2xl"></div>
-            <div class="h-36 cyber-skeleton rounded-2xl"></div>
-            <div class="h-36 cyber-skeleton rounded-2xl"></div>
-            <div class="h-36 cyber-skeleton rounded-2xl"></div>
-            <div class="h-36 cyber-skeleton rounded-2xl"></div>
+          <div id="pf-process-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-4 relative z-10">
+            <div class="h-28 cyber-skeleton rounded-2xl"></div>
+            <div class="h-28 cyber-skeleton rounded-2xl"></div>
+            <div class="h-28 cyber-skeleton rounded-2xl"></div>
+            <div class="h-28 cyber-skeleton rounded-2xl"></div>
+            <div class="h-28 cyber-skeleton rounded-2xl"></div>
+            <div class="h-28 cyber-skeleton rounded-2xl"></div>
           </div>
         </div>
       </div>
 
       <!-- Bottom Strip: 4 Cards Garansi, SLA & Ketentuan Transparan -->
-      <div id="garansi" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 scroll-mt-24">
-        <article class="bento-card bento-card-hover p-5 space-y-2.5">
-          <span class="w-10 h-10 rounded-xl flex items-center justify-center text-cyan-accent"
+      <div id="garansi" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 scroll-mt-[68px]">
+        <article class="bento-card bento-card-hover p-3.5 sm:p-4 space-y-1.5">
+          <span class="w-8 h-8 rounded-lg flex items-center justify-center text-cyan-accent"
             style="background: var(--cyan-soft); border: 1px solid rgba(34, 211, 238, 0.28);">
-            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><path d="M9 12l2 2 4-4"></path></svg>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><path d="M9 12l2 2 4-4"></path></svg>
           </span>
-          <h3 id="sla-card1-title" class="text-sm font-extrabold text-main" data-i18n="slaCard1TitlePrefix">Garansi Perbaikan Bug</h3>
-          <p class="text-xs text-muted leading-relaxed" data-i18n="slaCard1Desc">
+          <h3 id="sla-card1-title" class="text-[13px] sm:text-sm font-extrabold text-main" data-i18n="slaCard1TitlePrefix">Garansi Perbaikan Bug</h3>
+          <p class="text-[11.5px] text-muted leading-snug" data-i18n="slaCard1Desc">
             Perbaikan tanpa biaya tambahan apabila terjadi kesalahan perhitungan rumus, kendala penyimpanan data, atau gangguan tampilan pada perangkat seluler staf lapangan.
           </p>
         </article>
 
-        <article class="bento-card bento-card-hover p-5 space-y-2.5">
-          <span class="w-10 h-10 rounded-xl flex items-center justify-center text-cyan-accent"
+        <article class="bento-card bento-card-hover p-3.5 sm:p-4 space-y-1.5">
+          <span class="w-8 h-8 rounded-lg flex items-center justify-center text-cyan-accent"
             style="background: var(--cyan-soft); border: 1px solid rgba(34, 211, 238, 0.28);">
-            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="9" y1="15" x2="15" y2="15"></line></svg>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="9" y1="15" x2="15" y2="15"></line></svg>
           </span>
-          <h3 class="text-sm font-extrabold text-main" data-i18n="slaCard2Title">Kejelasan Ruang Lingkup &amp; Revisi</h3>
-          <p class="text-xs text-muted leading-relaxed" data-i18n="slaCard2Desc">
+          <h3 class="text-[13px] sm:text-sm font-extrabold text-main" data-i18n="slaCard2Title">Kejelasan Ruang Lingkup &amp; Revisi</h3>
+          <p class="text-[11.5px] text-muted leading-snug" data-i18n="slaCard2Desc">
             Alur kerja dan struktur formulir disepakati sejak awal; penambahan modul baru di tengah pengerjaan ditawarkan secara transparan sebagai fitur tambahan.
           </p>
         </article>
 
-        <article class="bento-card bento-card-hover p-5 space-y-2.5">
-          <span class="w-10 h-10 rounded-xl flex items-center justify-center text-cyan-accent"
+        <article class="bento-card bento-card-hover p-3.5 sm:p-4 space-y-1.5">
+          <span class="w-8 h-8 rounded-lg flex items-center justify-center text-cyan-accent"
             style="background: var(--cyan-soft); border: 1px solid rgba(34, 211, 238, 0.28);">
-            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
           </span>
-          <h3 id="sla-card3-title" class="text-sm font-extrabold text-main" data-i18n="slaCard3TitlePrefix">Jaminan Waktu Pengerjaan (SLA)</h3>
-          <p class="text-xs text-muted leading-relaxed" data-i18n="slaCard3Desc">
+          <h3 id="sla-card3-title" class="text-[13px] sm:text-sm font-extrabold text-main" data-i18n="slaCard3TitlePrefix">Jaminan Waktu Pengerjaan (SLA)</h3>
+          <p class="text-[11.5px] text-muted leading-snug" data-i18n="slaCard3Desc">
             Durasi pengerjaan dihitung mulai H+1 setelah sampel data spreadsheet lama dan konfirmasi proyek diterima lengkap.
           </p>
         </article>
 
-        <article class="bento-card bento-card-hover p-5 space-y-2.5">
-          <span class="w-10 h-10 rounded-xl flex items-center justify-center text-emerald-400"
+        <article class="bento-card bento-card-hover p-3.5 sm:p-4 space-y-1.5">
+          <span class="w-8 h-8 rounded-lg flex items-center justify-center text-emerald-400"
             style="background: var(--emerald-soft); border: 1px solid var(--emerald-border);">
-            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"></path></svg>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"></path></svg>
           </span>
-          <h3 class="text-sm font-extrabold text-main" data-i18n="slaCard4Title">Kepemilikan Aset 100%</h3>
-          <p class="text-xs text-muted leading-relaxed" data-i18n="slaCard4Desc">
+          <h3 class="text-[13px] sm:text-sm font-extrabold text-main" data-i18n="slaCard4Title">Kepemilikan Aset 100%</h3>
+          <p class="text-[11.5px] text-muted leading-snug" data-i18n="slaCard4Desc">
             Tanpa biaya langganan per bulan maupun per pengguna. Seluruh kode sumber dan database menjadi hak milik penuh klien.
           </p>
         </article>
@@ -1757,45 +1616,11 @@
     </div>
   </div>
 
-  <!-- Modal 3: Resume View (Education & Experience + Admin CRUD) -->
-  <div id="modal-resume-view" class="modal-backdrop hidden" role="dialog" aria-modal="true">
-    <div class="modal-panel !max-w-3xl animate-fade-up">
-      <div class="flex items-center justify-between gap-3 pb-4 border-b border-soft">
-        <div class="flex items-center gap-2.5">
-          <span class="w-9 h-9 rounded-xl flex items-center justify-center text-cyan-accent"
-            style="background: var(--cyan-soft); border: 1px solid rgba(34, 211, 238, 0.30);">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
-          </span>
-          <h3 class="text-base sm:text-lg font-extrabold text-main" data-i18n="pfTitleResume">Resume (Education &amp; Experience)</h3>
-        </div>
-        <div class="flex items-center gap-2">
-          <button id="btn-pf-add-resume" type="button" class="pf-admin-only hidden btn-admin-chip">
-            + <span data-i18n="pfBtnAddResume">Tambah Resume</span>
-          </button>
-          <button type="button" data-close-modal="modal-resume-view" class="btn-icon-glass !w-9 !h-9" aria-label="Tutup">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
-          </button>
-        </div>
-      </div>
-
-      <div class="mt-5 grid grid-cols-1 md:grid-cols-2 gap-5">
-        <div class="space-y-3">
-          <h4 class="text-xs font-extrabold uppercase tracking-wider text-cyan-accent" data-i18n="pfEduHeading">EDUCATION</h4>
-          <div id="pf-resume-edu" class="space-y-3"></div>
-        </div>
-        <div class="space-y-3">
-          <h4 class="text-xs font-extrabold uppercase tracking-wider text-cyan-accent" data-i18n="pfExpHeading">EXPERIENCE</h4>
-          <div id="pf-resume-exp" class="space-y-3"></div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Modal 4: Editor Profil, Lokasi, Ketersediaan, Stats, Layanan & Kontak -->
+  <!-- Modal 3: Editor Profil, Ketersediaan, Stats & Kontak -->
   <div id="modal-edit-profile" class="modal-backdrop hidden" role="dialog" aria-modal="true">
     <div class="modal-panel !max-w-2xl animate-fade-up">
       <div class="flex items-center justify-between gap-2 pb-4 border-b border-soft">
-        <h3 class="text-base sm:text-lg font-extrabold text-main" data-i18n="pfModalEditProfile">Edit Profil, Statistik, Layanan &amp; Kontak</h3>
+        <h3 class="text-base sm:text-lg font-extrabold text-main" data-i18n="pfModalEditProfile">Edit Profil, Statistik &amp; Kontak</h3>
         <button type="button" data-close-modal="modal-edit-profile" class="btn-icon-glass !w-9 !h-9" aria-label="Tutup">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
         </button>
@@ -1837,13 +1662,8 @@
         </div>
 
         <div class="space-y-3 pt-3 border-t border-soft">
-          <p class="text-xs font-extrabold uppercase tracking-wider text-cyan-accent">2. About Me, Lokasi, Ketersediaan &amp; 4 Statistik</p>
-          <div><label class="block text-xs font-bold text-muted mb-1">Judul Pembuka About Me</label><input id="ep-about-judul" type="text" class="cyber-input"></div>
-          <div><label class="block text-xs font-bold text-muted mb-1">Deskripsi About Me</label><textarea id="ep-about-desc" rows="3" class="cyber-input"></textarea></div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div><label class="block text-xs font-bold text-muted mb-1">Lokasi</label><input id="ep-lokasi" type="text" class="cyber-input" placeholder="Indonesia • Remote Global"></div>
-            <div><label class="block text-xs font-bold text-muted mb-1">Status Ketersediaan</label><input id="ep-ketersediaan" type="text" class="cyber-input" placeholder="Terbuka untuk Proyek Baru"></div>
-          </div>
+          <p class="text-xs font-extrabold uppercase tracking-wider text-cyan-accent">2. Status Ketersediaan &amp; 4 Statistik</p>
+          <div><label class="block text-xs font-bold text-muted mb-1">Status Ketersediaan</label><input id="ep-ketersediaan" type="text" class="cyber-input" placeholder="Terbuka untuk Proyek Baru"></div>
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
             <div><label class="block text-[11px] font-bold text-muted mb-1">Stat 1 Angka</label><input id="ep-s1-a" type="text" class="cyber-input"></div>
             <div><label class="block text-[11px] font-bold text-muted mb-1">Stat 1 Label</label><input id="ep-s1-l" type="text" class="cyber-input"></div>
@@ -1857,19 +1677,7 @@
         </div>
 
         <div class="space-y-3 pt-3 border-t border-soft">
-          <p class="text-xs font-extrabold uppercase tracking-wider text-cyan-accent">3. Fokus Layanan Utama</p>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-            <div><label class="block text-[11px] font-bold text-muted mb-1">Layanan 1 Judul</label><input id="ep-l1-j" type="text" class="cyber-input"></div>
-            <div><label class="block text-[11px] font-bold text-muted mb-1">Layanan 1 Deskripsi</label><input id="ep-l1-d" type="text" class="cyber-input"></div>
-            <div><label class="block text-[11px] font-bold text-muted mb-1">Layanan 2 Judul</label><input id="ep-l2-j" type="text" class="cyber-input"></div>
-            <div><label class="block text-[11px] font-bold text-muted mb-1">Layanan 2 Deskripsi</label><input id="ep-l2-d" type="text" class="cyber-input"></div>
-            <div><label class="block text-[11px] font-bold text-muted mb-1">Layanan 3 Judul</label><input id="ep-l3-j" type="text" class="cyber-input"></div>
-            <div><label class="block text-[11px] font-bold text-muted mb-1">Layanan 3 Deskripsi</label><input id="ep-l3-d" type="text" class="cyber-input"></div>
-          </div>
-        </div>
-
-        <div class="space-y-3 pt-3 border-t border-soft">
-          <p class="text-xs font-extrabold uppercase tracking-wider text-cyan-accent">4. Informasi Kontak</p>
+          <p class="text-xs font-extrabold uppercase tracking-wider text-cyan-accent">3. Informasi Kontak</p>
           <div><label class="block text-xs font-bold text-muted mb-1">Kalimat Pembuka Kontak</label><input id="ep-kontak-intro" type="text" class="cyber-input"></div>
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
             <div><label class="block text-xs font-bold text-muted mb-1">Email</label><input id="ep-kontak-email" type="text" class="cyber-input"></div>
@@ -1882,44 +1690,6 @@
         <div class="flex items-center justify-end gap-2 pt-3 border-t border-soft">
           <button type="button" data-close-modal="modal-edit-profile" class="btn-glass !min-h-[40px] !py-2 text-xs" data-i18n="pfBtnCancel">Batal</button>
           <button id="btn-save-profile" type="submit" class="btn-cyan !min-h-[40px] !py-2 text-xs" data-i18n="pfBtnSave">Simpan Perubahan</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- Modal 5: Tambah / Edit Resume -->
-  <div id="modal-edit-resume" class="modal-backdrop hidden" role="dialog" aria-modal="true">
-    <div class="modal-panel !max-w-lg animate-fade-up">
-      <div class="flex items-center justify-between gap-2 pb-4 border-b border-soft">
-        <h3 id="modal-resume-heading" class="text-base font-extrabold text-main">Tambah / Edit Resume</h3>
-        <button type="button" data-close-modal="modal-edit-resume" class="btn-icon-glass !w-9 !h-9" aria-label="Tutup">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
-        </button>
-      </div>
-      <form id="form-edit-resume" class="mt-4 space-y-3.5">
-        <input id="er-id" type="hidden">
-        <div class="grid grid-cols-2 gap-3">
-          <div>
-            <label class="block text-xs font-bold text-muted mb-1">Tipe</label>
-            <select id="er-tipe" class="cyber-input">
-              <option value="Education">Education (Pendidikan)</option>
-              <option value="Experience">Experience (Pengalaman)</option>
-            </select>
-          </div>
-          <div>
-            <label class="block text-xs font-bold text-muted mb-1">Periode Tahun</label>
-            <input id="er-periode" type="text" required class="cyber-input" placeholder="2023 - Sekarang">
-          </div>
-        </div>
-        <div><label class="block text-xs font-bold text-muted mb-1">Judul / Jabatan / Jurusan</label><input id="er-judul" type="text" required class="cyber-input"></div>
-        <div class="grid grid-cols-3 gap-3">
-          <div class="col-span-2"><label class="block text-xs font-bold text-muted mb-1">Instansi / Perusahaan</label><input id="er-instansi" type="text" class="cyber-input"></div>
-          <div><label class="block text-xs font-bold text-muted mb-1">Urutan</label><input id="er-urutan" type="number" min="1" value="1" class="cyber-input"></div>
-        </div>
-        <div><label class="block text-xs font-bold text-muted mb-1">Deskripsi Singkat</label><textarea id="er-desc" rows="3" class="cyber-input"></textarea></div>
-        <div class="flex items-center justify-end gap-2 pt-2">
-          <button type="button" data-close-modal="modal-edit-resume" class="btn-glass !min-h-[40px] !py-2 text-xs" data-i18n="pfBtnCancel">Batal</button>
-          <button id="btn-save-resume" type="submit" class="btn-cyan !min-h-[40px] !py-2 text-xs" data-i18n="pfBtnSave">Simpan</button>
         </div>
       </form>
     </div>
@@ -2051,40 +1821,7 @@
     </div>
   </div>
 
-  <!-- Modal 8: Tambah / Edit Skill (My Expertise) -->
-  <div id="modal-edit-skill" class="modal-backdrop hidden" role="dialog" aria-modal="true">
-    <div class="modal-panel !max-w-md animate-fade-up">
-      <div class="flex items-center justify-between gap-2 pb-4 border-b border-soft">
-        <h3 id="modal-skill-heading" class="text-base font-extrabold text-main">Tambah / Edit Keahlian</h3>
-        <button type="button" data-close-modal="modal-edit-skill" class="btn-icon-glass !w-9 !h-9" aria-label="Tutup">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
-        </button>
-      </div>
-      <form id="form-edit-skill" class="mt-4 space-y-3.5">
-        <input id="es-id" type="hidden">
-        <div>
-          <label class="block text-xs font-bold text-muted mb-1">Nama Keahlian / Teknologi</label>
-          <input id="es-nama" type="text" required class="cyber-input" placeholder="Google Apps Script &amp; Web Apps">
-        </div>
-        <div class="grid grid-cols-2 gap-3">
-          <div>
-            <label class="block text-xs font-bold text-muted mb-1">Persentase (1–100%)</label>
-            <input id="es-persen" type="number" min="1" max="100" value="90" required class="cyber-input">
-          </div>
-          <div>
-            <label class="block text-xs font-bold text-muted mb-1">Urutan</label>
-            <input id="es-urutan" type="number" min="1" value="1" class="cyber-input">
-          </div>
-        </div>
-        <div class="flex items-center justify-end gap-2 pt-2">
-          <button type="button" data-close-modal="modal-edit-skill" class="btn-glass !min-h-[40px] !py-2 text-xs" data-i18n="pfBtnCancel">Batal</button>
-          <button id="btn-save-skill" type="submit" class="btn-cyan !min-h-[40px] !py-2 text-xs" data-i18n="pfBtnSave">Simpan</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- Modal 9: Tambah / Edit Work Process Step (01-06) -->
+  <!-- Modal 6: Tambah / Edit Work Process Step (01-06) -->
   <div id="modal-edit-process" class="modal-backdrop hidden" role="dialog" aria-modal="true">
     <div class="modal-panel !max-w-lg animate-fade-up">
       <div class="flex items-center justify-between gap-2 pb-4 border-b border-soft">
@@ -2144,10 +1881,9 @@
           'getPricingAndPortfolioData', 'queryStudiKasus', 'saveEstimationLead',
           'getPortfolioData', 'queryPortfolioKarya',
           'adminLogin', 'adminVerifySession', 'adminLogout', 'getPortfolioAdminData',
-          'savePortfolioProfile', 'savePortfolioResumeItem', 'deletePortfolioResumeItem',
+          'savePortfolioProfile',
           'savePortfolioWorkItem', 'deletePortfolioWorkItem',
           'savePortfolioTestimonialItem', 'deletePortfolioTestimonialItem',
-          'savePortfolioSkillItem', 'deletePortfolioSkillItem',
           'savePortfolioProcessItem', 'deletePortfolioProcessItem',
           'uploadPortfolioImage', 'uploadPortfolioVideo'
         ];
@@ -2207,24 +1943,17 @@
           "titleRefresh": "Segarkan Data Terbaru",
           "brandSubtitle": "Web Apps Developer",
           "navHome": "Beranda",
-          "navAbout": "Tentang",
           "navWork": "Karya",
           "navCases": "Studi Kasus",
           "navProcess": "Proses",
           "navCalculator": "Estimasi Custom Web Apps",
           "navTestimonials": "Testimoni",
           "navContact": "Kontak",
-          "navResume": "Resume",
           "heroCtaWork": "Lihat Karya",
           "heroCtaEstimate": "Hitung Estimasi",
-          "aboutTitle": "Tentang Saya",
           "metaName": "Nama",
-          "metaLocation": "Lokasi",
           "metaWebsite": "Website",
           "metaAvailability": "Ketersediaan",
-          "btnViewResume": "Lihat Resume (Education & Experience)",
-          "expertiseTitle": "Keahlian Utama",
-          "btnAddSkill": "Tambah Skill",
           "workTitle": "Karya Pilihan",
           "workSubtitle": "Aplikasi web operasional kustom & otomasi bisnis pilihan.",
           "processTitle": "Alur Proses Kerja",
@@ -2295,7 +2024,7 @@
           "footerLiveSync": "Dilindungi NDA 100% • Sinkronisasi Langsung Google Sheets",
           "alertSetupTitle": "Inisialisasi Database Diperlukan",
           "alertConnTitle": "Kendala Koneksi Server",
-          "adminUpgradeHintText": "Tab PortfolioSkill & PortfolioProses belum aktif di Google Sheets Anda. Buka Google Sheets -> menu Irawan Labs Admin -> 1. Inisialisasi / Migrasi Aman Database agar daftar Keahlian & Proses Kerja langsung terisi otomatis.",
+          "adminUpgradeHintText": "Tab PortfolioProses belum aktif di Google Sheets Anda. Buka Google Sheets -> menu Irawan Labs Admin -> 1. Inisialisasi / Migrasi Aman Database agar daftar Proses Kerja langsung terisi otomatis.",
           "errLoadData": "Gagal memuat data dari Google Sheets.",
           "errConnLost": "Koneksi ke server terputus. Silakan coba kembali.",
           "errSearchFailed": "Gagal memuat hasil pencarian studi kasus.",
@@ -2314,11 +2043,6 @@
           "pfBtnAdminLogin": "Admin Edit",
           "pfBtnLogout": "Keluar",
           "pfBtnEditProfile": "Edit Profil",
-          "pfBtnEditAbout": "Edit About",
-          "pfTitleResume": "Resume (Education & Experience)",
-          "pfBtnAddResume": "Tambah Resume",
-          "pfEduHeading": "EDUCATION",
-          "pfExpHeading": "EXPERIENCE",
           "pfBtnAddWork": "Tambah Karya",
           "pfBtnLoadMoreWorks": "Muat Karya Lainnya",
           "pfBtnAddTesti": "Tambah",
@@ -2330,12 +2054,10 @@
           "pfBtnCancel": "Batal",
           "pfBtnSignIn": "Masuk Mode Edit",
           "pfBtnOpenDemo": "Buka Tautan Proyek",
-          "pfModalEditProfile": "Edit Profil, Statistik, Layanan & Kontak",
+          "pfModalEditProfile": "Edit Profil, Statistik & Kontak",
           "pfBtnSave": "Simpan Perubahan",
-          "pfEmptyResume": "Belum ada riwayat pada bagian ini.",
           "pfEmptyWorks": "Belum ada karya yang sesuai dengan filter.",
           "pfEmptyTesti": "Belum ada testimoni klien yang ditampilkan.",
-          "pfEmptySkills": "Belum ada keahlian terdaftar. Klik Tambah Skill saat mode Admin.",
           "pfEmptyProcess": "Belum ada langkah proses kerja terdaftar. Jalankan Migrasi Aman Database di Google Sheets.",
           "pfBtnEdit": "Edit",
           "pfBtnDelete": "Hapus",
@@ -2355,14 +2077,10 @@
           "pfSaving": "Menyimpan...",
           "pfSigningIn": "Memverifikasi...",
           "pfLoadingMaster": "Memuat data master...",
-          "pfModalAddResume": "Tambah Item Resume",
-          "pfModalEditResume": "Edit Item Resume",
           "pfModalAddWork": "Tambah Karya Portfolio",
           "pfModalEditWork": "Edit Karya Portfolio",
           "pfModalAddTesti": "Tambah Testimoni Klien",
           "pfModalEditTesti": "Edit Testimoni Klien",
-          "pfModalAddSkill": "Tambah Keahlian (My Expertise)",
-          "pfModalEditSkill": "Edit Keahlian (My Expertise)",
           "pfModalAddProcess": "Tambah Langkah Proses Kerja",
           "pfModalEditProcess": "Edit Langkah Proses Kerja",
           "pfBadgeVideo": "Video",
@@ -2384,24 +2102,17 @@
           "titleRefresh": "Refresh Live Data",
           "brandSubtitle": "Web Apps Developer",
           "navHome": "Home",
-          "navAbout": "About",
           "navWork": "Projects",
           "navCases": "Case Studies",
           "navProcess": "Process",
           "navCalculator": "Custom Web Apps Estimate",
           "navTestimonials": "Testimonials",
           "navContact": "Contact",
-          "navResume": "Resume",
           "heroCtaWork": "View My Work",
           "heroCtaEstimate": "Calculate Estimate",
-          "aboutTitle": "About Me",
           "metaName": "Name",
-          "metaLocation": "Location",
           "metaWebsite": "Website",
           "metaAvailability": "Availability",
-          "btnViewResume": "View Resume (Education & Experience)",
-          "expertiseTitle": "My Expertise",
-          "btnAddSkill": "Add Skill",
           "workTitle": "Selected Work",
           "workSubtitle": "Featured custom operational web applications and automation systems.",
           "processTitle": "My Work Process",
@@ -2472,7 +2183,7 @@
           "footerLiveSync": "100% NDA Protected • Live Google Sheets Sync",
           "alertSetupTitle": "Database Initialization Required",
           "alertConnTitle": "Server Connection Issue",
-          "adminUpgradeHintText": "PortfolioSkill & PortfolioProses sheets are not initialized yet. Open Google Sheets -> menu Irawan Labs Admin -> 1. Inisialisasi / Migrasi Aman Database to populate Expertise & Work Process.",
+          "adminUpgradeHintText": "PortfolioProses sheet is not initialized yet. Open Google Sheets -> menu Irawan Labs Admin -> 1. Inisialisasi / Migrasi Aman Database to populate Work Process.",
           "errLoadData": "Unable to load live data from Google Sheets.",
           "errConnLost": "Connection to the server was interrupted. Please try again.",
           "errSearchFailed": "Unable to load filtered case studies.",
@@ -2491,11 +2202,6 @@
           "pfBtnAdminLogin": "Admin Edit",
           "pfBtnLogout": "Exit",
           "pfBtnEditProfile": "Edit Profile",
-          "pfBtnEditAbout": "Edit About",
-          "pfTitleResume": "Resume (Education & Experience)",
-          "pfBtnAddResume": "Add Resume",
-          "pfEduHeading": "EDUCATION",
-          "pfExpHeading": "EXPERIENCE",
           "pfBtnAddWork": "Add Project",
           "pfBtnLoadMoreWorks": "Load More Works",
           "pfBtnAddTesti": "Add",
@@ -2507,12 +2213,10 @@
           "pfBtnCancel": "Cancel",
           "pfBtnSignIn": "Enter Edit Mode",
           "pfBtnOpenDemo": "Open Project Link",
-          "pfModalEditProfile": "Edit Profile, Stats, Services & Contact",
+          "pfModalEditProfile": "Edit Profile, Stats & Contact",
           "pfBtnSave": "Save Changes",
-          "pfEmptyResume": "No entries listed in this section yet.",
           "pfEmptyWorks": "No portfolio works match the current filter.",
           "pfEmptyTesti": "No client testimonials available yet.",
-          "pfEmptySkills": "No skills listed yet. Add skills via Admin Edit.",
           "pfEmptyProcess": "No work process steps yet. Run Safe Migration in Google Sheets.",
           "pfBtnEdit": "Edit",
           "pfBtnDelete": "Delete",
@@ -2532,14 +2236,10 @@
           "pfSaving": "Saving...",
           "pfSigningIn": "Verifying...",
           "pfLoadingMaster": "Loading master data...",
-          "pfModalAddResume": "Add Resume Entry",
-          "pfModalEditResume": "Edit Resume Entry",
           "pfModalAddWork": "Add Portfolio Work",
           "pfModalEditWork": "Edit Portfolio Work",
           "pfModalAddTesti": "Add Client Testimonial",
           "pfModalEditTesti": "Edit Client Testimonial",
-          "pfModalAddSkill": "Add Skill (My Expertise)",
-          "pfModalEditSkill": "Edit Skill (My Expertise)",
           "pfModalAddProcess": "Add Work Process Step",
           "pfModalEditProcess": "Edit Work Process Step",
           "pfBadgeVideo": "Video",
@@ -2561,24 +2261,17 @@
           "titleRefresh": "刷新最新数据",
           "brandSubtitle": "Web Apps Developer",
           "navHome": "首页",
-          "navAbout": "关于我",
           "navWork": "精选作品",
           "navCases": "客户案例",
           "navProcess": "开发流程",
           "navCalculator": "定制Web应用估算",
           "navTestimonials": "客户评价",
           "navContact": "联系合作",
-          "navResume": "个人履历",
           "heroCtaWork": "浏览精选作品",
           "heroCtaEstimate": "测算项目投入",
-          "aboutTitle": "关于我",
           "metaName": "姓名",
-          "metaLocation": "所在地",
           "metaWebsite": "网站",
           "metaAvailability": "档期状态",
-          "btnViewResume": "查看完整履历（教育与工作经历）",
-          "expertiseTitle": "核心技能",
-          "btnAddSkill": "新增技能",
           "workTitle": "精选作品",
           "workSubtitle": "为企业定制的业务运营网页系统与自动化方案。",
           "processTitle": "工作流程",
@@ -2649,7 +2342,7 @@
           "footerLiveSync": "100% NDA 保密保护 • Google Sheets 实时同步",
           "alertSetupTitle": "需要初始化数据库",
           "alertConnTitle": "服务器连接异常",
-          "adminUpgradeHintText": "Google Sheets 尚未初始化 PortfolioSkill 与 PortfolioProses 工作表。请在表格菜单点击 Irawan Labs Admin -> 1. 安全迁移数据库。",
+          "adminUpgradeHintText": "Google Sheets 尚未初始化 PortfolioProses 工作表。请在表格菜单点击 Irawan Labs Admin -> 1. 安全迁移数据库。",
           "errLoadData": "无法从 Google Sheets 加载数据。",
           "errConnLost": "与服务器的连接中断，请稍后重试。",
           "errSearchFailed": "加载案例筛选结果失败。",
@@ -2668,11 +2361,6 @@
           "pfBtnAdminLogin": "管理员编辑",
           "pfBtnLogout": "退出",
           "pfBtnEditProfile": "编辑资料",
-          "pfBtnEditAbout": "编辑简介",
-          "pfTitleResume": "个人履历（教育与工作经历）",
-          "pfBtnAddResume": "新增履历",
-          "pfEduHeading": "教育背景",
-          "pfExpHeading": "工作经历",
           "pfBtnAddWork": "新增作品",
           "pfBtnLoadMoreWorks": "加载更多作品",
           "pfBtnAddTesti": "新增",
@@ -2684,12 +2372,10 @@
           "pfBtnCancel": "取消",
           "pfBtnSignIn": "进入编辑模式",
           "pfBtnOpenDemo": "访问项目链接",
-          "pfModalEditProfile": "编辑个人资料、统计数据、专长与联系方式",
+          "pfModalEditProfile": "编辑个人资料、统计数据与联系方式",
           "pfBtnSave": "保存更改",
-          "pfEmptyResume": "当前栏目暂无履历记录。",
           "pfEmptyWorks": "未找到符合当前筛选条件的作品。",
           "pfEmptyTesti": "暂无客户评价记录。",
-          "pfEmptySkills": "暂无技能条目，请在管理员模式下添加。",
           "pfEmptyProcess": "暂无流程步骤，请先在 Google Sheets 运行安全迁移。",
           "pfBtnEdit": "编辑",
           "pfBtnDelete": "删除",
@@ -2709,14 +2395,10 @@
           "pfSaving": "正在保存...",
           "pfSigningIn": "正在验证...",
           "pfLoadingMaster": "正在加载主数据...",
-          "pfModalAddResume": "新增履历条目",
-          "pfModalEditResume": "编辑履历条目",
           "pfModalAddWork": "新增作品项目",
           "pfModalEditWork": "编辑作品项目",
           "pfModalAddTesti": "新增客户评价",
           "pfModalEditTesti": "编辑客户评价",
-          "pfModalAddSkill": "新增核心技能",
-          "pfModalEditSkill": "编辑核心技能",
           "pfModalAddProcess": "新增流程步骤",
           "pfModalEditProcess": "编辑流程步骤",
           "pfBadgeVideo": "视频演示",
@@ -2738,24 +2420,17 @@
           "titleRefresh": "最新データを再読み込み",
           "brandSubtitle": "Web Apps Developer",
           "navHome": "ホーム",
-          "navAbout": "プロフィール",
           "navWork": "制作実績",
           "navCases": "導入事例",
           "navProcess": "開発フロー",
           "navCalculator": "カスタムWebアプリお見積り",
           "navTestimonials": "お客様の声",
           "navContact": "お問い合わせ",
-          "navResume": "経歴",
           "heroCtaWork": "制作実績を見る",
           "heroCtaEstimate": "お見積りを試算",
-          "aboutTitle": "プロフィール",
           "metaName": "氏名",
-          "metaLocation": "拠点",
           "metaWebsite": "ウェブサイト",
           "metaAvailability": "対応状況",
-          "btnViewResume": "経歴を見る（学歴・職歴）",
-          "expertiseTitle": "専門スキル",
-          "btnAddSkill": "スキル追加",
           "workTitle": "主な制作実績",
           "workSubtitle": "業務専用Webアプリおよび自動化システムの厳選実績。",
           "processTitle": "開発プロセス",
@@ -2826,7 +2501,7 @@
           "footerLiveSync": "100% NDA 秘密保持対応 • Google Sheets リアルタイム連携",
           "alertSetupTitle": "データベースの初期設定が必要です",
           "alertConnTitle": "サーバー接続エラー",
-          "adminUpgradeHintText": "PortfolioSkill および PortfolioProses シートが未作成です。Google Sheets メニュー「Irawan Labs Admin > 1. データベース安全移行」を実行してください。",
+          "adminUpgradeHintText": "PortfolioProses シートが未作成です。Google Sheets メニュー「Irawan Labs Admin > 1. データベース安全移行」を実行してください。",
           "errLoadData": "Google Sheets からデータを読み込めませんでした。",
           "errConnLost": "サーバーとの接続が中断されました。時間をおいて再度お試しください。",
           "errSearchFailed": "導入事例の検索結果を取得できませんでした。",
@@ -2845,11 +2520,6 @@
           "pfBtnAdminLogin": "管理者編集",
           "pfBtnLogout": "終了",
           "pfBtnEditProfile": "プロフィール編集",
-          "pfBtnEditAbout": "紹介を編集",
-          "pfTitleResume": "経歴（学歴・職歴）",
-          "pfBtnAddResume": "経歴を追加",
-          "pfEduHeading": "学歴",
-          "pfExpHeading": "職歴",
           "pfBtnAddWork": "実績を追加",
           "pfBtnLoadMoreWorks": "制作実績をさらに表示",
           "pfBtnAddTesti": "追加",
@@ -2861,12 +2531,10 @@
           "pfBtnCancel": "キャンセル",
           "pfBtnSignIn": "編集モードに入る",
           "pfBtnOpenDemo": "プロジェクトリンクを開く",
-          "pfModalEditProfile": "プロフィール・実績数値・専門領域・連絡先を編集",
+          "pfModalEditProfile": "プロフィール・実績数値・連絡先を編集",
           "pfBtnSave": "変更を保存",
-          "pfEmptyResume": "この項目にはまだ経歴が登録されていません。",
           "pfEmptyWorks": "条件に一致する制作実績が見つかりませんでした。",
           "pfEmptyTesti": "お客様の声はまだ登録されていません。",
-          "pfEmptySkills": "スキルが未登録です。管理者モードより追加できます。",
           "pfEmptyProcess": "開発工程が未登録です。Google Sheets より安全移行を実行してください。",
           "pfBtnEdit": "編集",
           "pfBtnDelete": "削除",
@@ -2886,14 +2554,10 @@
           "pfSaving": "保存中...",
           "pfSigningIn": "認証中...",
           "pfLoadingMaster": "マスターデータを読み込み中...",
-          "pfModalAddResume": "経歴項目を追加",
-          "pfModalEditResume": "経歴項目を編集",
           "pfModalAddWork": "制作実績を追加",
           "pfModalEditWork": "制作実績を編集",
           "pfModalAddTesti": "お客様の声を追加",
           "pfModalEditTesti": "お客様の声を編集",
-          "pfModalAddSkill": "専門スキルを追加",
-          "pfModalEditSkill": "専門スキルを編集",
           "pfModalAddProcess": "開発プロセスを追加",
           "pfModalEditProcess": "開発プロセスを編集",
           "pfBadgeVideo": "動画",
@@ -2915,24 +2579,17 @@
           "titleRefresh": "Làm mới dữ liệu mới nhất",
           "brandSubtitle": "Web Apps Developer",
           "navHome": "Trang chủ",
-          "navAbout": "Giới thiệu",
           "navWork": "Dự án",
           "navCases": "Tình huống NDA",
           "navProcess": "Quy trình",
           "navCalculator": "Ước tính Web Apps",
           "navTestimonials": "Đánh giá",
           "navContact": "Liên hệ",
-          "navResume": "Lý lịch",
           "heroCtaWork": "Xem Dự Án",
           "heroCtaEstimate": "Tính Ước Tính",
-          "aboutTitle": "Về Tôi",
           "metaName": "Họ tên",
-          "metaLocation": "Địa điểm",
           "metaWebsite": "Website",
           "metaAvailability": "Trạng thái",
-          "btnViewResume": "Xem Lý Lịch (Học vấn & Kinh nghiệm)",
-          "expertiseTitle": "Chuyên Môn Chính",
-          "btnAddSkill": "Thêm Kỹ năng",
           "workTitle": "Dự Án Tiêu Biểu",
           "workSubtitle": "Các hệ thống web vận hành tùy chỉnh & tự động hóa tiêu biểu.",
           "processTitle": "Quy Trình Làm Việc",
@@ -3003,7 +2660,7 @@
           "footerLiveSync": "Bảo mật NDA 100% • Đồng bộ trực tiếp Google Sheets",
           "alertSetupTitle": "Cần Khởi Tạo Cơ Sở Dữ Liệu",
           "alertConnTitle": "Sự Cố Kết Nối Máy Chủ",
-          "adminUpgradeHintText": "Trang tính PortfolioSkill & PortfolioProses chưa được tạo. Hãy mở Google Sheets -> menu Irawan Labs Admin -> 1. Khởi tạo / Di chuyển an toàn.",
+          "adminUpgradeHintText": "Trang tính PortfolioProses chưa được tạo. Hãy mở Google Sheets -> menu Irawan Labs Admin -> 1. Khởi tạo / Di chuyển an toàn.",
           "errLoadData": "Không thể tải dữ liệu từ Google Sheets.",
           "errConnLost": "Kết nối đến máy chủ bị gián đoạn. Vui lòng thử lại.",
           "errSearchFailed": "Không thể tải kết quả tìm kiếm dự án.",
@@ -3022,11 +2679,6 @@
           "pfBtnAdminLogin": "Quản trị Edit",
           "pfBtnLogout": "Thoát",
           "pfBtnEditProfile": "Sửa Hồ sơ",
-          "pfBtnEditAbout": "Sửa Giới thiệu",
-          "pfTitleResume": "Lý Lịch (Học vấn & Kinh nghiệm)",
-          "pfBtnAddResume": "Thêm Mục",
-          "pfEduHeading": "HỌC VẤN",
-          "pfExpHeading": "KINH NGHIỆM",
           "pfBtnAddWork": "Thêm Dự Án",
           "pfBtnLoadMoreWorks": "Xem Thêm Dự Án",
           "pfBtnAddTesti": "Thêm",
@@ -3038,12 +2690,10 @@
           "pfBtnCancel": "Hủy",
           "pfBtnSignIn": "Vào Chế Độ Chỉnh Sửa",
           "pfBtnOpenDemo": "Mở Liên Kết Dự Án",
-          "pfModalEditProfile": "Chỉnh Sửa Hồ Sơ, Thống Kê, Dịch Vụ & Liên Hệ",
+          "pfModalEditProfile": "Chỉnh Sửa Hồ Sơ, Thống Kê & Liên Hệ",
           "pfBtnSave": "Lưu Thay Đổi",
-          "pfEmptyResume": "Chưa có thông tin nào trong mục này.",
           "pfEmptyWorks": "Không tìm thấy dự án phù hợp với bộ lọc.",
           "pfEmptyTesti": "Chưa có đánh giá khách hàng nào.",
-          "pfEmptySkills": "Chưa có kỹ năng nào. Hãy thêm trong chế độ Quản trị.",
           "pfEmptyProcess": "Chưa có quy trình làm việc. Hãy chạy Di chuyển an toàn trên Google Sheets.",
           "pfBtnEdit": "Sửa",
           "pfBtnDelete": "Xóa",
@@ -3063,14 +2713,10 @@
           "pfSaving": "Đang lưu...",
           "pfSigningIn": "Đang xác thực...",
           "pfLoadingMaster": "Đang tải dữ liệu gốc...",
-          "pfModalAddResume": "Thêm Mục Lý Lịch",
-          "pfModalEditResume": "Chỉnh Sửa Mục Lý Lịch",
           "pfModalAddWork": "Thêm Dự Án Mới",
           "pfModalEditWork": "Chỉnh Sửa Dự Án",
           "pfModalAddTesti": "Thêm Đánh Giá Khách Hàng",
           "pfModalEditTesti": "Chỉnh Sửa Đánh Giá Khách Hàng",
-          "pfModalAddSkill": "Thêm Kỹ Năng Chuyên Môn",
-          "pfModalEditSkill": "Chỉnh Sửa Kỹ Năng",
           "pfModalAddProcess": "Thêm Bước Quy Trình",
           "pfModalEditProcess": "Chỉnh Sửa Bước Quy Trình",
           "pfBadgeVideo": "Video",
@@ -3092,24 +2738,17 @@
           "titleRefresh": "최신 데이터 새로고침",
           "brandSubtitle": "Web Apps Developer",
           "navHome": "홈",
-          "navAbout": "소개",
           "navWork": "프로젝트",
           "navCases": "도입 사례",
           "navProcess": "진행 절차",
           "navCalculator": "맞춤형 웹앱 견적",
           "navTestimonials": "고객 후기",
           "navContact": "문의하기",
-          "navResume": "이력서",
           "heroCtaWork": "프로젝트 보기",
           "heroCtaEstimate": "견적 계산하기",
-          "aboutTitle": "개발자 소개",
           "metaName": "이름",
-          "metaLocation": "위치",
           "metaWebsite": "웹사이트",
           "metaAvailability": "진행 가능 여부",
-          "btnViewResume": "전체 이력 보기 (학력 및 경력)",
-          "expertiseTitle": "핵심 기술 역량",
-          "btnAddSkill": "기술 추가",
           "workTitle": "주요 프로젝트",
           "workSubtitle": "맞춤형 업무용 웹 애플리케이션 및 자동화 구축 사례입니다.",
           "processTitle": "개발 프로세스",
@@ -3180,7 +2819,7 @@
           "footerLiveSync": "100% NDA 비밀유지 보호 • Google Sheets 실시간 연동",
           "alertSetupTitle": "데이터베이스 초기화 필요",
           "alertConnTitle": "서버 연결 오류",
-          "adminUpgradeHintText": "PortfolioSkill 및 PortfolioProses 시트가 아직 생성되지 않았습니다. Google Sheets 메뉴에서 Irawan Labs Admin > 1. 데이터베이스 안전 마이그레이션을 실행해 주십시오.",
+          "adminUpgradeHintText": "PortfolioProses 시트가 아직 생성되지 않았습니다. Google Sheets 메뉴에서 Irawan Labs Admin > 1. 데이터베이스 안전 마이그레이션을 실행해 주십시오.",
           "errLoadData": "Google Sheets에서 데이터를 불러오지 못했습니다.",
           "errConnLost": "서버와의 연결이 중단되었습니다. 잠시 후 다시 시도해 주십시오.",
           "errSearchFailed": "사례 검색 결과를 불러오지 못했습니다.",
@@ -3199,11 +2838,6 @@
           "pfBtnAdminLogin": "관리자 편집",
           "pfBtnLogout": "종료",
           "pfBtnEditProfile": "프로필 편집",
-          "pfBtnEditAbout": "소개 편집",
-          "pfTitleResume": "이력서 (학력 및 경력)",
-          "pfBtnAddResume": "이력 추가",
-          "pfEduHeading": "학력",
-          "pfExpHeading": "경력",
           "pfBtnAddWork": "프로젝트 추가",
           "pfBtnLoadMoreWorks": "프로젝트 더 보기",
           "pfBtnAddTesti": "추가",
@@ -3215,12 +2849,10 @@
           "pfBtnCancel": "취소",
           "pfBtnSignIn": "편집 모드 입장",
           "pfBtnOpenDemo": "프로젝트 링크 열기",
-          "pfModalEditProfile": "프로필, 통계, 전문 분야 및 연락처 편집",
+          "pfModalEditProfile": "프로필, 통계 및 연락처 편집",
           "pfBtnSave": "변경 사항 저장",
-          "pfEmptyResume": "등록된 이력 항목이 없습니다.",
           "pfEmptyWorks": "현재 필터 조건에 일치하는 프로젝트가 없습니다.",
           "pfEmptyTesti": "등록된 고객 후기가 없습니다.",
-          "pfEmptySkills": "등록된 기술이 없습니다. 관리자 모드에서 추가하십시오.",
           "pfEmptyProcess": "등록된 프로세스 단계가 없습니다. Google Sheets에서 안전 마이그레이션을 실행하십시오.",
           "pfBtnEdit": "편집",
           "pfBtnDelete": "삭제",
@@ -3240,14 +2872,10 @@
           "pfSaving": "저장 중...",
           "pfSigningIn": "확인 중...",
           "pfLoadingMaster": "마스터 데이터를 불러오는 중...",
-          "pfModalAddResume": "이력 항목 추가",
-          "pfModalEditResume": "이력 항목 편집",
           "pfModalAddWork": "포트폴리오 프로젝트 추가",
           "pfModalEditWork": "포트폴리오 프로젝트 편집",
           "pfModalAddTesti": "고객 후기 추가",
           "pfModalEditTesti": "고객 후기 편집",
-          "pfModalAddSkill": "핵심 기술 추가",
-          "pfModalEditSkill": "핵심 기술 편집",
           "pfModalAddProcess": "개발 단계 추가",
           "pfModalEditProcess": "개발 단계 편집",
           "pfBadgeVideo": "영상",
@@ -3782,13 +3410,11 @@
           total: STATE.portfolioWorks.length, offset: 0, limit: 12, hasMore: false
         };
         renderBrandAndHero();
-        renderAboutAndExpertise();
         renderWorkCategories();
         renderWorksGrid();
         renderWorkProcess();
         renderTestimonialsCarousel();
         renderByTheNumbers();
-        renderResumeLists();
         renderContactQuickLinks();
         updateAdminUiVisibility();
       }
@@ -3821,14 +3447,14 @@
         var roleText = profil.jabatan || t('brandSubtitle');
         setText('hero-role-pill', roleText);
 
-        var headlineRaw = cfg.hero_headline || profil.about_judul || brandName;
+        var headlineRaw = cfg.headline_hero || cfg.hero_headline || brandName;
         var headlineEl = byId('hero-main-headline');
         if (headlineEl) headlineEl.innerHTML = buildAccentHeadlineHtml(headlineRaw);
 
-        var bioRaw = profil.bio_singkat || cfg.hero_subheadline || '';
+        var bioRaw = profil.bio_singkat || cfg.subheadline_hero || cfg.hero_subheadline || '';
         if (bioRaw) setText('hero-bio-text', bioRaw);
 
-        var codeBadgeText = profil.badge_kode || cfg.tagline_sla || 'Clean Code • Scalable Solutions';
+        var codeBadgeText = profil.badge_kode || cfg.tagline_kecil || cfg.tagline_sla || 'Clean Code • Scalable Solutions';
         setText('hero-code-badge', codeBadgeText);
 
         // Portrait / Monogram inside Luminous Halo
@@ -3878,102 +3504,16 @@
           }
         }
 
-        setText('summary-disclaimer', cfg.catatan_disclaimer || '');
+        setText('summary-disclaimer', cfg.disclaimer_harga || cfg.catatan_disclaimer || '');
       }
 
       function renderSlaCards() {
         var cfg = STATE.pengaturan || {};
         var garansiBulan = cfg.garansi_bulan || '3';
-        var slaMin = cfg.sla_hari_min || '2';
-        var slaMax = cfg.sla_hari_max || '6';
+        var slaMin = cfg.sla_min_hari || cfg.sla_hari_min || '2';
+        var slaMax = cfg.sla_maks_hari || cfg.sla_hari_max || '6';
         setText('sla-card1-title', t('slaCard1TitlePrefix') + ' (' + garansiBulan + ' ' + t('stat2Unit') + ')');
         setText('sla-card3-title', t('slaCard3TitlePrefix') + ' (' + slaMin + '–' + slaMax + ' ' + t('stat3Unit') + ')');
-      }
-
-      // === RENDER: ABOUT ME + MY EXPERTISE ===
-      function renderAboutAndExpertise() {
-        var data = STATE.portfolioData || {};
-        var profil = data.profil || {};
-
-        var webDisplay = profil.kontak_website || 'irawanlabs.vercel.app';
-        var webHref = /^https?:\/\//i.test(webDisplay) ? webDisplay : ('https://' + webDisplay);
-
-        setText('pf-about-heading', profil.about_judul || '-');
-        setText('pf-about-desc', profil.about_deskripsi || '-');
-        setText('about-meta-name', profil.nama_lengkap || STATE.pengaturan.nama_brand || '-');
-        setText('about-meta-website', webDisplay.replace(/^https?:\/\//i, ''));
-        var aboutWebLink = byId('about-meta-website-link');
-        if (aboutWebLink) aboutWebLink.setAttribute('href', webHref);
-        setText('about-meta-email', profil.kontak_email || '-');
-        setText('about-meta-avail', profil.ketersediaan || 'Open for Projects');
-
-        // Core Service Focus Chips at bottom of Expertise Card
-        var chipsWrap = byId('pf-services-chips');
-        if (chipsWrap) {
-          var svcTitles = [profil.layanan1_judul, profil.layanan2_judul, profil.layanan3_judul];
-          var chipHtml = '';
-          for (var s = 0; s < svcTitles.length; s++) {
-            if (!svcTitles[s]) continue;
-            chipHtml +=
-              '<span class="px-2.5 py-1 rounded-lg text-[11px] font-bold text-cyan-accent" ' +
-              'style="background: var(--cyan-soft); border: 1px solid rgba(34, 211, 238, 0.24);">' +
-              escapeHtml(svcTitles[s]) + '</span>';
-          }
-          chipsWrap.innerHTML = chipHtml;
-        }
-
-        // My Expertise Skill Progress Bars
-        var skillsWrap = byId('pf-skills-list');
-        if (!skillsWrap) return;
-        var skills = Array.isArray(data.skills) ? data.skills : [];
-
-        if (skills.length === 0) {
-          // Graceful fallback before user clicks Safe Migration in Sheets
-          var fallbackServices = [
-            { nama: profil.layanan1_judul, desc: profil.layanan1_desc, pct: 95 },
-            { nama: profil.layanan2_judul, desc: profil.layanan2_desc, pct: 93 },
-            { nama: profil.layanan3_judul, desc: profil.layanan3_desc, pct: 91 }
-          ];
-          var fbHtml = '';
-          for (var f = 0; f < fallbackServices.length; f++) {
-            if (!fallbackServices[f].nama) continue;
-            fbHtml +=
-              '<div class="space-y-1.5">' +
-              '<div class="flex items-center justify-between gap-2 text-xs sm:text-[13px] font-bold text-main">' +
-              '<span>' + escapeHtml(fallbackServices[f].nama) + '</span>' +
-              '<span class="text-cyan-accent tabular-nums">' + fallbackServices[f].pct + '%</span>' +
-              '</div>' +
-              '<div class="skill-track"><div class="skill-fill" style="width:' + fallbackServices[f].pct + '%;"></div></div>' +
-              '</div>';
-          }
-          skillsWrap.innerHTML = fbHtml || '<p class="text-xs text-muted">' + escapeHtml(t('pfEmptySkills')) + '</p>';
-          return;
-        }
-
-        var skHtml = '';
-        for (var i = 0; i < skills.length; i++) {
-          var sk = skills[i];
-          var pct = Math.max(1, Math.min(100, parseInt(sk.persentase, 10) || 80));
-          var adminBtns = STATE.adminToken
-            ? '<div class="inline-flex items-center gap-1 ml-2">' +
-              '<button type="button" data-pf-edit-skill="' + escapeHtml(sk.id) + '" class="btn-admin-chip !py-0.5 !px-1.5 !text-[10px]">' + EDIT_ICON_SM + '</button>' +
-              '<button type="button" data-pf-del-skill="' + escapeHtml(sk.id) + '" class="btn-admin-chip btn-admin-danger !py-0.5 !px-1.5 !text-[10px]">' + TRASH_ICON_SM + '</button>' +
-              '</div>'
-            : '';
-
-          skHtml +=
-            '<div class="space-y-1.5">' +
-            '<div class="flex items-center justify-between gap-2 text-xs sm:text-[13px] font-bold">' +
-            '<span class="text-main truncate">' + escapeHtml(sk.nama) + '</span>' +
-            '<div class="flex items-center shrink-0">' +
-            '<span class="text-cyan-accent tabular-nums font-extrabold">' + pct + '%</span>' +
-            adminBtns +
-            '</div>' +
-            '</div>' +
-            '<div class="skill-track"><div class="skill-fill" style="width:' + pct + '%;"></div></div>' +
-            '</div>';
-        }
-        skillsWrap.innerHTML = skHtml;
       }
 
       // === RENDER: SELECTED WORK (3-COLUMN BENTO GRID) ===
@@ -4296,11 +3836,11 @@
             : '';
 
           html +=
-            '<div class="process-step-card flex flex-col items-center text-center px-1.5">' +
+            '<div class="process-step-card flex flex-col items-center text-center px-1">' +
             '<div class="process-icon-circle">' + iconSvg + '</div>' +
-            '<span class="mt-3 text-xs font-extrabold text-cyan-accent tracking-wider tabular-nums">' + escapeHtml(step.nomor) + '</span>' +
-            '<h3 class="mt-0.5 text-sm font-extrabold text-main">' + escapeHtml(step.judul) + '</h3>' +
-            '<p class="mt-1.5 text-[11.5px] text-muted leading-relaxed">' + escapeHtml(step.deskripsi) + '</p>' +
+            '<span class="mt-2 text-[11px] font-extrabold text-cyan-accent tracking-wider tabular-nums">' + escapeHtml(step.nomor) + '</span>' +
+            '<h3 class="mt-0.5 text-[13px] sm:text-sm font-extrabold text-main">' + escapeHtml(step.judul) + '</h3>' +
+            '<p class="mt-1 text-[11px] text-muted leading-snug">' + escapeHtml(step.deskripsi) + '</p>' +
             adminControls +
             '</div>';
         }
@@ -4440,8 +3980,8 @@
           }
         }
 
-        var slaMin = parseInt(STATE.pengaturan.sla_hari_min, 10) || 2;
-        var slaMax = parseInt(STATE.pengaturan.sla_hari_max, 10) || 6;
+        var slaMin = parseInt(STATE.pengaturan.sla_min_hari || STATE.pengaturan.sla_hari_min, 10) || 2;
+        var slaMax = parseInt(STATE.pengaturan.sla_maks_hari || STATE.pengaturan.sla_hari_max, 10) || 6;
         var cappedDays = Math.min(slaMax, Math.max(slaMin, rawDays || slaMin));
 
         setText('summary-preset-label', STATE.activePresetName || t('presetBaseName'));
@@ -4630,51 +4170,6 @@
             '</div>';
         }
         grid.innerHTML = html;
-      }
-
-      // === RENDER: RESUME MODAL LISTS ===
-      function renderResumeLists() {
-        var eduWrap = byId('pf-resume-edu');
-        var expWrap = byId('pf-resume-exp');
-        if (!eduWrap || !expWrap) return;
-
-        var list = (STATE.portfolioData && Array.isArray(STATE.portfolioData.resume))
-          ? STATE.portfolioData.resume
-          : [];
-        var eduItems = [];
-        var expItems = [];
-        for (var i = 0; i < list.length; i++) {
-          if (list[i].tipe === 'Education') eduItems.push(list[i]);
-          else expItems.push(list[i]);
-        }
-
-        function buildCol(arr) {
-          if (arr.length === 0) {
-            return '<div class="bento-subcard p-4 text-xs text-muted">' + escapeHtml(t('pfEmptyResume')) + '</div>';
-          }
-          var out = '';
-          for (var j = 0; j < arr.length; j++) {
-            var r = arr[j];
-            var adm = STATE.adminToken
-              ? '<div class="flex items-center gap-1.5 mt-3 pt-2.5 border-t border-soft">' +
-                '<button type="button" data-pf-edit-resume="' + escapeHtml(r.id) + '" class="btn-admin-chip">' + EDIT_ICON_SM + ' ' + escapeHtml(t('pfBtnEdit')) + '</button>' +
-                '<button type="button" data-pf-del-resume="' + escapeHtml(r.id) + '" class="btn-admin-chip btn-admin-danger">' + TRASH_ICON_SM + ' ' + escapeHtml(t('pfBtnDelete')) + '</button>' +
-                '</div>'
-              : '';
-            out +=
-              '<article class="bento-subcard p-4">' +
-              '<span class="inline-block px-2.5 py-0.5 rounded-full text-[10.5px] font-extrabold text-cyan-accent" style="background: var(--cyan-soft);">' + escapeHtml(r.periode) + '</span>' +
-              '<h5 class="mt-2 text-sm font-extrabold text-main">' + escapeHtml(r.judul) + '</h5>' +
-              '<p class="text-xs font-bold text-muted mt-0.5">' + escapeHtml(r.instansi || '') + '</p>' +
-              '<p class="text-xs text-soft mt-1.5 leading-relaxed">' + escapeHtml(r.deskripsi || '') + '</p>' +
-              adm +
-              '</article>';
-          }
-          return out;
-        }
-
-        eduWrap.innerHTML = buildCol(eduItems);
-        expWrap.innerHTML = buildCol(expItems);
       }
 
       // === RENDER: CONTACT SECTION & HERO QUICK LINKS ===
@@ -4911,11 +4406,9 @@
 
         updateAdminUiVisibility();
         if (STATE.portfolioLoaded) {
-          renderAboutAndExpertise();
           renderWorksGrid();
           renderWorkProcess();
           renderTestimonialsCarousel();
-          renderResumeLists();
         }
       }
 
@@ -5062,9 +4555,6 @@
           setInputVal('ep-badge-kode', p.badge_kode || '');
           setInputVal('ep-bio', p.bio_singkat || '');
           setImageFieldValue('ep-foto', p.foto_profil_url || '');
-          setInputVal('ep-about-judul', p.about_judul || '');
-          setInputVal('ep-about-desc', p.about_deskripsi || '');
-          setInputVal('ep-lokasi', p.lokasi || '');
           setInputVal('ep-ketersediaan', p.ketersediaan || '');
           setInputVal('ep-s1-a', p.stat1_angka || '');
           setInputVal('ep-s1-l', p.stat1_label || '');
@@ -5074,12 +4564,6 @@
           setInputVal('ep-s3-l', p.stat3_label || '');
           setInputVal('ep-s4-a', p.stat4_angka || '');
           setInputVal('ep-s4-l', p.stat4_label || '');
-          setInputVal('ep-l1-j', p.layanan1_judul || '');
-          setInputVal('ep-l1-d', p.layanan1_desc || '');
-          setInputVal('ep-l2-j', p.layanan2_judul || '');
-          setInputVal('ep-l2-d', p.layanan2_desc || '');
-          setInputVal('ep-l3-j', p.layanan3_judul || '');
-          setInputVal('ep-l3-d', p.layanan3_desc || '');
           setInputVal('ep-kontak-intro', p.kontak_intro || '');
           setInputVal('ep-kontak-email', p.kontak_email || '');
           setInputVal('ep-kontak-telp', p.kontak_telepon || '');
@@ -5101,9 +4585,6 @@
           badge_kode: getInputVal('ep-badge-kode'),
           bio_singkat: getInputVal('ep-bio'),
           foto_profil_url: getImageFieldValue('ep-foto'),
-          about_judul: getInputVal('ep-about-judul'),
-          about_deskripsi: getInputVal('ep-about-desc'),
-          lokasi: getInputVal('ep-lokasi'),
           ketersediaan: getInputVal('ep-ketersediaan'),
           stat1_angka: getInputVal('ep-s1-a'),
           stat1_label: getInputVal('ep-s1-l'),
@@ -5113,12 +4594,6 @@
           stat3_label: getInputVal('ep-s3-l'),
           stat4_angka: getInputVal('ep-s4-a'),
           stat4_label: getInputVal('ep-s4-l'),
-          layanan1_judul: getInputVal('ep-l1-j'),
-          layanan1_desc: getInputVal('ep-l1-d'),
-          layanan2_judul: getInputVal('ep-l2-j'),
-          layanan2_desc: getInputVal('ep-l2-d'),
-          layanan3_judul: getInputVal('ep-l3-j'),
-          layanan3_desc: getInputVal('ep-l3-d'),
           kontak_intro: getInputVal('ep-kontak-intro'),
           kontak_email: getInputVal('ep-kontak-email'),
           kontak_telepon: getInputVal('ep-kontak-telp'),
@@ -5144,88 +4619,7 @@
           .savePortfolioProfile(STATE.adminToken, payload);
       }
 
-      // === ADMIN CRUD: 2. RESUME ===
-      function openEditResumeModal(id) {
-        if (!id) {
-          setText('modal-resume-heading', t('pfModalAddResume'));
-          setInputVal('er-id', '');
-          setInputVal('er-tipe', 'Experience');
-          setInputVal('er-periode', '');
-          setInputVal('er-judul', '');
-          setInputVal('er-instansi', '');
-          setInputVal('er-urutan', '1');
-          setInputVal('er-desc', '');
-          openModal('modal-edit-resume');
-          return;
-        }
-        fetchAdminMasterAndRun(function (master) {
-          var list = master.resume || [];
-          var found = null;
-          for (var i = 0; i < list.length; i++) {
-            if (list[i].id === id) { found = list[i]; break; }
-          }
-          if (!found) return;
-          setText('modal-resume-heading', t('pfModalEditResume'));
-          setInputVal('er-id', found.id);
-          setInputVal('er-tipe', found.tipe || 'Experience');
-          setInputVal('er-periode', found.periode || '');
-          setInputVal('er-judul', found.judul || '');
-          setInputVal('er-instansi', found.instansi || '');
-          setInputVal('er-urutan', found.urutan || 1);
-          setInputVal('er-desc', found.deskripsi || '');
-          openModal('modal-edit-resume');
-        });
-      }
-
-      function handleSaveResumeSubmit(e) {
-        e.preventDefault();
-        var btn = byId('btn-save-resume');
-        if (btn) { btn.disabled = true; btn.textContent = t('pfSaving'); }
-        var payload = {
-          id: getInputVal('er-id'),
-          tipe: getInputVal('er-tipe'),
-          periode: getInputVal('er-periode'),
-          judul: getInputVal('er-judul'),
-          instansi: getInputVal('er-instansi'),
-          urutan: parseInt(getInputVal('er-urutan'), 10) || 1,
-          deskripsi: getInputVal('er-desc')
-        };
-        window.google.script.run
-          .withSuccessHandler(function (res) {
-            if (btn) { btn.disabled = false; btn.textContent = t('pfBtnSave'); }
-            if (!res || !res.ok) {
-              if (res && res.unauthorized) { handleUnauthorizedAdmin(res.message); return; }
-              showToast((res && res.message) ? res.message : t('errGeneric'), 'error');
-              return;
-            }
-            closeModal('modal-edit-resume');
-            afterAdminMutationSuccess(res.message);
-          })
-          .withFailureHandler(function (err) {
-            if (btn) { btn.disabled = false; btn.textContent = t('pfBtnSave'); }
-            showToast((err && err.message) ? err.message : t('errConnLost'), 'error');
-          })
-          .savePortfolioResumeItem(STATE.adminToken, payload);
-      }
-
-      function handleDeleteResume(id) {
-        if (!window.confirm(t('pfConfirmDelete'))) return;
-        window.google.script.run
-          .withSuccessHandler(function (res) {
-            if (!res || !res.ok) {
-              if (res && res.unauthorized) { handleUnauthorizedAdmin(res.message); return; }
-              showToast((res && res.message) ? res.message : t('errGeneric'), 'error');
-              return;
-            }
-            afterAdminMutationSuccess(res.message || t('pfToastDeleted'));
-          })
-          .withFailureHandler(function (err) {
-            showToast((err && err.message) ? err.message : t('errConnLost'), 'error');
-          })
-          .deletePortfolioResumeItem(STATE.adminToken, id);
-      }
-
-      // === ADMIN CRUD: 3. SELECTED WORK ===
+      // === ADMIN CRUD: 2. SELECTED WORK ===
       function openEditWorkModal(id) {
         setText('ew-gambar-status', '');
         setText('ew-video-status', '');
@@ -5396,79 +4790,7 @@
           .deletePortfolioTestimonialItem(STATE.adminToken, id);
       }
 
-      // === ADMIN CRUD: 5. SKILL (MY EXPERTISE) ===
-      function openEditSkillModal(id) {
-        if (!id) {
-          setText('modal-skill-heading', t('pfModalAddSkill'));
-          setInputVal('es-id', '');
-          setInputVal('es-nama', '');
-          setInputVal('es-persen', '90');
-          setInputVal('es-urutan', '1');
-          openModal('modal-edit-skill');
-          return;
-        }
-        fetchAdminMasterAndRun(function (master) {
-          var list = master.skills || [];
-          var found = null;
-          for (var i = 0; i < list.length; i++) {
-            if (list[i].id === id) { found = list[i]; break; }
-          }
-          if (!found) return;
-          setText('modal-skill-heading', t('pfModalEditSkill'));
-          setInputVal('es-id', found.id);
-          setInputVal('es-nama', found.nama || '');
-          setInputVal('es-persen', String(found.persentase || 90));
-          setInputVal('es-urutan', found.urutan || 1);
-          openModal('modal-edit-skill');
-        });
-      }
-
-      function handleSaveSkillSubmit(e) {
-        e.preventDefault();
-        var btn = byId('btn-save-skill');
-        if (btn) { btn.disabled = true; btn.textContent = t('pfSaving'); }
-        var payload = {
-          id: getInputVal('es-id'),
-          nama: getInputVal('es-nama'),
-          persentase: parseInt(getInputVal('es-persen'), 10) || 85,
-          urutan: parseInt(getInputVal('es-urutan'), 10) || 1
-        };
-        window.google.script.run
-          .withSuccessHandler(function (res) {
-            if (btn) { btn.disabled = false; btn.textContent = t('pfBtnSave'); }
-            if (!res || !res.ok) {
-              if (res && res.unauthorized) { handleUnauthorizedAdmin(res.message); return; }
-              showToast((res && res.message) ? res.message : t('errGeneric'), 'error');
-              return;
-            }
-            closeModal('modal-edit-skill');
-            afterAdminMutationSuccess(res.message);
-          })
-          .withFailureHandler(function (err) {
-            if (btn) { btn.disabled = false; btn.textContent = t('pfBtnSave'); }
-            showToast((err && err.message) ? err.message : t('errConnLost'), 'error');
-          })
-          .savePortfolioSkillItem(STATE.adminToken, payload);
-      }
-
-      function handleDeleteSkill(id) {
-        if (!window.confirm(t('pfConfirmDelete'))) return;
-        window.google.script.run
-          .withSuccessHandler(function (res) {
-            if (!res || !res.ok) {
-              if (res && res.unauthorized) { handleUnauthorizedAdmin(res.message); return; }
-              showToast((res && res.message) ? res.message : t('errGeneric'), 'error');
-              return;
-            }
-            afterAdminMutationSuccess(res.message || t('pfToastDeleted'));
-          })
-          .withFailureHandler(function (err) {
-            showToast((err && err.message) ? err.message : t('errConnLost'), 'error');
-          })
-          .deletePortfolioSkillItem(STATE.adminToken, id);
-      }
-
-      // === ADMIN CRUD: 6. WORK PROCESS STEP (01-06) ===
+      // === ADMIN CRUD: 4. WORK PROCESS STEP (01-06) ===
       function openEditProcessModal(id) {
         if (!id) {
           setText('modal-process-heading', t('pfModalAddProcess'));
@@ -5828,7 +5150,7 @@
       }
 
       function setupScrollSpy() {
-        var sections = ['beranda', 'tentang', 'karya', 'studi-kasus', 'proses', 'cek-harga', 'testimoni', 'kontak'];
+        var sections = ['beranda', 'karya', 'studi-kasus', 'proses', 'cek-harga', 'testimoni', 'kontak'];
         window.addEventListener('scroll', function () {
           var pos = window.scrollY + 180;
           var active = 'beranda';
@@ -5925,33 +5247,18 @@
           });
         }
 
-        // Resume Modal Openers
-        var openResBtn = byId('btn-open-resume-modal');
-        var heroResBtn = byId('btn-hero-open-resume');
-        if (openResBtn) openResBtn.addEventListener('click', function () { openModal('modal-resume-view'); });
-        if (heroResBtn) heroResBtn.addEventListener('click', function () { openModal('modal-resume-view'); });
-
         // Admin Add Buttons
-        var btnAddRes = byId('btn-pf-add-resume');
-        if (btnAddRes) btnAddRes.addEventListener('click', function () { openEditResumeModal(''); });
         var btnAddWork = byId('btn-pf-add-work');
         if (btnAddWork) btnAddWork.addEventListener('click', function () { openEditWorkModal(''); });
         var btnAddTesti = byId('btn-pf-add-testi');
         if (btnAddTesti) btnAddTesti.addEventListener('click', function () { openEditTestiModal(''); });
-        var btnAddSkill = byId('btn-pf-add-skill');
-        if (btnAddSkill) btnAddSkill.addEventListener('click', function () { openEditSkillModal(''); });
         var btnAddProc = byId('btn-pf-add-process');
         if (btnAddProc) btnAddProc.addEventListener('click', function () { openEditProcessModal(''); });
 
-        // Delegated Actions across Main + Resume Modal
+        // Delegated Actions across Page Modals
         document.addEventListener('click', function (e) {
           var editProf = e.target.closest('[data-pf-edit="profile"]');
           if (editProf) { openEditProfileModal(); return; }
-
-          var editRes = e.target.closest('[data-pf-edit-resume]');
-          if (editRes) { openEditResumeModal(editRes.getAttribute('data-pf-edit-resume')); return; }
-          var delRes = e.target.closest('[data-pf-del-resume]');
-          if (delRes) { handleDeleteResume(delRes.getAttribute('data-pf-del-resume')); return; }
 
           var editWork = e.target.closest('[data-pf-edit-work]');
           if (editWork) { e.stopPropagation(); openEditWorkModal(editWork.getAttribute('data-pf-edit-work')); return; }
@@ -5964,11 +5271,6 @@
           if (editTesti) { openEditTestiModal(editTesti.getAttribute('data-pf-edit-testi')); return; }
           var delTesti = e.target.closest('[data-pf-del-testi]');
           if (delTesti) { handleDeleteTesti(delTesti.getAttribute('data-pf-del-testi')); return; }
-
-          var editSkill = e.target.closest('[data-pf-edit-skill]');
-          if (editSkill) { openEditSkillModal(editSkill.getAttribute('data-pf-edit-skill')); return; }
-          var delSkill = e.target.closest('[data-pf-del-skill]');
-          if (delSkill) { handleDeleteSkill(delSkill.getAttribute('data-pf-del-skill')); return; }
 
           var editProc = e.target.closest('[data-pf-edit-process]');
           if (editProc) { openEditProcessModal(editProc.getAttribute('data-pf-edit-process')); return; }
@@ -6102,14 +5404,10 @@
         if (fLogin) fLogin.addEventListener('submit', handleAdminLoginSubmit);
         var fProf = byId('form-edit-profile');
         if (fProf) fProf.addEventListener('submit', handleSaveProfileSubmit);
-        var fRes = byId('form-edit-resume');
-        if (fRes) fRes.addEventListener('submit', handleSaveResumeSubmit);
         var fWork = byId('form-edit-work');
         if (fWork) fWork.addEventListener('submit', handleSaveWorkSubmit);
         var fTesti = byId('form-edit-testi');
         if (fTesti) fTesti.addEventListener('submit', handleSaveTestiSubmit);
-        var fSkill = byId('form-edit-skill');
-        if (fSkill) fSkill.addEventListener('submit', handleSaveSkillSubmit);
         var fProc = byId('form-edit-process');
         if (fProc) fProc.addEventListener('submit', handleSaveProcessSubmit);
 

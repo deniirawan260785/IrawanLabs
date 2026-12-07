@@ -5,7 +5,7 @@
  * Cara Penggunaan:
  * 1. Tempelkan Code.gs, setup.gs, dan Index.html pada proyek Google Apps Script
  *    yang terikat (bound) dengan Google Sheets Anda.
- * 2. Pilih fungsi `setupDatabase` di toolbar editor Apps Script lalu klik Run.
+ * 2. Pilih fungsi setupDatabase di toolbar editor Apps Script lalu klik Run.
  * 3. Script ini bersifat IDEMPOTEN & NON-DESTRUKTIF (Safe Migration):
  *    - Tidak pernah menghapus atau membersihkan tab yang sudah ada.
  *    - Menambahkan header kolom baru di posisi paling kanan tanpa menggeser data lama.
@@ -30,7 +30,7 @@ function onOpen() {
       .addItem('3. Aktifkan Izin Upload Google Drive (Opsional HD)', 'aktifkanIzinGoogleDrive')
       .addSeparator()
       .addItem('4. Bersihkan Cache 6 Bahasa', 'clearAppCache')
-      .addItem('5. Hapus Tab Usang PaketPreset (Konfirmasi)', 'removeLegacyPaketPresetSheet')
+      .addItem('5. Bersihkan Tab & Data Usang (Konfirmasi)', 'cleanupLegacyDatabaseItems')
       .addToUi();
   } catch (e) {
     // Abaikan jika dijalankan di luar konteks UI Google Sheets
@@ -192,28 +192,37 @@ function setupDatabase() {
 }
 
 /**
- * Menghapus tab usang `PaketPreset` dari Google Sheets dengan konfirmasi eksplisit admin,
- * lalu membersihkan cache 6 bahasa agar sinkron dengan penghapusan fitur Paket Preset.
+ * Menghapus tab usang (PaketPreset, PortfolioResume, PortfolioSkill) serta
+ * baris kunci Tentang/Layanan pada PortfolioProfil dari Google Sheets dengan
+ * konfirmasi eksplisit admin, lalu membersihkan cache 6 bahasa.
  */
-function removeLegacyPaketPresetSheet() {
+function cleanupLegacyDatabaseItems() {
   var ss = SpreadsheetApp.getActiveSpreadsheet();
   if (!ss) {
     throw new Error('Spreadsheet aktif tidak ditemukan.');
   }
-  var sheet = ss.getSheetByName('PaketPreset');
-  if (!sheet) {
-    try {
-      SpreadsheetApp.getUi().alert('Tab "PaketPreset" sudah tidak ada di spreadsheet ini.');
-    } catch (e) {}
-    if (typeof clearAppCache === 'function') clearAppCache();
-    return { ok: true, removed: false, message: 'Tab PaketPreset sudah tidak ada.' };
-  }
+
+  var obsoleteSheets = ['PaketPreset', 'PortfolioResume', 'PortfolioSkill'];
+  var obsoleteProfilKeys = {
+    about_judul: true,
+    about_deskripsi: true,
+    lokasi: true,
+    layanan1_judul: true,
+    layanan1_desc: true,
+    layanan1_ikon: true,
+    layanan2_judul: true,
+    layanan2_desc: true,
+    layanan2_ikon: true,
+    layanan3_judul: true,
+    layanan3_desc: true,
+    layanan3_ikon: true
+  };
 
   try {
     var ui = SpreadsheetApp.getUi();
     var confirm = ui.alert(
-      'Konfirmasi Hapus Tab PaketPreset',
-      'Tab "PaketPreset" sudah tidak digunakan lagi. Hapus tab dan seluruh datanya dari Google Sheets sekarang?',
+      'Konfirmasi Bersihkan Data Usang',
+      'Hapus tab usang (PaketPreset, PortfolioResume, PortfolioSkill jika ada) serta baris About/Layanan di PortfolioProfil dari Google Sheets sekarang?',
       ui.ButtonSet.YES_NO
     );
     if (confirm !== ui.Button.YES) {
@@ -223,15 +232,43 @@ function removeLegacyPaketPresetSheet() {
     // Jika dipanggil langsung dari Apps Script editor tanpa UI prompt
   }
 
-  ss.deleteSheet(sheet);
+  var removedTabs = [];
+  for (var i = 0; i < obsoleteSheets.length; i++) {
+    var s = ss.getSheetByName(obsoleteSheets[i]);
+    if (s && ss.getSheets().length > 1) {
+      ss.deleteSheet(s);
+      removedTabs.push(obsoleteSheets[i]);
+    }
+  }
+
+  var removedKeys = 0;
+  var profilSheet = ss.getSheetByName('PortfolioProfil');
+  if (profilSheet && profilSheet.getLastRow() > 1) {
+    var lastRow = profilSheet.getLastRow();
+    var keyVals = profilSheet.getRange(2, 1, lastRow - 1, 1).getValues();
+    for (var r = keyVals.length - 1; r >= 0; r--) {
+      var k = String(keyVals[r][0] || '').trim();
+      if (obsoleteProfilKeys[k]) {
+        profilSheet.deleteRow(r + 2);
+        removedKeys++;
+      }
+    }
+  }
+
   if (typeof clearAppCache === 'function') {
     clearAppCache();
   }
-  return { ok: true, removed: true, message: 'Tab PaketPreset dihapus dan cache dibersihkan.' };
+
+  var msg = 'Selesai! Tab dihapus: ' + (removedTabs.length ? removedTabs.join(', ') : '-') +
+    ' | Baris PortfolioProfil dihapus: ' + removedKeys + ' | Cache 6 bahasa dibersihkan.';
+  try {
+    SpreadsheetApp.getUi().alert(msg);
+  } catch (e) {}
+  return { ok: true, removedTabs: removedTabs, removedKeys: removedKeys, message: msg };
 }
 
 /**
- * Definisi skema 10 tab Google Sheets (4 Layanan + 6 Portfolio, tanpa underscore pada nama tab)
+ * Definisi skema 8 tab Google Sheets (4 Layanan + 4 Portfolio, tanpa underscore pada nama tab)
  * beserta data contoh awal yang realistis.
  */
 function getDatabaseSchemas_() {
@@ -437,12 +474,10 @@ function getDatabaseSchemas_() {
       currencyColumns: [],
       seedRows: [
         ['sapaan', 'HALO!', 'Teks sapaan pembuka di atas nama pada Hero Portfolio.'],
-        ['nama_lengkap', 'Deni Irawan', 'Nama lengkap yang tampil menonjol pada Hero dan About Me.'],
-        ['jabatan', 'PENGEMBANG APLIKASI WEB OPERASIONAL & ARSITEK SISTEM', 'Peran profesional di pita kuning di bawah nama.'],
+        ['nama_lengkap', 'Deni Irawan', 'Nama lengkap yang tampil menonjol pada Hero.'],
+        ['jabatan', 'PENGEMBANG APLIKASI WEB OPERASIONAL & ARSITEK SISTEM', 'Peran profesional di badge atas Hero.'],
         ['bio_singkat', 'Membantu pemilik bisnis dan tim operasional beralih dari spreadsheet manual yang rentan salah ke aplikasi web kustom yang cepat, aman, dan 100% sesuai SOP internal.', 'Paragraf singkat pada Hero Portfolio.'],
         ['foto_profil_url', '', 'URL foto profil atau hasil upload Google Drive (kosong = tampilkan monogram resmi).'],
-        ['about_judul', 'Saya Deni Irawan, Pendiri Irawan Labs & Pengembang Sistem Operasional', 'Kalimat pembuka di bagian About Me.'],
-        ['about_deskripsi', 'Berfokus merancang aplikasi internal berbasis web untuk logistik, gudang, kasir UMKM, absensi lapangan, hingga manajemen properti tanpa membebani klien dengan biaya langganan bulanan per pengguna.', 'Penjelasan mendalam pada bagian About Me.'],
         ['stat1_angka', '5+', 'Angka pencapaian statistik 1.'],
         ['stat1_label', 'TAHUN PENGALAMAN', 'Label statistik 1.'],
         ['stat2_angka', '60+', 'Angka pencapaian statistik 2.'],
@@ -451,93 +486,13 @@ function getDatabaseSchemas_() {
         ['stat3_label', 'KLIEN PUAS', 'Label statistik 3.'],
         ['stat4_angka', '99%', 'Angka pencapaian statistik 4.'],
         ['stat4_label', 'TEPAT WAKTU SLA', 'Label statistik 4.'],
-        ['layanan1_judul', 'APLIKASI WEB OPERASIONAL', 'Judul layanan What I Do #1.'],
-        ['layanan1_desc', 'Membangun aplikasi input seluler, persetujuan berjenjang, dan kontrol inventori yang disesuaikan 100% dengan SOP tim Anda.', 'Deskripsi layanan #1.'],
-        ['layanan1_ikon', 'webapp', 'Kunci ikon SVG layanan #1 (webapp, dashboard, automation).'],
-        ['layanan2_judul', 'DASHBOARD & OTOMASI LAPORAN', 'Judul layanan What I Do #2.'],
-        ['layanan2_desc', 'Menyajikan metrik operasional real-time dan generator dokumen PDF surat jalan, nota, maupun faktur dalam satu klik.', 'Deskripsi layanan #2.'],
-        ['layanan2_ikon', 'dashboard', 'Kunci ikon SVG layanan #2.'],
-        ['layanan3_judul', 'INTEGRASI & MIGRASI DATA', 'Judul layanan What I Do #3.'],
-        ['layanan3_desc', 'Mengubah arsip spreadsheet manual menjadi database terstruktur Google Sheets lengkap dengan notifikasi otomatis WhatsApp.', 'Deskripsi layanan #3.'],
-        ['layanan3_ikon', 'automation', 'Kunci ikon SVG layanan #3.'],
         ['kontak_intro', 'Tertarik mendiskusikan sistem operasional untuk bisnis Anda? Hubungi saya langsung melalui saluran di bawah ini.', 'Teks pembuka bagian Contact.'],
         ['kontak_email', 'irawanlabs@example.com', 'Alamat email kontak profesional.'],
         ['kontak_telepon', '+62 812-3456-7890', 'Nomor telepon atau WhatsApp kontak.'],
         ['kontak_website', 'irawanlabs.id', 'Tautan website atau profil bisnis.'],
         ['kontak_penutup', 'TERIMA KASIH TELAH BERKUNJUNG!', 'Kalimat penutup bagian Contact.'],
-        ['lokasi', 'Indonesia • Remote Global', 'Lokasi domisili atau jangkauan layanan pada About Me & Contact.'],
-        ['ketersediaan', 'Terbuka untuk Proyek Baru', 'Status ketersediaan proyek pada About Me & Contact.'],
+        ['ketersediaan', 'Terbuka untuk Proyek Baru', 'Status ketersediaan proyek pada Contact.'],
         ['badge_kode', 'Clean Code • Scalable Solutions • 100% Sesuai SOP', 'Lencana keunggulan di bawah foto profil Hero.']
-      ]
-    },
-    {
-      name: 'PortfolioResume',
-      headers: [
-        'id',
-        'tipe',
-        'periode',
-        'judul',
-        'instansi',
-        'deskripsi',
-        'urutan'
-      ],
-      columnWidths: [145, 115, 130, 230, 210, 340, 80],
-      currencyColumns: [],
-      seedRows: [
-        [
-          'RES-202612-001',
-          'Education',
-          '2017 - 2021',
-          'Sistem Informasi & Rekayasa Perangkat Lunak',
-          'Universitas Teknologi Indonesia',
-          'Mendalami arsitektur basis data, analisis proses bisnis, serta pengembangan aplikasi web responsif.',
-          1
-        ],
-        [
-          'RES-202612-002',
-          'Education',
-          '2022',
-          'Sertifikasi Google Workspace & Apps Script Automation',
-          'Cloud Productivity Academy',
-          'Spesialisasi otomatisasi alur kerja bisnis menggunakan Google Apps Script, Sheets API, dan webhook integrasi.',
-          2
-        ],
-        [
-          'RES-202612-003',
-          'Education',
-          '2023',
-          'Desain Antarmuka Mobile-First & UX Operasional',
-          'Product Design Studio',
-          'Perancangan antarmuka ramah sentuhan untuk pekerja lapangan dengan fokus kecepatan input dan minim kesalahan.',
-          3
-        ],
-        [
-          'RES-202612-004',
-          'Experience',
-          '2023 - Sekarang',
-          'Pendiri & Arsitek Sistem Utama',
-          'Irawan Labs',
-          'Memimpin pengembangan puluhan aplikasi web operasional kustom untuk logistik, gudang, ritel UMKM, dan properti.',
-          1
-        ],
-        [
-          'RES-202612-005',
-          'Experience',
-          '2021 - 2023',
-          'Spesialis Otomasi Operasional & Data',
-          'Mitra Logistik Nusantara',
-          'Merancang sistem rekap surat jalan digital dan dashboard persediaan yang memangkas waktu administrasi hingga 85%.',
-          2
-        ],
-        [
-          'RES-202612-006',
-          'Experience',
-          '2020 - 2021',
-          'Pengembang Web Frontend & Integrasi',
-          'Solusi Digital Bisnis',
-          'Membangun portal pelaporan internal dan sistem absensi tim lapangan berbasis peramban seluler.',
-          3
-        ]
       ]
     },
     {
@@ -652,25 +607,6 @@ function getDatabaseSchemas_() {
           '',
           4
         ]
-      ]
-    },
-    {
-      name: 'PortfolioSkill',
-      headers: [
-        'id',
-        'nama_skill',
-        'persentase',
-        'urutan'
-      ],
-      columnWidths: [145, 290, 110, 80],
-      currencyColumns: [],
-      seedRows: [
-        ['SKL-202612-001', 'Google Apps Script & Web Apps', 96, 1],
-        ['SKL-202612-002', 'HTML5 / CSS3 / Tailwind / Modern UI', 94, 2],
-        ['SKL-202612-003', 'Google Sheets Relational DB & Automation', 95, 3],
-        ['SKL-202612-004', 'JavaScript (ES5/ES6) & REST / Webhook API', 92, 4],
-        ['SKL-202612-005', 'Executive Dashboard & PDF Document Engine', 93, 5],
-        ['SKL-202612-006', 'Role Access Control, Audit Log & NDA Security', 90, 6]
       ]
     },
     {

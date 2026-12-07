@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * IRAWAN LABS — BACKEND CONTROLLER GOOGLE APPS SCRIPT (Code.gs) v2.3.0
+ * IRAWAN LABS — BACKEND CONTROLLER GOOGLE APPS SCRIPT (Code.gs) v2.5.0
  * ============================================================================
  * Arsitektur:
  * - Index-Based Column Mapping (kebal terhadap perubahan teks label header).
@@ -8,8 +8,8 @@
  * - Server-Side CacheService terpisah per bahasa (durasi 6 jam / 21.600 detik).
  * - Backend Search, Filter & Pagination (queryStudiKasus & queryPortfolioKarya).
  * - Auto-Log Prospek dengan Sequential Unique ID (EST-YYYYMM-XXX) + LockService.
- * - Admin Portfolio CRUD (Profil, Resume, Karya, Testimoni, Skill, Proses) + Hybrid Upload.
- * - CORS-Friendly JSON API (doPost) dengan Strict Allowlist 22 aksi untuk Vercel frontend.
+ * - Admin Portfolio CRUD (Profil, Karya, Testimoni, Proses) + Hybrid Upload.
+ * - CORS-Friendly JSON API (doPost) dengan Strict Allowlist 18 aksi untuk Vercel frontend.
  */
 
 var SHEET_NAMES = {
@@ -18,10 +18,8 @@ var SHEET_NAMES = {
   SETTING: 'Pengaturan',
   LEAD: 'RiwayatEstimasi',
   P_PROFIL: 'PortfolioProfil',
-  P_RESUME: 'PortfolioResume',
   P_KARYA: 'PortfolioKarya',
   P_TESTI: 'PortfolioTestimoni',
-  P_SKILL: 'PortfolioSkill',
   P_PROSES: 'PortfolioProses'
 };
 
@@ -70,16 +68,6 @@ var COL_P_PROFIL = {
   KETERANGAN: 2        // Kolom C
 };
 
-var COL_P_RESUME = {
-  ID: 0,               // Kolom A
-  TIPE: 1,             // Kolom B (Education / Experience)
-  PERIODE: 2,          // Kolom C
-  JUDUL: 3,            // Kolom D
-  INSTANSI: 4,         // Kolom E
-  DESKRIPSI: 5,        // Kolom F
-  URUTAN: 6            // Kolom G
-};
-
 var COL_P_KARYA = {
   ID: 0,               // Kolom A
   JUDUL: 1,            // Kolom B
@@ -100,13 +88,6 @@ var COL_P_TESTI = {
   RATING: 4,           // Kolom E
   FOTO_URL: 5,         // Kolom F
   URUTAN: 6            // Kolom G
-};
-
-var COL_P_SKILL = {
-  ID: 0,               // Kolom A
-  NAMA: 1,             // Kolom B
-  PERSENTASE: 2,       // Kolom C (1-100)
-  URUTAN: 3            // Kolom D
 };
 
 var COL_P_PROSES = {
@@ -142,7 +123,7 @@ var PORTFOLIO_MEDIA_FOLDER_NAME = 'IrawanLabsPortfolioMedia';
 function doGet(e) {
   if (e && e.parameter && String(e.parameter.ping || '') === '1') {
     return ContentService
-      .createTextOutput(JSON.stringify({ ok: true, service: 'Irawan Labs API', version: '2.3.0' }))
+      .createTextOutput(JSON.stringify({ ok: true, service: 'Irawan Labs API', version: '2.5.0' }))
       .setMimeType(ContentService.MimeType.JSON);
   }
   var template = HtmlService.createTemplateFromFile('Index');
@@ -177,14 +158,10 @@ function doPost(e) {
       adminLogout: function (a) { return adminLogout(a[0]); },
       getPortfolioAdminData: function (a) { return getPortfolioAdminData(a[0]); },
       savePortfolioProfile: function (a) { return savePortfolioProfile(a[0], a[1]); },
-      savePortfolioResumeItem: function (a) { return savePortfolioResumeItem(a[0], a[1]); },
-      deletePortfolioResumeItem: function (a) { return deletePortfolioResumeItem(a[0], a[1]); },
       savePortfolioWorkItem: function (a) { return savePortfolioWorkItem(a[0], a[1]); },
       deletePortfolioWorkItem: function (a) { return deletePortfolioWorkItem(a[0], a[1]); },
       savePortfolioTestimonialItem: function (a) { return savePortfolioTestimonialItem(a[0], a[1]); },
       deletePortfolioTestimonialItem: function (a) { return deletePortfolioTestimonialItem(a[0], a[1]); },
-      savePortfolioSkillItem: function (a) { return savePortfolioSkillItem(a[0], a[1]); },
-      deletePortfolioSkillItem: function (a) { return deletePortfolioSkillItem(a[0], a[1]); },
       savePortfolioProcessItem: function (a) { return savePortfolioProcessItem(a[0], a[1]); },
       deletePortfolioProcessItem: function (a) { return deletePortfolioProcessItem(a[0], a[1]); },
       uploadPortfolioImage: function (a) { return uploadPortfolioImage(a[0], a[1]); },
@@ -1206,7 +1183,7 @@ function formatNumberIntl_(num) {
  */
 
 /**
- * API Publik Portfolio: Mengambil data Profil, Resume, Karya (halaman awal), & Testimoni
+ * API Publik Portfolio: Mengambil data Profil, Karya (halaman awal), Testimoni, & Proses
  * dalam 6 bahasa dengan CacheService 6 jam per bahasa.
  */
 function getPortfolioData(forceRefresh, lang) {
@@ -1227,7 +1204,6 @@ function getPortfolioData(forceRefresh, lang) {
       fetchedAt: dataset.fetchedAt,
       needsPortfolioUpgrade: dataset.needsPortfolioUpgrade === true,
       profil: dataset.profil,
-      resume: dataset.resume,
       karya: initialWorks,
       kategoriKarya: dataset.kategoriKarya,
       karyaMeta: {
@@ -1237,7 +1213,6 @@ function getPortfolioData(forceRefresh, lang) {
         hasMore: dataset.karya.length > pageLimit
       },
       testimoni: dataset.testimoni,
-      skills: dataset.skills || [],
       proses: dataset.proses || []
     };
   } catch (err) {
@@ -1404,7 +1379,7 @@ function getPortfolioAdminData(token) {
 }
 
 /**
- * Admin CRUD: Menyimpan perubahan pada PortfolioProfil (Intro, About, Stats, What I Do, Contact).
+ * Admin CRUD: Menyimpan perubahan pada PortfolioProfil (Intro, Stats, & Contact).
  */
 function savePortfolioProfile(token, profileObj) {
   var auth = checkAdminToken_(token, true);
@@ -1427,12 +1402,9 @@ function savePortfolioProfile(token, profileObj) {
 
     var allowedKeys = [
       'sapaan', 'nama_lengkap', 'jabatan', 'bio_singkat', 'foto_profil_url',
-      'about_judul', 'about_deskripsi', 'lokasi', 'ketersediaan', 'badge_kode',
+      'ketersediaan', 'badge_kode',
       'stat1_angka', 'stat1_label', 'stat2_angka', 'stat2_label',
       'stat3_angka', 'stat3_label', 'stat4_angka', 'stat4_label',
-      'layanan1_judul', 'layanan1_desc', 'layanan1_ikon',
-      'layanan2_judul', 'layanan2_desc', 'layanan2_ikon',
-      'layanan3_judul', 'layanan3_desc', 'layanan3_ikon',
       'kontak_intro', 'kontak_email', 'kontak_telepon', 'kontak_website', 'kontak_penutup'
     ];
     var allowedMap = {};
@@ -1482,69 +1454,6 @@ function savePortfolioProfile(token, profileObj) {
   } finally {
     if (locked) lock.releaseLock();
   }
-}
-
-/**
- * Admin CRUD: Tambah / Edit item PortfolioResume (Education / Experience).
- */
-function savePortfolioResumeItem(token, item) {
-  var auth = checkAdminToken_(token, true);
-  if (!auth.ok) return { ok: false, unauthorized: true, message: auth.message };
-
-  var lock = LockService.getScriptLock();
-  var locked = false;
-  try {
-    var payload = item || {};
-    var tipe = String(payload.tipe || 'Experience').trim() === 'Education' ? 'Education' : 'Experience';
-    var periode = sanitizeTextInput_(payload.periode || '', 60);
-    var judul = sanitizeTextInput_(payload.judul || '', 150);
-    var instansi = sanitizeTextInput_(payload.instansi || '', 150);
-    var deskripsi = sanitizeTextInput_(payload.deskripsi || '', 600);
-    var urutan = parseInt(payload.urutan, 10);
-    if (isNaN(urutan) || urutan < 1) urutan = 99;
-
-    if (!judul || !periode) {
-      return { ok: false, message: 'Periode dan judul resume wajib diisi.' };
-    }
-
-    lock.waitLock(15000);
-    locked = true;
-
-    var ss = SpreadsheetApp.getActiveSpreadsheet();
-    var sheet = ss ? ss.getSheetByName(SHEET_NAMES.P_RESUME) : null;
-    if (!sheet) return { ok: false, needsSetup: true, message: 'Tab PortfolioResume belum tersedia.' };
-
-    var id = String(payload.id || '').trim();
-    var existingRow = id ? findRowIndexById_(sheet, COL_P_RESUME.ID, id) : -1;
-
-    if (existingRow === -1) {
-      var tz = Session.getScriptTimeZone() || 'Asia/Jakarta';
-      id = generateNextSequentialId_(sheet, COL_P_RESUME.ID, 'RES', new Date(), tz);
-      existingRow = sheet.getLastRow() + 1;
-    }
-
-    var rowValues = [
-      id,
-      tipe,
-      guardSpreadsheetFormula_(periode),
-      guardSpreadsheetFormula_(judul),
-      guardSpreadsheetFormula_(instansi),
-      guardSpreadsheetFormula_(deskripsi),
-      urutan
-    ];
-    sheet.getRange(existingRow, 1, 1, rowValues.length).setValues([rowValues]);
-
-    clearPortfolioCache_();
-    return { ok: true, id: id, message: 'Item resume berhasil disimpan.' };
-  } catch (err) {
-    return { ok: false, message: 'Gagal menyimpan resume: ' + err.message };
-  } finally {
-    if (locked) lock.releaseLock();
-  }
-}
-
-function deletePortfolioResumeItem(token, id) {
-  return deleteRowByIdProtected_(token, SHEET_NAMES.P_RESUME, COL_P_RESUME.ID, id, 'Item resume berhasil dihapus.');
 }
 
 /**
@@ -1685,71 +1594,6 @@ function deletePortfolioTestimonialItem(token, id) {
 }
 
 /**
- * Admin CRUD: Tambah / Edit item PortfolioSkill (My Expertise progress bar %).
- */
-function savePortfolioSkillItem(token, item) {
-  var auth = checkAdminToken_(token, true);
-  if (!auth.ok) return { ok: false, unauthorized: true, message: auth.message };
-
-  var lock = LockService.getScriptLock();
-  var locked = false;
-  try {
-    var payload = item || {};
-    var nama = sanitizeTextInput_(payload.nama || '', 120);
-    var persentase = parseInt(payload.persentase, 10);
-    if (isNaN(persentase) || persentase < 1) persentase = 80;
-    if (persentase > 100) persentase = 100;
-    var urutan = parseInt(payload.urutan, 10);
-    if (isNaN(urutan) || urutan < 1) urutan = 99;
-
-    if (!nama) {
-      return { ok: false, message: 'Nama keahlian wajib diisi.' };
-    }
-
-    lock.waitLock(15000);
-    locked = true;
-
-    var ss = SpreadsheetApp.getActiveSpreadsheet();
-    var sheet = ss ? ss.getSheetByName(SHEET_NAMES.P_SKILL) : null;
-    if (!sheet) {
-      return {
-        ok: false,
-        needsSetup: true,
-        message: 'Tab PortfolioSkill belum tersedia. Jalankan menu Google Sheets "Irawan Labs Admin > 1. Inisialisasi / Migrasi Aman Database".'
-      };
-    }
-
-    var id = String(payload.id || '').trim();
-    var existingRow = id ? findRowIndexById_(sheet, COL_P_SKILL.ID, id) : -1;
-
-    if (existingRow === -1) {
-      var tz = Session.getScriptTimeZone() || 'Asia/Jakarta';
-      id = generateNextSequentialId_(sheet, COL_P_SKILL.ID, 'SKL', new Date(), tz);
-      existingRow = sheet.getLastRow() + 1;
-    }
-
-    var rowValues = [
-      id,
-      guardSpreadsheetFormula_(nama),
-      persentase,
-      urutan
-    ];
-    sheet.getRange(existingRow, 1, 1, rowValues.length).setValues([rowValues]);
-
-    clearPortfolioCache_();
-    return { ok: true, id: id, message: 'Keahlian (My Expertise) berhasil disimpan.' };
-  } catch (err) {
-    return { ok: false, message: 'Gagal menyimpan keahlian: ' + err.message };
-  } finally {
-    if (locked) lock.releaseLock();
-  }
-}
-
-function deletePortfolioSkillItem(token, id) {
-  return deleteRowByIdProtected_(token, SHEET_NAMES.P_SKILL, COL_P_SKILL.ID, id, 'Item keahlian berhasil dihapus.');
-}
-
-/**
  * Admin CRUD: Tambah / Edit item PortfolioProses (My Work Process 01-06).
  */
 function savePortfolioProcessItem(token, item) {
@@ -1823,7 +1667,7 @@ function deletePortfolioProcessItem(token, id) {
 
 /**
  * Admin Upload Gambar Hybrid (Laptop & HP):
- * 1. Utama (HD): Menyimpan file ke folder Google Drive `IrawanLabsPortfolioMedia` -> URL `https://lh3.googleusercontent.com/d/<FILE_ID>`.
+ * 1. Utama (HD): Menyimpan file ke folder Google Drive IrawanLabsPortfolioMedia -> URL https://lh3.googleusercontent.com/d/<FILE_ID>.
  * 2. Fallback Otomatis (Tanpa Izin Drive): Jika izin DriveApp belum diaktifkan, mengembalikan Data URI terkompresi aman (<= 45.000 karakter)
  *    agar upload dari file Laptop/HP tetap 100% langsung berhasil tersimpan ke Google Sheets.
  */
@@ -1907,7 +1751,7 @@ function uploadPortfolioImage(token, payload) {
 
 /**
  * Admin Upload Video Demo Karya (Laptop & HP -> Google Drive):
- * Menyimpan file video (.mp4 / .webm / .mov, maks. 15 MB) ke folder Google Drive `IrawanLabsPortfolioMedia`
+ * Menyimpan file video (.mp4 / .webm / .mov, maks. 15 MB) ke folder Google Drive IrawanLabsPortfolioMedia
  * dengan akses baca publik dan mengembalikan URL Drive agar siap disisipkan ke PortfolioKarya.
  */
 function uploadPortfolioVideo(token, payload) {
@@ -2183,13 +2027,11 @@ function readBasePortfolioFromSheets_() {
   }
 
   var profilSheet = ss.getSheetByName(SHEET_NAMES.P_PROFIL);
-  var resumeSheet = ss.getSheetByName(SHEET_NAMES.P_RESUME);
   var karyaSheet = ss.getSheetByName(SHEET_NAMES.P_KARYA);
   var testiSheet = ss.getSheetByName(SHEET_NAMES.P_TESTI);
 
   var missing = [];
   if (!profilSheet) missing.push(SHEET_NAMES.P_PROFIL);
-  if (!resumeSheet) missing.push(SHEET_NAMES.P_RESUME);
   if (!karyaSheet) missing.push(SHEET_NAMES.P_KARYA);
   if (!testiSheet) missing.push(SHEET_NAMES.P_TESTI);
 
@@ -2202,14 +2044,11 @@ function readBasePortfolioFromSheets_() {
   }
 
   var profilMap = readSettingRows_(profilSheet);
-  var resumeList = readPortfolioResumeRows_(resumeSheet);
   var karyaRes = readPortfolioKaryaRows_(karyaSheet);
   var testiList = readPortfolioTestimoniRows_(testiSheet);
-  var skillSheet = ss.getSheetByName(SHEET_NAMES.P_SKILL);
   var prosesSheet = ss.getSheetByName(SHEET_NAMES.P_PROSES);
-  var skillList = skillSheet ? readPortfolioSkillRows_(skillSheet) : [];
   var prosesList = prosesSheet ? readPortfolioProcessRows_(prosesSheet) : [];
-  var needsPortfolioUpgrade = !skillSheet || !prosesSheet;
+  var needsPortfolioUpgrade = !prosesSheet;
 
   var tz = Session.getScriptTimeZone() || 'Asia/Jakarta';
   return {
@@ -2219,37 +2058,11 @@ function readBasePortfolioFromSheets_() {
     fetchedAt: Utilities.formatDate(new Date(), tz, 'dd MMM yyyy, HH:mm') + ' WIB',
     needsPortfolioUpgrade: needsPortfolioUpgrade,
     profil: profilMap,
-    resume: resumeList,
     karya: karyaRes.items,
     kategoriKarya: karyaRes.categories,
     testimoni: testiList,
-    skills: skillList,
     proses: prosesList
   };
-}
-
-function readPortfolioResumeRows_(sheet) {
-  var lastRow = sheet.getLastRow();
-  if (lastRow <= 1) return [];
-  var vals = sheet.getRange(2, 1, lastRow - 1, Math.max(sheet.getLastColumn(), 7)).getValues();
-  var items = [];
-  for (var i = 0; i < vals.length; i++) {
-    var row = vals[i];
-    var id = String(row[COL_P_RESUME.ID] || '').trim();
-    var judul = String(row[COL_P_RESUME.JUDUL] || '').trim();
-    if (!id || !judul) continue;
-    items.push({
-      id: id,
-      tipe: String(row[COL_P_RESUME.TIPE] || 'Experience').trim() === 'Education' ? 'Education' : 'Experience',
-      periode: String(row[COL_P_RESUME.PERIODE] || '').trim(),
-      judul: judul,
-      instansi: String(row[COL_P_RESUME.INSTANSI] || '').trim(),
-      deskripsi: String(row[COL_P_RESUME.DESKRIPSI] || '').trim(),
-      urutan: parseNumberSafe_(row[COL_P_RESUME.URUTAN]) || 99
-    });
-  }
-  items.sort(function (a, b) { return a.urutan - b.urutan; });
-  return items;
 }
 
 function readPortfolioKaryaRows_(sheet) {
@@ -2315,30 +2128,6 @@ function readPortfolioTestimoniRows_(sheet) {
   return items;
 }
 
-function readPortfolioSkillRows_(sheet) {
-  var lastRow = sheet.getLastRow();
-  if (lastRow <= 1) return [];
-  var vals = sheet.getRange(2, 1, lastRow - 1, Math.max(sheet.getLastColumn(), 4)).getValues();
-  var items = [];
-  for (var i = 0; i < vals.length; i++) {
-    var row = vals[i];
-    var id = String(row[COL_P_SKILL.ID] || '').trim();
-    var nama = String(row[COL_P_SKILL.NAMA] || '').trim();
-    if (!id || !nama) continue;
-    var pct = parseInt(row[COL_P_SKILL.PERSENTASE], 10);
-    if (isNaN(pct) || pct < 1) pct = 80;
-    if (pct > 100) pct = 100;
-    items.push({
-      id: id,
-      nama: nama,
-      persentase: pct,
-      urutan: parseNumberSafe_(row[COL_P_SKILL.URUTAN]) || 99
-    });
-  }
-  items.sort(function (a, b) { return a.urutan - b.urutan; });
-  return items;
-}
-
 function readPortfolioProcessRows_(sheet) {
   var lastRow = sheet.getLastRow();
   if (lastRow <= 1) return [];
@@ -2369,7 +2158,6 @@ function translatePortfolioBatch_(baseDataset, langCode) {
   var cloned = JSON.parse(JSON.stringify(baseDataset));
   cloned.lang = langCode;
   cloned.fromCache = false;
-  cloned.skills = Array.isArray(cloned.skills) ? cloned.skills : [];
   cloned.proses = Array.isArray(cloned.proses) ? cloned.proses : [];
   if (cloned.fetchedAt) {
     cloned.fetchedAt = String(cloned.fetchedAt).replace(/\s+WIB$/, ' GMT+7');
@@ -2387,10 +2175,9 @@ function translatePortfolioBatch_(baseDataset, langCode) {
 
   // 1. Profil keys yang boleh diterjemahkan (JANGAN terjemahkan nama_lengkap, url, email, telepon, website, angka statistik)
   var profilKeys = [
-    'sapaan', 'jabatan', 'bio_singkat', 'about_judul', 'about_deskripsi',
-    'lokasi', 'ketersediaan', 'badge_kode',
+    'sapaan', 'jabatan', 'bio_singkat',
+    'ketersediaan', 'badge_kode',
     'stat1_label', 'stat2_label', 'stat3_label', 'stat4_label',
-    'layanan1_judul', 'layanan1_desc', 'layanan2_judul', 'layanan2_desc', 'layanan3_judul', 'layanan3_desc',
     'kontak_intro', 'kontak_penutup'
   ];
   for (var p = 0; p < profilKeys.length; p++) {
@@ -2401,16 +2188,7 @@ function translatePortfolioBatch_(baseDataset, langCode) {
     })(profilKeys[p]);
   }
 
-  // 2. Resume
-  for (var r = 0; r < cloned.resume.length; r++) {
-    (function (idx) {
-      pushEntry(cloned.resume[idx].judul, function (tr) { cloned.resume[idx].judul = tr; });
-      pushEntry(cloned.resume[idx].instansi, function (tr) { cloned.resume[idx].instansi = tr; });
-      pushEntry(cloned.resume[idx].deskripsi, function (tr) { cloned.resume[idx].deskripsi = tr; });
-    })(r);
-  }
-
-  // 3. Karya + kategori
+  // 2. Karya + kategori
   var catMap = {};
   for (var k = 0; k < cloned.karya.length; k++) {
     (function (idx) {
@@ -2433,14 +2211,7 @@ function translatePortfolioBatch_(baseDataset, langCode) {
     })(t);
   }
 
-  // 5. Skills (My Expertise)
-  for (var sk = 0; sk < cloned.skills.length; sk++) {
-    (function (idx) {
-      pushEntry(cloned.skills[idx].nama, function (tr) { cloned.skills[idx].nama = tr; });
-    })(sk);
-  }
-
-  // 6. Proses Kerja (My Work Process 01-06)
+  // 4. Proses Kerja (My Work Process 01-06)
   for (var pr = 0; pr < cloned.proses.length; pr++) {
     (function (idx) {
       pushEntry(cloned.proses[idx].judul, function (tr) { cloned.proses[idx].judul = tr; });
