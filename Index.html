@@ -1282,37 +1282,37 @@
     <!-- ==================================================================== -->
     <!-- 6. KALKULATOR ESTIMASI INVESTASI INTERAKTIF                          -->
     <!-- ==================================================================== -->
-    <section id="cek-harga" class="section-fit-screen space-y-3">
+    <section id="cek-harga" class="section-fit-screen space-y-2.5">
       <!-- Top Full-Width Estimasi Harga & Control Bar -->
-      <div class="bento-card p-3.5 sm:p-4 space-y-2.5">
-        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-2.5">
+      <div class="bento-card p-3 sm:p-3.5 space-y-2">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-2">
           <!-- Left: Title & Active Config -->
           <div class="flex items-start gap-2.5 min-w-0">
-            <span class="w-9 h-9 rounded-xl flex items-center justify-center shrink-0 text-cyan-accent mt-0.5"
+            <span class="w-8 h-8 rounded-xl flex items-center justify-center shrink-0 text-cyan-accent mt-0.5"
               style="background: var(--cyan-soft); border: 1px solid rgba(34, 211, 238, 0.30);">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><rect x="4" y="2" width="16" height="20" rx="2"></rect><line x1="8" y1="6" x2="16" y2="6"></line><line x1="8" y1="12" x2="16" y2="12"></line><line x1="8" y1="16" x2="12" y2="16"></line></svg>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><rect x="4" y="2" width="16" height="20" rx="2"></rect><line x1="8" y1="6" x2="16" y2="6"></line><line x1="8" y1="12" x2="16" y2="12"></line><line x1="8" y1="16" x2="12" y2="16"></line></svg>
             </span>
             <div class="min-w-0">
               <div class="flex flex-wrap items-center gap-2">
-                <h2 class="text-lg sm:text-xl font-extrabold tracking-tight text-main" data-i18n="calcTitle">
+                <h2 class="text-base sm:text-xl font-extrabold tracking-tight text-main" data-i18n="calcTitle">
                   Estimasi Custom Web Apps
                 </h2>
                 <span id="summary-module-count"
-                  class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold text-cyan-accent"
+                  class="px-2 py-0.5 rounded-full text-[10.5px] font-extrabold text-cyan-accent"
                   style="background: var(--cyan-soft); border: 1px solid rgba(34, 211, 238, 0.30);">
                   0
                 </span>
                 <span id="summary-preset-label" class="text-[11px] font-bold text-muted">-</span>
               </div>
-              <p class="text-[11.5px] text-muted mt-0.5" data-i18n="calcSubtitle">
+              <p class="text-[11px] text-muted mt-0.5" data-i18n="calcSubtitle">
                 Aktifkan sakelar modul sesuai kebutuhan alur kerja tim Anda.
               </p>
             </div>
           </div>
 
           <!-- Right: Estimasi Harga Inline + Tombol Reset -->
-          <div class="flex flex-wrap items-center gap-2 sm:gap-2.5 shrink-0">
-            <div class="bento-subcard px-3 py-1.5 flex flex-wrap items-center gap-x-2.5 gap-y-1">
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <div class="bento-subcard px-3 py-1 flex flex-wrap items-center gap-x-2.5 gap-y-1">
               <div class="flex items-baseline gap-1.5">
                 <span class="text-[11px] font-bold text-muted" data-i18n="startingFrom">Mulai dari</span>
                 <span id="summary-total-price" class="text-xl sm:text-2xl font-extrabold tracking-tight cyan-gradient-text tabular-nums leading-none">Rp0</span>
@@ -1327,33 +1327,28 @@
               </div>
             </div>
 
-            <button id="btn-reset-estimator" type="button" class="btn-glass !min-h-[38px] !py-1.5 !px-3.5 text-xs font-extrabold">
+            <button id="btn-reset-estimator" type="button" class="btn-glass !min-h-[36px] !py-1 !px-3.5 text-xs font-extrabold">
               <svg class="text-cyan-accent" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"></polyline><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path></svg>
               <span data-i18n="btnResetBase">Reset</span>
             </button>
           </div>
         </div>
 
-        <!-- Compact Summary Action Row: Selected Modules + Optional Identity + WhatsApp CTA -->
-        <div class="pt-2.5 border-t border-soft grid grid-cols-1 lg:grid-cols-12 gap-2.5 items-center">
+        <!-- Slim Action Row: Disclaimer + Optional Identity + WhatsApp CTA -->
+        <div class="pt-2 border-t border-soft grid grid-cols-1 lg:grid-cols-12 gap-2 items-center">
           <div class="lg:col-span-5 min-w-0">
-            <ul id="summary-selected-list" class="flex flex-wrap items-center gap-1.5 list-none p-0 m-0">
-              <li class="h-5 cyber-skeleton w-36"></li>
-            </ul>
-            <p id="summary-parallel-note"
-              class="hidden mt-1.5 text-[11px] font-semibold px-2.5 py-1 rounded-lg text-main leading-snug"
-              style="background: var(--cyan-soft); border: 1px solid rgba(34, 211, 238, 0.25);"></p>
+            <p id="summary-disclaimer" class="text-[11px] text-soft leading-snug"></p>
           </div>
 
           <div class="lg:col-span-3">
             <input id="input-client-identity" type="text" maxlength="100"
               aria-label="Nama atau Bidang Usaha" data-i18n-placeholder="identityLabel"
-              placeholder="Contoh: Budi — Gudang Distribusi" class="cyber-input !min-h-[38px] !py-1.5 text-xs">
+              placeholder="Contoh: Budi — Gudang Distribusi" class="cyber-input !min-h-[36px] !py-1 text-xs">
           </div>
 
           <div class="lg:col-span-4">
-            <button id="btn-whatsapp-cta" type="button" disabled class="btn-cyan w-full !min-h-[38px] !py-1.5 text-xs sm:text-sm">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <button id="btn-whatsapp-cta" type="button" disabled class="btn-cyan w-full !min-h-[36px] !py-1 text-xs sm:text-sm">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
               </svg>
               <span id="btn-whatsapp-label" data-i18n="btnWhatsapp">Diskusikan Estimasi Ini via WhatsApp</span>
@@ -1362,7 +1357,7 @@
         </div>
 
         <!-- Konfirmasi Pasca-Klik Anti Pop-Up Blocker -->
-        <div id="wa-confirmation-card" class="hidden panel-after p-3 animate-fade-up flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+        <div id="wa-confirmation-card" class="hidden panel-after p-2.5 animate-fade-up flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div>
             <p class="text-[11px] font-extrabold uppercase tracking-wider" style="color: var(--emerald);" data-i18n="waSavedTitle">
               Estimasi Berhasil Tercatat
@@ -1375,27 +1370,25 @@
           </div>
           <div class="flex flex-wrap gap-2 shrink-0">
             <a id="wa-direct-link" href="#" target="_blank" rel="noopener noreferrer"
-              class="btn-cyan !min-h-[34px] !py-1 !px-3 text-xs" data-i18n="waOpenNow">
+              class="btn-cyan !min-h-[32px] !py-1 !px-3 text-xs" data-i18n="waOpenNow">
               Buka WhatsApp Sekarang
             </a>
             <button id="btn-copy-wa-text" type="button"
-              class="btn-glass !min-h-[34px] !py-1 !px-3 text-xs" data-i18n="waCopyMsg">
+              class="btn-glass !min-h-[32px] !py-1 !px-3 text-xs" data-i18n="waCopyMsg">
               Salin Pesan
             </button>
           </div>
         </div>
-
-        <p id="summary-disclaimer" class="text-[11px] text-soft leading-snug"></p>
       </div>
 
-      <!-- 2-Column Module Checklist Grid (2 x 3 = 6 Modul Fit 1 Screen) -->
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5 items-stretch" id="modules-list-wrap">
-        <div class="bento-card p-4 h-24 cyber-skeleton"></div>
-        <div class="bento-card p-4 h-24 cyber-skeleton"></div>
-        <div class="bento-card p-4 h-24 cyber-skeleton"></div>
-        <div class="bento-card p-4 h-24 cyber-skeleton"></div>
-        <div class="bento-card p-4 h-24 cyber-skeleton"></div>
-        <div class="bento-card p-4 h-24 cyber-skeleton"></div>
+      <!-- 3-Column x 4-Row Module Checklist Grid (Max 12 Fitur Fit 1 Screen) -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 items-stretch" id="modules-list-wrap">
+        <div class="bento-card p-3 h-20 cyber-skeleton"></div>
+        <div class="bento-card p-3 h-20 cyber-skeleton"></div>
+        <div class="bento-card p-3 h-20 cyber-skeleton"></div>
+        <div class="bento-card p-3 h-20 cyber-skeleton"></div>
+        <div class="bento-card p-3 h-20 cyber-skeleton"></div>
+        <div class="bento-card p-3 h-20 cyber-skeleton"></div>
       </div>
     </section>
 
@@ -1701,8 +1694,12 @@
         </div>
 
         <div class="space-y-3 pt-3 border-t border-soft">
-          <p class="text-xs font-extrabold uppercase tracking-wider text-cyan-accent">2. Status Ketersediaan &amp; 4 Statistik</p>
-          <div><label class="block text-xs font-bold text-muted mb-1">Status Ketersediaan</label><input id="ep-ketersediaan" type="text" class="cyber-input" placeholder="Terbuka untuk Proyek Baru"></div>
+          <p class="text-xs font-extrabold uppercase tracking-wider text-cyan-accent">2. Status Ketersediaan, Batas Estimasi &amp; 4 Statistik</p>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            <div><label class="block text-xs font-bold text-muted mb-1">Status Ketersediaan</label><input id="ep-ketersediaan" type="text" class="cyber-input" placeholder="Terbuka untuk Proyek Baru"></div>
+            <div><label class="block text-xs font-bold text-muted mb-1">Maks. Hari Kerja (SLA)</label><input id="ep-sla-maks" type="number" min="1" max="30" class="cyber-input" placeholder="5"></div>
+            <div><label class="block text-xs font-bold text-muted mb-1">Estimasi Harga Maksimal (Rp)</label><input id="ep-harga-maks" type="number" min="100000" step="50000" class="cyber-input" placeholder="1000000"></div>
+          </div>
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
             <div><label class="block text-[11px] font-bold text-muted mb-1">Stat 1 Angka</label><input id="ep-s1-a" type="text" class="cyber-input"></div>
             <div><label class="block text-[11px] font-bold text-muted mb-1">Stat 1 Label</label><input id="ep-s1-l" type="text" class="cyber-input"></div>
@@ -2032,9 +2029,6 @@
           "estWorkPrefix": "Estimasi pengerjaan:",
           "estWorkSuffix": "hari kerja",
           "selectMinOne": "Pilih minimal 1 modul",
-          "parallelNotePrefix": "Seluruh modul dikembangkan secara paralel agar tetap tuntas dalam batas SLA maksimal",
-          "parallelNoteSuffix": "hari kerja.",
-          "selectedModulesLabel": "Modul yang Dipilih",
           "identityLabel": "Nama / Bidang Usaha (Opsional)",
           "identityPlaceholder": "Contoh: Budi — Gudang Distribusi",
           "btnWhatsapp": "Diskusikan Estimasi Ini via WhatsApp",
@@ -2194,9 +2188,6 @@
           "estWorkPrefix": "Estimated delivery:",
           "estWorkSuffix": "working days",
           "selectMinOne": "Select at least 1 module",
-          "parallelNotePrefix": "Modules are developed in parallel to stay within our maximum SLA of",
-          "parallelNoteSuffix": "working days.",
-          "selectedModulesLabel": "Selected Modules",
           "identityLabel": "Your Name / Business Sector (Optional)",
           "identityPlaceholder": "e.g., Alex — Logistics & Warehousing",
           "btnWhatsapp": "Discuss This Estimate on WhatsApp",
@@ -2356,9 +2347,6 @@
           "estWorkPrefix": "预计交付周期：",
           "estWorkSuffix": "个工作日",
           "selectMinOne": "请至少选择 1 项模块",
-          "parallelNotePrefix": "多项模块采用并行开发，确保在最高 SLA",
-          "parallelNoteSuffix": "个工作日内按期交付。",
-          "selectedModulesLabel": "已选功能模块",
           "identityLabel": "您的姓名 / 所属行业（选填）",
           "identityPlaceholder": "例：张经理 — 仓储物流",
           "btnWhatsapp": "通过 WhatsApp 沟通此方案",
@@ -2518,9 +2506,6 @@
           "estWorkPrefix": "納期目安：",
           "estWorkSuffix": "営業日",
           "selectMinOne": "1つ以上のモジュールをご選択ください",
-          "parallelNotePrefix": "複数モジュールを並行開発し、最大 SLA",
-          "parallelNoteSuffix": "営業日以内での納品を実現します。",
-          "selectedModulesLabel": "選択中のモジュール",
           "identityLabel": "お名前・ご業種（任意）",
           "identityPlaceholder": "例：田中 — 倉庫・物流管理",
           "btnWhatsapp": "この内容で WhatsApp にて相談する",
@@ -2680,9 +2665,6 @@
           "estWorkPrefix": "Thời gian triển khai dự kiến:",
           "estWorkSuffix": "ngày làm việc",
           "selectMinOne": "Vui lòng chọn tối thiểu 1 mô-đun",
-          "parallelNotePrefix": "Các mô-đun được triển khai song song để đảm bảo hoàn tất trong giới hạn SLA tối đa",
-          "parallelNoteSuffix": "ngày làm việc.",
-          "selectedModulesLabel": "Mô-đun Đã Chọn",
           "identityLabel": "Họ tên / Lĩnh vực kinh doanh (Không bắt buộc)",
           "identityPlaceholder": "VD: Minh — Kho vận & Phân phối",
           "btnWhatsapp": "Trao Đổi Bảng Ước Tính Qua WhatsApp",
@@ -2842,9 +2824,6 @@
           "estWorkPrefix": "예상 제작 기간:",
           "estWorkSuffix": "영업일",
           "selectMinOne": "최소 1개 이상의 모듈을 선택해 주십시오",
-          "parallelNotePrefix": "모듈을 병렬 개발하여 최대 SLA",
-          "parallelNoteSuffix": "영업일 이내에 완료합니다.",
-          "selectedModulesLabel": "선택된 모듈",
           "identityLabel": "성함 / 업종 (선택 사항)",
           "identityPlaceholder": "예: 김대표 — 물류 창고 운영",
           "btnWhatsapp": "이 견적으로 WhatsApp 상담 요청",
@@ -3592,7 +3571,7 @@
         var cfg = STATE.pengaturan || {};
         var garansiBulan = cfg.garansi_bulan || '3';
         var slaMin = cfg.sla_min_hari || cfg.sla_hari_min || '2';
-        var slaMax = cfg.sla_maks_hari || cfg.sla_hari_max || '6';
+        var slaMax = cfg.sla_maks_hari || cfg.sla_hari_max || '5';
         setText('sla-card1-title', t('slaCard1TitlePrefix') + ' (' + garansiBulan + ' ' + t('stat2Unit') + ')');
         setText('sla-card3-title', t('slaCard3TitlePrefix') + ' (' + slaMin + '–' + slaMax + ' ' + t('stat3Unit') + ')');
       }
@@ -4080,7 +4059,7 @@
         var wrap = byId('modules-list-wrap');
         if (!wrap) return;
         if (!STATE.modul || STATE.modul.length === 0) {
-          wrap.innerHTML = '<div class="md:col-span-2 bento-card p-6 text-sm text-muted">' + escapeHtml(t('emptyModulesText')) + '</div>';
+          wrap.innerHTML = '<div class="sm:col-span-2 lg:col-span-3 bento-card p-6 text-sm text-muted">' + escapeHtml(t('emptyModulesText')) + '</div>';
           return;
         }
 
@@ -4102,27 +4081,27 @@
             }
           }
 
-          var cardBorder = isOn ? 'border-color: rgba(34, 211, 238, 0.52); box-shadow: 0 0 22px -10px rgba(34, 211, 238, 0.36);' : '';
+          var cardBorder = isOn ? 'border-color: rgba(34, 211, 238, 0.52); box-shadow: 0 0 20px -10px rgba(34, 211, 238, 0.36);' : '';
 
           html +=
-            '<article class="bento-card p-3 sm:p-3.5 flex items-start justify-between gap-3 h-full" style="' + cardBorder + '">' +
-            '<div class="flex items-start gap-2.5 min-w-0">' +
-            '<span class="w-9 h-9 rounded-xl flex items-center justify-center shrink-0 text-cyan-accent mt-0.5" ' +
+            '<article class="bento-card p-2.5 sm:p-3 flex items-start justify-between gap-2.5 h-full" style="' + cardBorder + '">' +
+            '<div class="flex items-start gap-2 min-w-0">' +
+            '<span class="w-8 h-8 rounded-lg flex items-center justify-center shrink-0 text-cyan-accent mt-0.5" ' +
             'style="background: var(--cyan-soft); border: 1px solid rgba(34,211,238,0.28);">' + iconSvg + '</span>' +
             '<div class="min-w-0">' +
-            '<div class="flex flex-wrap items-center gap-1.5">' +
-            '<h3 class="text-xs sm:text-[13.5px] font-extrabold text-main leading-snug">' + escapeHtml(mod.namaModul) + '</h3>' +
+            '<div class="flex flex-wrap items-center gap-1">' +
+            '<h3 class="text-xs font-extrabold text-main leading-tight line-clamp-1">' + escapeHtml(mod.namaModul) + '</h3>' +
             (isMandatory
-              ? '<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-extrabold text-cyan-accent" style="background: var(--cyan-soft);">' + LOCK_ICON_SM + ' ' + escapeHtml(t('badgeMandatory')) + '</span>'
+              ? '<span class="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-full text-[9.5px] font-extrabold text-cyan-accent" style="background: var(--cyan-soft);">' + LOCK_ICON_SM + ' ' + escapeHtml(t('badgeMandatory')) + '</span>'
               : '') +
             '</div>' +
-            '<p class="mt-1 text-[11.5px] text-muted leading-snug line-clamp-2">' + escapeHtml(mod.deskripsiSingkat || '') + '</p>' +
-            '<div class="mt-1.5 flex flex-wrap items-center gap-1.5 text-[11px] font-bold">' +
+            '<p class="mt-0.5 text-[11px] text-muted leading-snug line-clamp-2">' + escapeHtml(mod.deskripsiSingkat || '') + '</p>' +
+            '<div class="mt-1 flex flex-wrap items-center gap-1.5 text-[10.5px] font-bold">' +
             '<span class="text-cyan-accent tabular-nums">' + escapeHtml(formatCurrency(mod.hargaDasar)) + '</span>' +
             '<span class="text-soft">&bull;</span>' +
             '<span class="text-muted tabular-nums">+' + escapeHtml(String(mod.hariKerja || 0)) + ' ' + escapeHtml(t('workDaysBase')) + '</span>' +
             (prereqNames.length > 0
-              ? '<span class="text-soft">&bull;</span><span class="text-soft">' + escapeHtml(t('badgePrereq')) + ' ' + escapeHtml(prereqNames.join(', ')) + '</span>'
+              ? '<span class="text-soft">&bull;</span><span class="text-soft truncate max-w-[140px]">' + escapeHtml(t('badgePrereq')) + ' ' + escapeHtml(prereqNames.join(', ')) + '</span>'
               : '') +
             '</div>' +
             '</div>' +
@@ -4209,41 +4188,24 @@
         }
 
         var slaMin = parseInt(STATE.pengaturan.sla_min_hari || STATE.pengaturan.sla_hari_min, 10) || 2;
-        var slaMax = parseInt(STATE.pengaturan.sla_maks_hari || STATE.pengaturan.sla_hari_max, 10) || 6;
+        var slaMax = parseInt(STATE.pengaturan.sla_maks_hari || STATE.pengaturan.sla_hari_max, 10) || 5;
+        if (slaMax < slaMin) slaMax = slaMin;
+
+        var maxHargaRaw = String(STATE.pengaturan.harga_maksimal || '').replace(/[^0-9]/g, '');
+        var maxHarga = parseInt(maxHargaRaw, 10);
+        if (isNaN(maxHarga) || maxHarga <= 0) maxHarga = 1000000;
+
+        var cappedCost = Math.min(maxHarga, totalCost);
         var cappedDays = Math.min(slaMax, Math.max(slaMin, rawDays || slaMin));
 
         setText('summary-preset-label', STATE.activePresetName || t('presetBaseName'));
         setText('summary-module-count', selected.length + ' ' + t('moduleCountUnit'));
-        setText('summary-total-price', formatCurrency(totalCost));
+        setText('summary-total-price', formatCurrency(cappedCost));
 
         var workText = selected.length > 0
           ? t('estWorkPrefix') + ' ' + cappedDays + ' ' + t('estWorkSuffix')
           : t('selectMinOne');
         setText('summary-work-days', workText);
-
-        var pNote = byId('summary-parallel-note');
-        if (pNote) {
-          if (rawDays > slaMax) {
-            pNote.textContent = t('parallelNotePrefix') + ' ' + slaMax + ' ' + t('parallelNoteSuffix');
-            pNote.classList.remove('hidden');
-          } else {
-            pNote.classList.add('hidden');
-          }
-        }
-
-        var listEl = byId('summary-selected-list');
-        if (listEl) {
-          var lHtml = '';
-          for (var s = 0; s < selected.length; s++) {
-            lHtml +=
-              '<li class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold text-main bento-subcard max-w-full">' +
-              '<span class="text-cyan-accent shrink-0">' + CHECK_ICON_SM + '</span>' +
-              '<span class="truncate max-w-[160px]">' + escapeHtml(selected[s].namaModul) + '</span>' +
-              '<span class="text-cyan-accent tabular-nums shrink-0">' + escapeHtml(formatCurrency(selected[s].hargaDasar)) + '</span>' +
-              '</li>';
-          }
-          listEl.innerHTML = lHtml;
-        }
 
         var waBtn = byId('btn-whatsapp-cta');
         if (waBtn) waBtn.disabled = selected.length === 0 || STATE.submittingLead;
@@ -4852,6 +4814,8 @@
           setInputVal('ep-bio', p.bio_singkat || '');
           setImageFieldValue('ep-foto', p.foto_profil_url || '');
           setInputVal('ep-ketersediaan', p.ketersediaan || '');
+          setInputVal('ep-sla-maks', p.sla_maks_hari || STATE.pengaturan.sla_maks_hari || '5');
+          setInputVal('ep-harga-maks', p.harga_maksimal || STATE.pengaturan.harga_maksimal || '1000000');
           setInputVal('ep-s1-a', p.stat1_angka || '');
           setInputVal('ep-s1-l', p.stat1_label || '');
           setInputVal('ep-s2-a', p.stat2_angka || '');
@@ -4882,6 +4846,8 @@
           bio_singkat: getInputVal('ep-bio'),
           foto_profil_url: getImageFieldValue('ep-foto'),
           ketersediaan: getInputVal('ep-ketersediaan'),
+          sla_maks_hari: getInputVal('ep-sla-maks') || '5',
+          harga_maksimal: getInputVal('ep-harga-maks') || '1000000',
           stat1_angka: getInputVal('ep-s1-a'),
           stat1_label: getInputVal('ep-s1-l'),
           stat2_angka: getInputVal('ep-s2-a'),

@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * IRAWAN LABS — BACKEND CONTROLLER GOOGLE APPS SCRIPT (Code.gs) v2.8.0
+ * IRAWAN LABS — BACKEND CONTROLLER GOOGLE APPS SCRIPT (Code.gs) v2.11.0
  * ============================================================================
  * Arsitektur:
  * - Index-Based Column Mapping (kebal terhadap perubahan teks label header).
@@ -144,7 +144,7 @@ var PORTFOLIO_MEDIA_FOLDER_NAME = 'IrawanLabsPortfolioMedia';
 function doGet(e) {
   if (e && e.parameter && String(e.parameter.ping || '') === '1') {
     return ContentService
-      .createTextOutput(JSON.stringify({ ok: true, service: 'Irawan Labs API', version: '2.8.0' }))
+      .createTextOutput(JSON.stringify({ ok: true, service: 'Irawan Labs API', version: '2.11.0' }))
       .setMimeType(ContentService.MimeType.JSON);
   }
   var template = HtmlService.createTemplateFromFile('Index');
@@ -490,8 +490,12 @@ function saveEstimationLead(payload) {
     var slaMin = parseInt(baseDataset.pengaturan.sla_min_hari, 10);
     var slaMaks = parseInt(baseDataset.pengaturan.sla_maks_hari, 10);
     if (isNaN(slaMin) || slaMin < 1) slaMin = 2;
-    if (isNaN(slaMaks) || slaMaks < slaMin) slaMaks = 6;
+    if (isNaN(slaMaks) || slaMaks < slaMin) slaMaks = 5;
 
+    var maxHarga = parseInt(String(baseDataset.pengaturan.harga_maksimal || '').replace(/[^0-9]/g, ''), 10);
+    if (isNaN(maxHarga) || maxHarga <= 0) maxHarga = 1000000;
+
+    totalBiaya = Math.min(maxHarga, totalBiaya);
     var estimasiHari = Math.min(slaMaks, Math.max(slaMin, rawHari));
     var presetName = sanitizeTextInput_(input.presetName || 'Kustom', 80) || 'Kustom';
     var identitas = sanitizeTextInput_(input.identitas || '', 100);
@@ -1423,7 +1427,7 @@ function savePortfolioProfile(token, profileObj) {
 
     var allowedKeys = [
       'sapaan', 'nama_lengkap', 'jabatan', 'headline_hero', 'bio_singkat', 'foto_profil_url',
-      'ketersediaan', 'badge_kode',
+      'ketersediaan', 'badge_kode', 'sla_maks_hari', 'harga_maksimal',
       'stat1_angka', 'stat1_label', 'stat2_angka', 'stat2_label',
       'stat3_angka', 'stat3_label', 'stat4_angka', 'stat4_label',
       'kontak_intro', 'kontak_email', 'kontak_telepon', 'kontak_website'

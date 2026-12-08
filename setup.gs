@@ -566,7 +566,8 @@ function getDatabaseSchemas_() {
         ['kontak_website', 'irawanlabs.vercel.app', 'Tautan website atau profil bisnis.'],
         ['nama_brand', 'Irawan Labs', 'Nama brand utama yang tampil pada Header, Footer, dan pesan WhatsApp.'],
         ['sla_min_hari', '2', 'Batas minimal estimasi durasi pengerjaan (hari kerja).'],
-        ['sla_maks_hari', '6', 'Batas maksimal estimasi durasi pengerjaan paralel agar selaras dengan SLA.'],
+        ['sla_maks_hari', '5', 'Batas maksimal estimasi durasi pengerjaan paralel agar selaras dengan SLA (dapat diedit Admin).'],
+        ['harga_maksimal', '1000000', 'Batas maksimal total estimasi harga Custom Web Apps dalam Rupiah (dapat diedit Admin).'],
         ['garansi_bulan', '3', 'Durasi garansi perbaikan bug dalam bulan.'],
         ['disclaimer_harga', 'Estimasi biaya mencakup konfigurasi alur kerja standar. Nilai investasi final disepakati secara transparan setelah sesi pembahasan format data sebelum pengembangan dimulai.', 'Teks disclaimer transparansi di bawah ringkasan kalkulator.']
       ]
