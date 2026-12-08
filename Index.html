@@ -3142,6 +3142,10 @@
         return normalizeWaDigits(profil.kontak_telepon || cfg.kontak_telepon || cfg.nomor_wa || '');
       }
 
+      function isMobileDevice() {
+        return /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent || '');
+      }
+
       function buildWhatsappAppUrl(rawPhone, textMsg) {
         var digits = normalizeWaDigits(rawPhone);
         if (!digits) return '';
@@ -3150,28 +3154,49 @@
         return url;
       }
 
-      function buildWhatsappFallbackUrl(rawPhone, textMsg) {
+      function buildWhatsappWebUrl(rawPhone, textMsg) {
         var digits = normalizeWaDigits(rawPhone);
         if (!digits) return '';
-        var isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent || '');
-        if (isMobile) {
-          return 'https://wa.me/' + digits + (textMsg ? ('?text=' + encodeURIComponent(textMsg)) : '');
-        }
         var url = 'https://web.whatsapp.com/send?phone=' + encodeURIComponent(digits);
         if (textMsg) url += '&text=' + encodeURIComponent(textMsg);
         return url;
       }
 
-      function openWhatsappDirect(appUrl, fallbackUrl) {
-        var targetUrl = appUrl || fallbackUrl || '';
-        if (!targetUrl) return;
-        try {
-          window.location.href = targetUrl;
-        } catch (err) {
-          if (fallbackUrl && fallbackUrl !== targetUrl) {
-            try { window.location.href = fallbackUrl; } catch (e2) {}
-          }
+      function buildSmartWhatsappUrl(rawPhone, textMsg) {
+        return isMobileDevice()
+          ? buildWhatsappAppUrl(rawPhone, textMsg)
+          : buildWhatsappWebUrl(rawPhone, textMsg);
+      }
+
+      function applySmartWaAnchor(el, rawPhone, textMsg, fallbackHref) {
+        if (!el) return;
+        var smartUrl = buildSmartWhatsappUrl(rawPhone, textMsg);
+        if (!smartUrl) {
+          el.setAttribute('href', fallbackHref || '#cek-harga');
+          el.removeAttribute('target');
+          el.removeAttribute('rel');
+          return;
         }
+        el.setAttribute('href', smartUrl);
+        if (isMobileDevice()) {
+          el.removeAttribute('target');
+          el.removeAttribute('rel');
+        } else {
+          el.setAttribute('target', '_blank');
+          el.setAttribute('rel', 'noopener noreferrer');
+        }
+      }
+
+      function openWhatsappSmart(rawPhone, textMsg, explicitAppUrl) {
+        if (isMobileDevice()) {
+          var appUrl = explicitAppUrl || buildWhatsappAppUrl(rawPhone, textMsg);
+          if (!appUrl) return;
+          try { window.location.href = appUrl; } catch (err) {}
+          return;
+        }
+        var webUrl = buildWhatsappWebUrl(rawPhone, textMsg);
+        if (!webUrl) return;
+        try { window.open(webUrl, '_blank', 'noopener,noreferrer'); } catch (err) {}
       }
 
       function formatCurrency(amount) {
@@ -4331,17 +4356,14 @@
             }
             var waTxt = res.waText || res.whatsappText || '';
             var targetDigits = normalizeWaDigits(res.nomorWa) || getOwnerWaDigits();
-            var waAppHref = res.waAppUrl || buildWhatsappAppUrl(targetDigits, waTxt);
-            var waFallbackHref = buildWhatsappFallbackUrl(targetDigits, waTxt) || res.waUrl || res.whatsappUrl || '';
             STATE.lastWaText = waTxt;
             setText('wa-ref-code', res.idEstimasi || '-');
-            var directLink = byId('wa-direct-link');
-            if (directLink && (waFallbackHref || waAppHref)) directLink.setAttribute('href', waFallbackHref || waAppHref);
+            applySmartWaAnchor(byId('wa-direct-link'), targetDigits, waTxt, res.waUrl || res.whatsappUrl || '#cek-harga');
             var card = byId('wa-confirmation-card');
             if (card) card.classList.remove('hidden');
 
             showToast(t('toastWaReady'), 'success');
-            openWhatsappDirect(waAppHref, waFallbackHref);
+            openWhatsappSmart(targetDigits, waTxt, res.waAppUrl || '');
           })
           .withFailureHandler(function (err) {
             STATE.submittingLead = false;
@@ -4436,7 +4458,6 @@
         var email = profil.kontak_email || '';
         var phoneDisp = profil.kontak_telepon || cfg.kontak_telepon || cfg.nomor_wa || '';
         var waDigits = getOwnerWaDigits();
-        var waUrl = waDigits ? buildWhatsappAppUrl(waDigits, '') : '#cek-harga';
         var webRaw = profil.kontak_website || 'irawanlabs.vercel.app';
         var webUrl = webRaw ? (/^https?:\/\//i.test(webRaw) ? webRaw : 'https://' + webRaw) : '#beranda';
 
@@ -4456,11 +4477,11 @@
 
         if (emailLink) emailLink.setAttribute('href', email ? 'mailto:' + email : '#kontak');
         if (heroEmail) heroEmail.setAttribute('href', email ? 'mailto:' + email : '#kontak');
-        if (phoneLink) phoneLink.setAttribute('href', waUrl);
         if (webLink) webLink.setAttribute('href', webUrl);
-        if (directWa) directWa.setAttribute('href', waUrl);
-        if (heroWa) heroWa.setAttribute('href', waUrl);
         if (heroWeb) heroWeb.setAttribute('href', webUrl);
+        applySmartWaAnchor(phoneLink, waDigits, '', '#cek-harga');
+        applySmartWaAnchor(directWa, waDigits, '', '#cek-harga');
+        applySmartWaAnchor(heroWa, waDigits, '', '#cek-harga');
       }
 
       function handleQuickContactSubmit(e) {
@@ -4484,10 +4505,8 @@
         lines.push(message);
 
         var textMsg = lines.join('\n');
-        var waAppLink = buildWhatsappAppUrl(waDigits, textMsg);
-        var waFallbackLink = buildWhatsappFallbackUrl(waDigits, textMsg);
         showToast(t('qcToastSent'), 'success');
-        openWhatsappDirect(waAppLink, waFallbackLink);
+        openWhatsappSmart(waDigits, textMsg, '');
         var form = byId('form-quick-contact');
         if (form) form.reset();
       }
