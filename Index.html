@@ -1334,19 +1334,24 @@
           </div>
         </div>
 
-        <!-- Slim Action Row: Disclaimer + Optional Identity + WhatsApp CTA -->
-        <div class="pt-2 border-t border-soft grid grid-cols-1 lg:grid-cols-12 gap-2 items-center">
-          <div class="lg:col-span-5 min-w-0">
-            <p id="summary-disclaimer" class="text-[11px] text-soft leading-snug"></p>
+        <!-- Slim Action Row: Mandatory Client Name + Contact / WhatsApp + Optional Feature + WhatsApp CTA -->
+        <div class="pt-2 border-t border-soft grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-2 items-center">
+          <div class="lg:col-span-3">
+            <input id="input-client-name" type="text" maxlength="80" required aria-required="true"
+              aria-label="Nama *" placeholder="Nama *" class="cyber-input !min-h-[36px] !py-1 text-xs">
           </div>
 
           <div class="lg:col-span-3">
-            <input id="input-client-identity" type="text" maxlength="100"
-              aria-label="Nama atau Bidang Usaha" data-i18n-placeholder="identityLabel"
-              placeholder="Contoh: Budi — Gudang Distribusi" class="cyber-input !min-h-[36px] !py-1 text-xs">
+            <input id="input-client-contact" type="text" maxlength="60" required aria-required="true"
+              aria-label="Kontak / WhatsApp *" placeholder="Kontak / WhatsApp *" class="cyber-input !min-h-[36px] !py-1 text-xs">
           </div>
 
-          <div class="lg:col-span-4">
+          <div class="lg:col-span-3">
+            <input id="input-client-feature" type="text" maxlength="120"
+              aria-label="Fitur Opsional" placeholder="Fitur Opsional" class="cyber-input !min-h-[36px] !py-1 text-xs">
+          </div>
+
+          <div class="lg:col-span-3">
             <button id="btn-whatsapp-cta" type="button" disabled class="btn-cyan w-full !min-h-[36px] !py-1 text-xs sm:text-sm">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
@@ -2029,8 +2034,10 @@
           "estWorkPrefix": "Estimasi pengerjaan:",
           "estWorkSuffix": "hari kerja",
           "selectMinOne": "Pilih minimal 1 modul",
-          "identityLabel": "Nama / Bidang Usaha (Opsional)",
-          "identityPlaceholder": "Contoh: Budi — Gudang Distribusi",
+          "clientNamePh": "Nama *",
+          "clientContactPh": "Kontak / WhatsApp *",
+          "clientFeaturePh": "Fitur Opsional",
+          "toastNeedClientInfo": "Mohon lengkapi Nama dan Kontak / WhatsApp terlebih dahulu.",
           "btnWhatsapp": "Diskusikan Estimasi Ini via WhatsApp",
           "btnWhatsappLoading": "Menyiapkan Kode Referensi & WhatsApp...",
           "waSavedTitle": "Estimasi Berhasil Tercatat",
@@ -2188,8 +2195,10 @@
           "estWorkPrefix": "Estimated delivery:",
           "estWorkSuffix": "working days",
           "selectMinOne": "Select at least 1 module",
-          "identityLabel": "Your Name / Business Sector (Optional)",
-          "identityPlaceholder": "e.g., Alex — Logistics & Warehousing",
+          "clientNamePh": "Name *",
+          "clientContactPh": "Contact / WhatsApp *",
+          "clientFeaturePh": "Optional Feature",
+          "toastNeedClientInfo": "Please fill in your Name and Contact / WhatsApp first.",
           "btnWhatsapp": "Discuss This Estimate on WhatsApp",
           "btnWhatsappLoading": "Preparing Reference Code & WhatsApp...",
           "waSavedTitle": "Estimate Officially Logged",
@@ -2347,8 +2356,10 @@
           "estWorkPrefix": "预计交付周期：",
           "estWorkSuffix": "个工作日",
           "selectMinOne": "请至少选择 1 项模块",
-          "identityLabel": "您的姓名 / 所属行业（选填）",
-          "identityPlaceholder": "例：张经理 — 仓储物流",
+          "clientNamePh": "姓名 *",
+          "clientContactPh": "联系方式 / WhatsApp *",
+          "clientFeaturePh": "可选功能",
+          "toastNeedClientInfo": "请先填写姓名和联系方式 / WhatsApp。",
           "btnWhatsapp": "通过 WhatsApp 沟通此方案",
           "btnWhatsappLoading": "正在生成参考编号并连接 WhatsApp...",
           "waSavedTitle": "预算记录已正式保存",
@@ -2506,8 +2517,10 @@
           "estWorkPrefix": "納期目安：",
           "estWorkSuffix": "営業日",
           "selectMinOne": "1つ以上のモジュールをご選択ください",
-          "identityLabel": "お名前・ご業種（任意）",
-          "identityPlaceholder": "例：田中 — 倉庫・物流管理",
+          "clientNamePh": "お名前 *",
+          "clientContactPh": "連絡先 / WhatsApp *",
+          "clientFeaturePh": "オプション機能",
+          "toastNeedClientInfo": "お名前と連絡先 / WhatsApp を先にご入力ください。",
           "btnWhatsapp": "この内容で WhatsApp にて相談する",
           "btnWhatsappLoading": "参照コードと WhatsApp を準備しております...",
           "waSavedTitle": "お見積り内容を記録いたしました",
@@ -2665,8 +2678,10 @@
           "estWorkPrefix": "Thời gian triển khai dự kiến:",
           "estWorkSuffix": "ngày làm việc",
           "selectMinOne": "Vui lòng chọn tối thiểu 1 mô-đun",
-          "identityLabel": "Họ tên / Lĩnh vực kinh doanh (Không bắt buộc)",
-          "identityPlaceholder": "VD: Minh — Kho vận & Phân phối",
+          "clientNamePh": "Họ tên *",
+          "clientContactPh": "Liên hệ / WhatsApp *",
+          "clientFeaturePh": "Tính năng tùy chọn",
+          "toastNeedClientInfo": "Vui lòng nhập Họ tên và Liên hệ / WhatsApp trước.",
           "btnWhatsapp": "Trao Đổi Bảng Ước Tính Qua WhatsApp",
           "btnWhatsappLoading": "Đang tạo mã tham chiếu & mở WhatsApp...",
           "waSavedTitle": "Đã Ghi Nhận Bảng Ước Tính",
@@ -2824,8 +2839,10 @@
           "estWorkPrefix": "예상 제작 기간:",
           "estWorkSuffix": "영업일",
           "selectMinOne": "최소 1개 이상의 모듈을 선택해 주십시오",
-          "identityLabel": "성함 / 업종 (선택 사항)",
-          "identityPlaceholder": "예: 김대표 — 물류 창고 운영",
+          "clientNamePh": "성함 *",
+          "clientContactPh": "연락처 / WhatsApp *",
+          "clientFeaturePh": "선택 기능",
+          "toastNeedClientInfo": "성함과 연락처 / WhatsApp을 먼저 입력해 주세요.",
           "btnWhatsapp": "이 견적으로 WhatsApp 상담 요청",
           "btnWhatsappLoading": "참조 코드 생성 및 WhatsApp 연결 중...",
           "waSavedTitle": "견적이 공식 기록되었습니다",
@@ -3270,8 +3287,21 @@
         var searchEl = byId('input-search-kasus');
         if (searchEl) searchEl.setAttribute('placeholder', t('searchPlaceholder'));
 
-        var identityEl = byId('input-client-identity');
-        if (identityEl) identityEl.setAttribute('placeholder', t('identityPlaceholder'));
+        var clientNameEl = byId('input-client-name');
+        if (clientNameEl) {
+          clientNameEl.setAttribute('placeholder', t('clientNamePh'));
+          clientNameEl.setAttribute('aria-label', t('clientNamePh'));
+        }
+        var clientContactEl = byId('input-client-contact');
+        if (clientContactEl) {
+          clientContactEl.setAttribute('placeholder', t('clientContactPh'));
+          clientContactEl.setAttribute('aria-label', t('clientContactPh'));
+        }
+        var clientFeatureEl = byId('input-client-feature');
+        if (clientFeatureEl) {
+          clientFeatureEl.setAttribute('placeholder', t('clientFeaturePh'));
+          clientFeatureEl.setAttribute('aria-label', t('clientFeaturePh'));
+        }
 
         var qcName = byId('qc-name');
         var qcEmail = byId('qc-email');
@@ -3564,7 +3594,6 @@
           }
         }
 
-        setText('summary-disclaimer', cfg.disclaimer_harga || cfg.catatan_disclaimer || '');
       }
 
       function renderSlaCards() {
@@ -4221,6 +4250,23 @@
         var selectedIds = Object.keys(STATE.selectedModuleIds);
         if (selectedIds.length === 0) return;
 
+        var clientName = getInputVal('input-client-name');
+        var clientContact = getInputVal('input-client-contact');
+        var clientFeature = getInputVal('input-client-feature');
+
+        if (!clientName) {
+          var nameEl = byId('input-client-name');
+          if (nameEl) nameEl.focus();
+          showToast(t('toastNeedClientInfo'), 'warn');
+          return;
+        }
+        if (!clientContact) {
+          var contactEl = byId('input-client-contact');
+          if (contactEl) contactEl.focus();
+          showToast(t('toastNeedClientInfo'), 'warn');
+          return;
+        }
+
         STATE.submittingLead = true;
         var btn = byId('btn-whatsapp-cta');
         if (btn) btn.disabled = true;
@@ -4229,7 +4275,9 @@
         var payload = {
           selectedModuleIds: selectedIds,
           presetName: STATE.activePresetName || t('presetCustomName'),
-          identitas: getInputVal('input-client-identity'),
+          nama: clientName,
+          kontak: clientContact,
+          fiturOpsional: clientFeature,
           lang: STATE.lang
         };
 
@@ -4243,16 +4291,18 @@
               showToast((res && res.message) ? res.message : t('errGeneric'), 'error');
               return;
             }
-            STATE.lastWaText = res.whatsappText || '';
+            var waTxt = res.waText || res.whatsappText || '';
+            var waHref = res.waUrl || res.whatsappUrl || '';
+            STATE.lastWaText = waTxt;
             setText('wa-ref-code', res.idEstimasi || '-');
             var directLink = byId('wa-direct-link');
-            if (directLink && res.whatsappUrl) directLink.setAttribute('href', res.whatsappUrl);
+            if (directLink && waHref) directLink.setAttribute('href', waHref);
             var card = byId('wa-confirmation-card');
             if (card) card.classList.remove('hidden');
 
             showToast(t('toastWaReady'), 'success');
-            if (res.whatsappUrl) {
-              try { window.open(res.whatsappUrl, '_blank', 'noopener,noreferrer'); } catch (e) {}
+            if (waHref) {
+              try { window.open(waHref, '_blank', 'noopener,noreferrer'); } catch (e) {}
             }
           })
           .withFailureHandler(function (err) {

@@ -220,14 +220,15 @@ function cleanupLegacyDatabaseItems() {
     nomor_wa: true,
     subheadline_hero: true,
     tagline_kecil: true,
-    kontak_penutup: true
+    kontak_penutup: true,
+    disclaimer_harga: true
   };
 
   try {
     var ui = SpreadsheetApp.getUi();
     var confirm = ui.alert(
       'Konfirmasi Bersihkan Data Usang',
-      'Hapus tab usang (PaketPreset, PortfolioResume, PortfolioSkill jika ada) serta baris duplikat/usang di tab Beranda (nomor_wa, subheadline_hero, tagline_kecil, kontak_penutup, About/Layanan) sekarang?',
+      'Hapus tab usang (PaketPreset, PortfolioResume, PortfolioSkill jika ada) serta baris duplikat/usang di tab Beranda (nomor_wa, subheadline_hero, tagline_kecil, kontak_penutup, disclaimer_harga, About/Layanan) sekarang?',
       ui.ButtonSet.YES_NO
     );
     if (confirm !== ui.Button.YES) {
@@ -526,10 +527,12 @@ function getDatabaseSchemas_() {
         'jumlah_modul',
         'total_biaya',
         'estimasi_hari',
-        'identitas_opsional',
+        'nama',
+        'kontak_whatsapp',
+        'fitur_opsional',
         'status_prospek'
       ],
-      columnWidths: [145, 165, 190, 380, 110, 130, 115, 200, 120],
+      columnWidths: [145, 165, 190, 380, 110, 130, 115, 170, 170, 220, 120],
       currencyColumns: [6], // Kolom F (1-based)
       seedRows: [] // Sengaja dikosongkan agar hanya berisi data prospek riil
     },
@@ -568,8 +571,7 @@ function getDatabaseSchemas_() {
         ['sla_min_hari', '2', 'Batas minimal estimasi durasi pengerjaan (hari kerja).'],
         ['sla_maks_hari', '5', 'Batas maksimal estimasi durasi pengerjaan paralel agar selaras dengan SLA (dapat diedit Admin).'],
         ['harga_maksimal', '1000000', 'Batas maksimal total estimasi harga Custom Web Apps dalam Rupiah (dapat diedit Admin).'],
-        ['garansi_bulan', '3', 'Durasi garansi perbaikan bug dalam bulan.'],
-        ['disclaimer_harga', 'Estimasi biaya mencakup konfigurasi alur kerja standar. Nilai investasi final disepakati secara transparan setelah sesi pembahasan format data sebelum pengembangan dimulai.', 'Teks disclaimer transparansi di bawah ringkasan kalkulator.']
+        ['garansi_bulan', '3', 'Durasi garansi perbaikan bug dalam bulan.']
       ]
     },
     {
@@ -786,6 +788,13 @@ function migrateSheetSafely_(ss, schema) {
     addedHeaders = schema.headers.slice();
     styleHeaderRow_(sheet, schema.headers.length, schema.columnWidths);
   } else {
+    if (schema.name === 'Riwayat Estimasi' && typeof upgradeRiwayatEstimasiColumns_ === 'function') {
+      if (upgradeRiwayatEstimasiColumns_(sheet)) {
+        addedHeaders = ['nama', 'kontak_whatsapp', 'fitur_opsional'];
+        lastCol = sheet.getLastColumn();
+        styleHeaderRow_(sheet, schema.headers.length, schema.columnWidths);
+      }
+    }
     // Sheet sudah memiliki header: cek apakah ada kolom baru yang perlu ditambahkan di sebelah kanan
     var existingHeadersRaw = sheet.getRange(1, 1, 1, lastCol).getValues()[0];
     var existingHeaderCount = existingHeadersRaw.length;

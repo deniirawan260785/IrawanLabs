@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * IRAWAN LABS — BACKEND CONTROLLER GOOGLE APPS SCRIPT (Code.gs) v2.11.0
+ * IRAWAN LABS — BACKEND CONTROLLER GOOGLE APPS SCRIPT (Code.gs) v2.12.0
  * ============================================================================
  * Arsitektur:
  * - Index-Based Column Mapping (kebal terhadap perubahan teks label header).
@@ -79,8 +79,10 @@ var COL_LEAD = {
   JUMLAH_MODUL: 4,     // Kolom E
   TOTAL_BIAYA: 5,      // Kolom F
   ESTIMASI_HARI: 6,    // Kolom G
-  IDENTITAS: 7,        // Kolom H
-  STATUS: 8            // Kolom I
+  NAMA: 7,             // Kolom H
+  KONTAK_WA: 8,        // Kolom I
+  FITUR_OPSIONAL: 9,   // Kolom J
+  STATUS: 10           // Kolom K
 };
 
 var COL_P_PROFIL = {
@@ -144,7 +146,7 @@ var PORTFOLIO_MEDIA_FOLDER_NAME = 'IrawanLabsPortfolioMedia';
 function doGet(e) {
   if (e && e.parameter && String(e.parameter.ping || '') === '1') {
     return ContentService
-      .createTextOutput(JSON.stringify({ ok: true, service: 'Irawan Labs API', version: '2.11.0' }))
+      .createTextOutput(JSON.stringify({ ok: true, service: 'Irawan Labs API', version: '2.12.0' }))
       .setMimeType(ContentService.MimeType.JSON);
   }
   var template = HtmlService.createTemplateFromFile('Index');
@@ -393,13 +395,28 @@ function queryStudiKasus(params) {
   }
 }
 
+function upgradeRiwayatEstimasiColumns_(sheet) {
+  if (!sheet) return false;
+  var lastCol = sheet.getLastColumn();
+  if (lastCol < 8) return false;
+  var headers = sheet.getRange(1, 1, 1, lastCol).getValues()[0];
+  var colH = String(headers[7] || '').trim().toLowerCase();
+  var colI = lastCol >= 9 ? String(headers[8] || '').trim().toLowerCase() : '';
+  if (colH === 'identitas_opsional' || (lastCol === 9 && colI === 'status_prospek')) {
+    sheet.insertColumnsAfter(8, 2);
+    sheet.getRange(1, 8, 1, 4).setValues([['nama', 'kontak_whatsapp', 'fitur_opsional', 'status_prospek']]);
+    return true;
+  }
+  return false;
+}
+
 /**
  * API Pencatatan Prospek Otomatis + Generator Tautan WhatsApp Multi-Bahasa.
  * - Validasi & perhitungan ulang biaya/SLA selalu mengacu pada master Google Sheets (ID).
- * - Data yang disimpan ke RiwayatEstimasi tetap rapi berbahasa Indonesia untuk rekap admin.
+ * - Data yang disimpan ke Riwayat Estimasi tetap rapi berbahasa Indonesia untuk rekap admin.
  * - Pesan WhatsApp yang dikembalikan ke klien otomatis memakai bahasa pilihan klien.
  *
- * @param {Object} payload { selectedModuleIds: string[], presetName: string, identitas: string, lang: string }
+ * @param {Object} payload { selectedModuleIds: string[], presetName: string, nama: string, kontak: string, fiturOpsional: string, lang: string }
  * @return {Object} Hasil penyimpanan beserta kode EST-YYYYMM-XXX dan URL WhatsApp terformat.
  */
 function saveEstimationLead(payload) {
@@ -409,6 +426,17 @@ function saveEstimationLead(payload) {
   try {
     var input = payload || {};
     var langCode = normalizeLangCode_(input.lang);
+    var clientName = sanitizeTextInput_(input.nama || input.identitas || '', 100);
+    var clientContact = sanitizeTextInput_(input.kontak || '', 60);
+    var clientFeature = sanitizeTextInput_(input.fiturOpsional || '', 250);
+
+    if (!clientName || !clientContact) {
+      return {
+        ok: false,
+        message: getLocalizedApiMessage_(langCode, 'clientInfoError')
+      };
+    }
+
     var requestedIds = Array.isArray(input.selectedModuleIds)
       ? input.selectedModuleIds
       : [];
@@ -498,7 +526,6 @@ function saveEstimationLead(payload) {
     totalBiaya = Math.min(maxHarga, totalBiaya);
     var estimasiHari = Math.min(slaMaks, Math.max(slaMin, rawHari));
     var presetName = sanitizeTextInput_(input.presetName || 'Kustom', 80) || 'Kustom';
-    var identitas = sanitizeTextInput_(input.identitas || '', 100);
 
     // Kunci penulisan ke Google Sheets agar nomor urut EST-YYYYMM-XXX anti-tabrakan
     lock.waitLock(15000);
@@ -518,6 +545,8 @@ function saveEstimationLead(payload) {
       };
     }
 
+    upgradeRiwayatEstimasiColumns_(leadSheet);
+
     var tz = Session.getScriptTimeZone() || 'Asia/Jakarta';
     var now = new Date();
     var idEstimasi = generateNextEstimationId_(leadSheet, now, tz);
@@ -532,11 +561,16 @@ function saveEstimationLead(payload) {
       validModules.length,
       totalBiaya,
       estimasiHari,
-      identitas ? guardSpreadsheetFormula_(identitas) : '-',
+      guardSpreadsheetFormula_(clientName),
+      guardSpreadsheetFormula_(clientContact),
+      clientFeature ? guardSpreadsheetFormula_(clientFeature) : '-',
       'Baru'
     ];
 
     var targetRowIndex = leadSheet.getLastRow() + 1;
+    leadSheet
+      .getRange(targetRowIndex, COL_LEAD.KONTAK_WA + 1)
+      .setNumberFormat('@');
     leadSheet.getRange(targetRowIndex, 1, 1, newRow.length).setValues([newRow]);
     leadSheet
       .getRange(targetRowIndex, COL_LEAD.TOTAL_BIAYA + 1)
@@ -551,7 +585,9 @@ function saveEstimationLead(payload) {
       clientModulNames.join(', '),
       totalBiaya,
       estimasiHari,
-      identitas
+      clientName,
+      clientContact,
+      clientFeature
     );
 
     var waUrl = 'https://wa.me/' + nomorWa + '?text=' + encodeURIComponent(waText);
@@ -710,7 +746,7 @@ function translateDatasetBatch_(baseDataset, langCode) {
   }
 
   // 1. Pengaturan terpilih (jangan terjemahkan nama_brand, kontak_telepon, atau angka SLA)
-  var settingKeysToTranslate = ['headline_hero', 'disclaimer_harga'];
+  var settingKeysToTranslate = ['headline_hero'];
   for (var s = 0; s < settingKeysToTranslate.length; s++) {
     (function (k) {
       if (cloned.pengaturan && cloned.pengaturan[k]) {
@@ -856,7 +892,7 @@ function unescapeHtmlBasic_(text) {
  * Membentuk teks pesan konsultasi WhatsApp berstandar B2B profesional dalam 6 bahasa
  * (nominal tetap Rp / IDR untuk akurasi tanpa selisih kurs).
  */
-function buildLocalizedWhatsAppText_(langCode, brand, idEst, modulText, totalBiaya, hari, identitas) {
+function buildLocalizedWhatsAppText_(langCode, brand, idEst, modulText, totalBiaya, hari, nama, kontak, fiturOpsional) {
   var priceId = 'Rp' + formatNumberId_(totalBiaya);
   var priceIntl = 'IDR ' + formatNumberIntl_(totalBiaya) + ' (' + priceId + ')';
   var lines = [];
@@ -869,7 +905,9 @@ function buildLocalizedWhatsAppText_(langCode, brand, idEst, modulText, totalBia
       '- Estimated Investment: ' + priceIntl,
       '- Estimated Delivery: ' + hari + ' Working Days'
     ];
-    if (identitas) lines.push('- Name / Business: ' + identitas);
+    if (nama) lines.push('- Name: ' + nama);
+    if (kontak) lines.push('- Contact / WhatsApp: ' + kontak);
+    if (fiturOpsional) lines.push('- Optional Feature: ' + fiturOpsional);
     lines.push('Could we schedule a brief call to review our operational workflow?');
   } else if (langCode === 'zh-CN') {
     lines = [
@@ -879,7 +917,9 @@ function buildLocalizedWhatsAppText_(langCode, brand, idEst, modulText, totalBia
       '- 预估一次性费用：' + priceIntl,
       '- 预计交付周期：' + hari + ' 个工作日'
     ];
-    if (identitas) lines.push('- 姓名 / 所属行业：' + identitas);
+    if (nama) lines.push('- 姓名：' + nama);
+    if (kontak) lines.push('- 联系方式 / WhatsApp：' + kontak);
+    if (fiturOpsional) lines.push('- 附加功能需求：' + fiturOpsional);
     lines.push('请问方便安排一次简短沟通，进一步确认我们的业务流程吗？');
   } else if (langCode === 'ja') {
     lines = [
@@ -890,7 +930,9 @@ function buildLocalizedWhatsAppText_(langCode, brand, idEst, modulText, totalBia
       '- 概算費用（参考）：' + priceIntl,
       '- 納期目安：' + hari + ' 営業日'
     ];
-    if (identitas) lines.push('- お名前・業種：' + identitas);
+    if (nama) lines.push('- お名前：' + nama);
+    if (kontak) lines.push('- ご連絡先 / WhatsApp：' + kontak);
+    if (fiturOpsional) lines.push('- 追加希望機能：' + fiturOpsional);
     lines.push('弊社の業務フローについて、簡単なオンライン打ち合わせのお時間をいただけますでしょうか。よろしくお願いいたします。');
   } else if (langCode === 'vi') {
     lines = [
@@ -900,7 +942,9 @@ function buildLocalizedWhatsAppText_(langCode, brand, idEst, modulText, totalBia
       '- Chi phí đầu tư dự kiến: ' + priceIntl,
       '- Thời gian triển khai dự kiến: ' + hari + ' ngày làm việc'
     ];
-    if (identitas) lines.push('- Họ tên / Lĩnh vực kinh doanh: ' + identitas);
+    if (nama) lines.push('- Họ và tên: ' + nama);
+    if (kontak) lines.push('- Liên hệ / WhatsApp: ' + kontak);
+    if (fiturOpsional) lines.push('- Tính năng tùy chọn: ' + fiturOpsional);
     lines.push('Chúng ta có thể sắp xếp một buổi trao đổi ngắn để thảo luận về quy trình vận hành của doanh nghiệp tôi không?');
   } else if (langCode === 'ko') {
     lines = [
@@ -910,7 +954,9 @@ function buildLocalizedWhatsAppText_(langCode, brand, idEst, modulText, totalBia
       '- 예상 구축 비용: ' + priceIntl,
       '- 예상 제작 기간: ' + hari + ' 영업일'
     ];
-    if (identitas) lines.push('- 성함 / 업종: ' + identitas);
+    if (nama) lines.push('- 성함: ' + nama);
+    if (kontak) lines.push('- 연락처 / WhatsApp: ' + kontak);
+    if (fiturOpsional) lines.push('- 추가 희망 기능: ' + fiturOpsional);
     lines.push('당사의 업무 프로세스에 대해 간단한 상담 일정을 조율할 수 있을지 문의드립니다. 감사합니다.');
   } else {
     lines = [
@@ -920,7 +966,9 @@ function buildLocalizedWhatsAppText_(langCode, brand, idEst, modulText, totalBia
       '- Estimasi Investasi: ' + priceId,
       '- Target Waktu Pengerjaan: ' + hari + ' Hari Kerja'
     ];
-    if (identitas) lines.push('- Nama / Bidang Usaha: ' + identitas);
+    if (nama) lines.push('- Nama: ' + nama);
+    if (kontak) lines.push('- Kontak / WhatsApp: ' + kontak);
+    if (fiturOpsional) lines.push('- Fitur Opsional: ' + fiturOpsional);
     lines.push('Apakah kita dapat menjadwalkan sesi diskusi singkat untuk membahas kebutuhan alur kerja kami?');
   }
 
@@ -936,36 +984,42 @@ function getLocalizedApiMessage_(langCode, key) {
       loadError: 'Terjadi kendala saat memuat data sistem.',
       queryError: 'Gagal menyaring daftar studi kasus.',
       minModuleError: 'Silakan pilih minimal 1 modul sebelum membuat estimasi konsultasi.',
+      clientInfoError: 'Nama dan Kontak / WhatsApp wajib diisi.',
       leadError: 'Gagal memproses pencatatan estimasi konsultasi.'
     },
     en: {
       loadError: 'Unable to load system data at the moment.',
       queryError: 'Unable to filter case studies.',
       minModuleError: 'Please select at least one module before requesting a consultation.',
+      clientInfoError: 'Name and Contact / WhatsApp are required.',
       leadError: 'Unable to record your consultation estimate.'
     },
     'zh-CN': {
       loadError: '加载系统数据时出现异常。',
       queryError: '筛选客户案例失败。',
       minModuleError: '发起咨询前请至少选择 1 个功能模块。',
+      clientInfoError: '请填写您的姓名和联系方式 / WhatsApp。',
       leadError: '保存预算咨询记录失败。'
     },
     ja: {
       loadError: 'システムデータの読み込み中にエラーが発生しました。',
       queryError: '導入事例の絞り込みに失敗しました。',
       minModuleError: 'ご相談の前に、少なくとも1つのモジュールを選択してください。',
+      clientInfoError: 'お名前とご連絡先（WhatsApp）は必須項目です。',
       leadError: 'お見積りの記録処理に失敗しました。'
     },
     vi: {
       loadError: 'Đã xảy ra sự cố khi tải dữ liệu hệ thống.',
       queryError: 'Không thể lọc danh sách dự án.',
       minModuleError: 'Vui lòng chọn tối thiểu 1 mô-đun trước khi gửi yêu cầu tư vấn.',
+      clientInfoError: 'Vui lòng nhập Tên và Liên hệ / WhatsApp.',
       leadError: 'Không thể ghi nhận bảng ước tính tư vấn.'
     },
     ko: {
       loadError: '시스템 데이터를 불러오는 중 오류가 발생했습니다.',
       queryError: '도입 사례를 필터링하지 못했습니다.',
       minModuleError: '상담을 요청하기 전에 최소 1개의 모듈을 선택해 주세요.',
+      clientInfoError: '성함과 연락처 / WhatsApp을 입력해 주십시오.',
       leadError: '견적 상담 기록을 저장하지 못했습니다.'
     }
   };
