@@ -591,6 +591,7 @@ function saveEstimationLead(payload) {
     );
 
     var waUrl = 'https://wa.me/' + nomorWa + '?text=' + encodeURIComponent(waText);
+    var waAppUrl = 'whatsapp://send?phone=' + nomorWa + '&text=' + encodeURIComponent(waText);
 
     return {
       ok: true,
@@ -601,7 +602,8 @@ function saveEstimationLead(payload) {
       daftarModulText: clientModulNames.join(', '),
       nomorWa: nomorWa,
       waText: waText,
-      waUrl: waUrl
+      waUrl: waUrl,
+      waAppUrl: waAppUrl
     };
   } catch (err) {
     return {

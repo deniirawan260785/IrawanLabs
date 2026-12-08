@@ -1046,7 +1046,7 @@
 
           <!-- Quick Contact & Utility Icon Row (4 Shortcuts: WA, Email, Website, Resume) -->
           <div class="flex flex-wrap items-center gap-2.5 pt-1">
-            <a id="hero-icon-wa" href="#kontak" target="_blank" rel="noopener noreferrer" class="btn-icon-glass !w-[38px] !h-[38px]" title="WhatsApp">
+            <a id="hero-icon-wa" href="#kontak" class="btn-icon-glass !w-[38px] !h-[38px]" title="WhatsApp">
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
               </svg>
@@ -1374,7 +1374,7 @@
             </p>
           </div>
           <div class="flex flex-wrap gap-2 shrink-0">
-            <a id="wa-direct-link" href="#" target="_blank" rel="noopener noreferrer"
+            <a id="wa-direct-link" href="#"
               class="btn-cyan !min-h-[32px] !py-1 !px-3 text-xs" data-i18n="waOpenNow">
               Buka WhatsApp Sekarang
             </a>
@@ -1480,7 +1480,7 @@
             </p>
 
             <div class="pt-1 flex flex-wrap gap-2.5">
-              <a id="btn-contact-direct-wa" href="#cek-harga" target="_blank" rel="noopener noreferrer" class="btn-cyan text-xs sm:text-sm">
+              <a id="btn-contact-direct-wa" href="#cek-harga" class="btn-cyan text-xs sm:text-sm">
                 <span data-i18n="contactDirectWa">Diskusikan via WhatsApp</span>
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
               </a>
@@ -1499,7 +1499,7 @@
               </div>
             </a>
 
-            <a id="pf-contact-phone-link" href="#kontak" target="_blank" rel="noopener noreferrer" class="bento-subcard p-3.5 flex items-center gap-3 no-underline">
+            <a id="pf-contact-phone-link" href="#kontak" class="bento-subcard p-3.5 flex items-center gap-3 no-underline">
               <span class="w-9 h-9 rounded-lg flex items-center justify-center shrink-0 text-cyan-accent" style="background: var(--cyan-soft);">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
               </span>
@@ -3136,6 +3136,44 @@
         return digits;
       }
 
+      function getOwnerWaDigits() {
+        var profil = (STATE.portfolioData && STATE.portfolioData.profil) ? STATE.portfolioData.profil : {};
+        var cfg = STATE.pengaturan || {};
+        return normalizeWaDigits(profil.kontak_telepon || cfg.kontak_telepon || cfg.nomor_wa || '');
+      }
+
+      function buildWhatsappAppUrl(rawPhone, textMsg) {
+        var digits = normalizeWaDigits(rawPhone);
+        if (!digits) return '';
+        var url = 'whatsapp://send?phone=' + encodeURIComponent(digits);
+        if (textMsg) url += '&text=' + encodeURIComponent(textMsg);
+        return url;
+      }
+
+      function buildWhatsappFallbackUrl(rawPhone, textMsg) {
+        var digits = normalizeWaDigits(rawPhone);
+        if (!digits) return '';
+        var isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent || '');
+        if (isMobile) {
+          return 'https://wa.me/' + digits + (textMsg ? ('?text=' + encodeURIComponent(textMsg)) : '');
+        }
+        var url = 'https://web.whatsapp.com/send?phone=' + encodeURIComponent(digits);
+        if (textMsg) url += '&text=' + encodeURIComponent(textMsg);
+        return url;
+      }
+
+      function openWhatsappDirect(appUrl, fallbackUrl) {
+        var targetUrl = appUrl || fallbackUrl || '';
+        if (!targetUrl) return;
+        try {
+          window.location.href = targetUrl;
+        } catch (err) {
+          if (fallbackUrl && fallbackUrl !== targetUrl) {
+            try { window.location.href = fallbackUrl; } catch (e2) {}
+          }
+        }
+      }
+
       function formatCurrency(amount) {
         var n = Math.round(Number(amount) || 0);
         var str = String(Math.abs(n));
@@ -4292,18 +4330,18 @@
               return;
             }
             var waTxt = res.waText || res.whatsappText || '';
-            var waHref = res.waUrl || res.whatsappUrl || '';
+            var targetDigits = normalizeWaDigits(res.nomorWa) || getOwnerWaDigits();
+            var waAppHref = res.waAppUrl || buildWhatsappAppUrl(targetDigits, waTxt);
+            var waFallbackHref = buildWhatsappFallbackUrl(targetDigits, waTxt) || res.waUrl || res.whatsappUrl || '';
             STATE.lastWaText = waTxt;
             setText('wa-ref-code', res.idEstimasi || '-');
             var directLink = byId('wa-direct-link');
-            if (directLink && waHref) directLink.setAttribute('href', waHref);
+            if (directLink && (waFallbackHref || waAppHref)) directLink.setAttribute('href', waFallbackHref || waAppHref);
             var card = byId('wa-confirmation-card');
             if (card) card.classList.remove('hidden');
 
             showToast(t('toastWaReady'), 'success');
-            if (waHref) {
-              try { window.open(waHref, '_blank', 'noopener,noreferrer'); } catch (e) {}
-            }
+            openWhatsappDirect(waAppHref, waFallbackHref);
           })
           .withFailureHandler(function (err) {
             STATE.submittingLead = false;
@@ -4397,8 +4435,8 @@
 
         var email = profil.kontak_email || '';
         var phoneDisp = profil.kontak_telepon || cfg.kontak_telepon || cfg.nomor_wa || '';
-        var waDigits = normalizeWaDigits(profil.kontak_telepon || cfg.kontak_telepon || cfg.nomor_wa || '');
-        var waUrl = waDigits ? ('https://wa.me/' + waDigits) : '#cek-harga';
+        var waDigits = getOwnerWaDigits();
+        var waUrl = waDigits ? buildWhatsappAppUrl(waDigits, '') : '#cek-harga';
         var webRaw = profil.kontak_website || 'irawanlabs.vercel.app';
         var webUrl = webRaw ? (/^https?:\/\//i.test(webRaw) ? webRaw : 'https://' + webRaw) : '#beranda';
 
@@ -4433,8 +4471,7 @@
         var message = getInputVal('qc-message');
         if (!name || !message) return;
 
-        var profil = (STATE.portfolioData && STATE.portfolioData.profil) ? STATE.portfolioData.profil : {};
-        var waDigits = normalizeWaDigits(profil.kontak_telepon || STATE.pengaturan.kontak_telepon || STATE.pengaturan.nomor_wa || '');
+        var waDigits = getOwnerWaDigits() || '6281234567890';
 
         var lines = [
           t('qcWaIntro'),
@@ -4447,9 +4484,10 @@
         lines.push(message);
 
         var textMsg = lines.join('\n');
-        var waLink = 'https://wa.me/' + (waDigits || '6281234567890') + '?text=' + encodeURIComponent(textMsg);
+        var waAppLink = buildWhatsappAppUrl(waDigits, textMsg);
+        var waFallbackLink = buildWhatsappFallbackUrl(waDigits, textMsg);
         showToast(t('qcToastSent'), 'success');
-        try { window.open(waLink, '_blank', 'noopener,noreferrer'); } catch (err) {}
+        openWhatsappDirect(waAppLink, waFallbackLink);
         var form = byId('form-quick-contact');
         if (form) form.reset();
       }
