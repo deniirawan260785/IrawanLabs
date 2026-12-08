@@ -12,6 +12,7 @@
  * - CORS-Friendly JSON API (doPost) dengan Strict Allowlist 18 aksi untuk Vercel frontend.
  */
 
+var CALLMEBOT_APIKEY_PROP = 'IRAWAN_CALLMEBOT_APIKEY';
 var SHEET_NAMES = {
   MODUL: 'Estimasi Custom Web Apps',
   KASUS: 'Studi Kasus',
@@ -590,6 +591,22 @@ function saveEstimationLead(payload) {
       clientFeature
     );
 
+    // Notifikasi otomatis ke WhatsApp owner selalu memakai format Bahasa Indonesia yang rapi (persis Foto 1)
+    var ownerWaText = langCode === 'id'
+      ? waText
+      : buildLocalizedWhatsAppText_(
+          'id',
+          brandName,
+          idEstimasi,
+          adminModulNames.join(', '),
+          totalBiaya,
+          estimasiHari,
+          clientName,
+          clientContact,
+          clientFeature
+        );
+    var notifyResult = sendCallMeBotOwnerAlert_(nomorWa, ownerWaText);
+
     var waUrl = 'https://wa.me/' + nomorWa + '?text=' + encodeURIComponent(waText);
     var waAppUrl = 'whatsapp://send?phone=' + nomorWa + '&text=' + encodeURIComponent(waText);
 
@@ -603,7 +620,9 @@ function saveEstimationLead(payload) {
       nomorWa: nomorWa,
       waText: waText,
       waUrl: waUrl,
-      waAppUrl: waAppUrl
+      waAppUrl: waAppUrl,
+      waAutoSent: Boolean(notifyResult && notifyResult.ok),
+      waNotifyStatus: (notifyResult && notifyResult.status) ? notifyResult.status : 'error'
     };
   } catch (err) {
     return {
@@ -1230,6 +1249,35 @@ function normalizeWhatsAppNumber_(raw) {
   if (!digits) return '6281234567890';
   if (digits.indexOf('0') === 0) return '62' + digits.substring(1);
   return digits;
+}
+
+/**
+ * Mengirim notifikasi pesan teks ke WhatsApp Owner via CallMeBot API (non-blocking).
+ */
+function sendCallMeBotOwnerAlert_(nomorWa, messageText) {
+  try {
+    var props = PropertiesService.getScriptProperties();
+    var apiKey = String(props.getProperty(CALLMEBOT_APIKEY_PROP) || '').trim();
+    if (!apiKey) {
+      return { ok: false, status: 'missing_key', message: 'API Key CallMeBot belum diatur.' };
+    }
+    var digits = normalizeWhatsAppNumber_(nomorWa);
+    var endpoint = 'https://api.callmebot.com/whatsapp.php?phone=' + encodeURIComponent('+' + digits) +
+      '&text=' + encodeURIComponent(String(messageText || '')) +
+      '&apikey=' + encodeURIComponent(apiKey);
+    var resp = UrlFetchApp.fetch(endpoint, { method: 'get', muteHttpExceptions: true });
+    var code = resp.getResponseCode();
+    var body = String(resp.getContentText() || '');
+    var hasReject = /invalid|error|exceeded|blocked/i.test(body) && !/message queued/i.test(body);
+    if (code >= 200 && code < 300 && !hasReject) {
+      return { ok: true, status: 'sent', code: code };
+    }
+    Logger.log('CallMeBot HTTP ' + code + ': ' + body.substring(0, 200));
+    return { ok: false, status: 'error', code: code, detail: body.substring(0, 120) };
+  } catch (err) {
+    Logger.log('CallMeBot Exception: ' + err.message);
+    return { ok: false, status: 'error', detail: err.message };
+  }
 }
 
 function formatNumberId_(num) {
