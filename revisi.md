@@ -1,9 +1,8 @@
-# CATATAN PERUBAHAN & REVISI TERKINI (v2.15.0)
+# CATATAN PERUBAHAN & REVISI TERKINI (v2.15.1)
 
 Status: **SELESAI & TERVERIFIKASI** (Clean Context siap untuk sesi berikutnya)
 
-## Ringkasan Perubahan v2.15.0 (2026-12-09)
-- Perbaikan UI `#cek-harga` (*Estimasi Custom Web Apps*) pada [Index.html](file:///c:/Users/lenovo/.gemini/antigravity-ide/Project/Irawan%20Labs/Index.html):
-  1. **12 Ikon Modul Unik:** Menambahkan 6 ikon SVG vektor khusus (`barcode`, `gallery`, `camera`, `map`, `hosting`, `apk`) ke `MODULE_ICONS` plus `MODULE_ICON_ALIASES` & helper `resolveModuleIconSvg(mod)` yang otomatis mencocokkan nama/deskripsi modul saat `ikon_key` di Sheets masih kosong atau `'layers'`.
-  2. **Teks Utuh Anti-Potong:** Menghapus `line-clamp-1`, `line-clamp-2`, dan `truncate` di `renderModulesList()` agar judul, deskripsi, dan info prasyarat modul tampil utuh 100%.
-  3. **Fit 1 Layar Penuh Laptop:** Memadatkan `#cek-harga` (`space-y-1.5 lg:!py-2`, kontrol bar atas `p-2.5 sm:p-3`, input & tombol `!min-h-[32px]`, kartu `p-2 sm:p-2.5`, ikon `w-7 h-7`, teks `11.5px`/`10.5px`, `gap-1.5 sm:gap-2`) agar panel atas beserta seluruh 12 kartu (`3 × 4`) tampil penuh dalam 1 layar laptop.
+## Ringkasan Perubahan v2.15.1 (2026-12-09)
+- Memadatkan tata letak vertikal `#cek-harga` di [Index.html](file:///c:/Users/lenovo/.gemini/antigravity-ide/Project/Irawan%20Labs/Index.html) agar seluruh bar atas dan 4 baris kartu modul (`12` kartu) muat utuh pada layar laptop (`~600px` viewport) tanpa memotong baris ke-4:
+  - Membuat tombol `#btn-whatsapp-cta` tetap 1 baris (`lg:col-span-4 whitespace-nowrap`, sementara 3 input `3 + 3 + 2`) dan merampingkan bar atas (`p-2 sm:px-3 sm:py-2`, tinggi `!min-h-[30px]`).
+  - Memadatkan jarak `#cek-harga` (`lg:!py-1 space-y-1.5`), `gap-1.5` grid, padding kartu (`px-2 py-1.5 sm:px-2.5 sm:py-1.5`), tipografi penuh anti-potong (`11px` / `10px` `leading-[1.2]`), serta toggle (`scale-90 origin-top-right`).
