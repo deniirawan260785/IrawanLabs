@@ -1275,7 +1275,7 @@ function getPortfolioData(forceRefresh, lang) {
       return dataset;
     }
 
-    var pageLimit = 8;
+    var pageLimit = 4;
     var initialWorks = dataset.karya.slice(0, pageLimit);
 
     return {
@@ -1320,7 +1320,7 @@ function queryPortfolioKarya(params) {
     var keyword = String(opts.keyword || '').trim().toLowerCase();
     var limit = parseInt(opts.limit, 10);
     var offset = parseInt(opts.offset, 10);
-    if (isNaN(limit) || limit < 1 || limit > 50) limit = 8;
+    if (isNaN(limit) || limit < 1 || limit > 100) limit = 4;
     if (isNaN(offset) || offset < 0) offset = 0;
 
     var allLabelLower = String(SUPPORTED_LANGS[langCode].allCategory || 'Semua').toLowerCase();
@@ -1486,7 +1486,7 @@ function savePortfolioProfile(token, profileObj) {
       'ketersediaan', 'badge_kode', 'sla_maks_hari', 'harga_maksimal',
       'stat1_angka', 'stat1_label', 'stat2_angka', 'stat2_label',
       'stat3_angka', 'stat3_label', 'stat4_angka', 'stat4_label',
-      'kontak_intro', 'kontak_email', 'kontak_telepon', 'kontak_website'
+      'kontak_intro', 'kontak_telepon', 'kontak_website'
     ];
     var allowedMap = {};
     for (var a = 0; a < allowedKeys.length; a++) allowedMap[allowedKeys[a]] = true;

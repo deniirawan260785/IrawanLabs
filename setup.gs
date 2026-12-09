@@ -221,14 +221,15 @@ function cleanupLegacyDatabaseItems() {
     subheadline_hero: true,
     tagline_kecil: true,
     kontak_penutup: true,
-    disclaimer_harga: true
+    disclaimer_harga: true,
+    kontak_email: true
   };
 
   try {
     var ui = SpreadsheetApp.getUi();
     var confirm = ui.alert(
       'Konfirmasi Bersihkan Data Usang',
-      'Hapus tab usang (PaketPreset, PortfolioResume, PortfolioSkill jika ada) serta baris duplikat/usang di tab Beranda (nomor_wa, subheadline_hero, tagline_kecil, kontak_penutup, disclaimer_harga, About/Layanan) sekarang?',
+      'Hapus tab usang (PaketPreset, PortfolioResume, PortfolioSkill jika ada) serta baris duplikat/usang di tab Beranda (nomor_wa, subheadline_hero, tagline_kecil, kontak_penutup, disclaimer_harga, kontak_email, About/Layanan) sekarang?',
       ui.ButtonSet.YES_NO
     );
     if (confirm !== ui.Button.YES) {
@@ -564,7 +565,6 @@ function getDatabaseSchemas_() {
         ['stat4_angka', '99%', 'Angka pencapaian statistik 4.'],
         ['stat4_label', 'TEPAT WAKTU SLA', 'Label statistik 4.'],
         ['kontak_intro', 'Tertarik mendiskusikan sistem operasional untuk bisnis Anda? Hubungi saya langsung melalui saluran di bawah ini.', 'Teks pembuka bagian Kontak.'],
-        ['kontak_email', 'irawanlabs@example.com', 'Alamat email kontak profesional.'],
         ['kontak_telepon', '+62 812-3456-7890', 'Nomor telepon & WhatsApp utama (dipakai di Kontak dan Checkout Estimasi).'],
         ['kontak_website', 'irawanlabs.vercel.app', 'Tautan website atau profil bisnis.'],
         ['nama_brand', 'Irawan Labs', 'Nama brand utama yang tampil pada Header, Footer, dan pesan WhatsApp.'],
