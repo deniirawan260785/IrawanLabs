@@ -32,8 +32,6 @@ function onOpen() {
       .addItem('4. Bersihkan Cache 6 Bahasa', 'clearAppCache')
       .addItem('5. Bersihkan Tab & Data Usang (Konfirmasi)', 'cleanupLegacyDatabaseItems')
       .addItem('6. Migrasi & Gabung Nama Tab Sesuai Menu Web (Aman)', 'migrateTabsToWebMenuNames')
-      .addSeparator()
-      .addItem('7. Atur API Key WhatsApp CallMeBot (Notif Owner)', 'promptSetCallMeBotApiKey_')
       .addToUi();
   } catch (e) {
     // Abaikan jika dijalankan di luar konteks UI Google Sheets
@@ -124,58 +122,6 @@ function setupAdminAccount(username, password) {
     ok: true,
     username: cleanUser,
     message: 'Kredensial admin "' + cleanUser + '" tersimpan aman (SHA-256 + salt).'
-  };
-}
-
-/**
- * Dialog menu Google Sheets untuk menyetel & mengetes API Key CallMeBot WhatsApp Owner.
- */
-function promptSetCallMeBotApiKey_() {
-  var ui = SpreadsheetApp.getUi();
-  var resp = ui.prompt(
-    'Atur API Key WhatsApp CallMeBot (Notif Owner)',
-    'Langkah aktivasi:\n' +
-    '1. Simpan kontak bot CallMeBot (lihat nomor aktif di callmebot.com) di HP WhatsApp Owner.\n' +
-    '2. Kirim chat: I allow callmebot to send me messages\n' +
-    '3. Masukkan kode apikey balasan dari CallMeBot di bawah ini:',
-    ui.ButtonSet.OK_CANCEL
-  );
-  if (resp.getSelectedButton() !== ui.Button.OK) return;
-  var res = setupCallMeBotApiKey(resp.getResponseText());
-  ui.alert(res.message);
-}
-
-/**
- * Menyimpan API Key CallMeBot ke ScriptProperties dan mengirim tes notif ke WA Owner
- * sekaligus memicu persetujuan izin External Request (UrlFetchApp).
- */
-function setupCallMeBotApiKey(apiKey) {
-  var cleanKey = String(apiKey || '').trim();
-  if (!cleanKey) {
-    return { ok: false, message: 'API Key CallMeBot tidak boleh kosong.' };
-  }
-  PropertiesService.getScriptProperties().setProperty(CALLMEBOT_APIKEY_PROP, cleanKey);
-
-  var ownerWa = '6281234567890';
-  try {
-    var ds = loadBaseDataset_();
-    if (ds && ds.pengaturan) {
-      ownerWa = normalizeWhatsAppNumber_(ds.pengaturan.kontak_telepon || ds.pengaturan.nomor_wa || '');
-    }
-  } catch (e) {}
-
-  var testMsg = '[TES Irawan Labs] Koneksi notifikasi pesanan otomatis via CallMeBot ke WA Owner (+' + ownerWa + ') berhasil diaktifkan.';
-  var sendRes = sendCallMeBotOwnerAlert_(ownerWa, testMsg);
-  if (sendRes && sendRes.ok) {
-    return {
-      ok: true,
-      message: 'API Key CallMeBot tersimpan & pesan tes berhasil dikirim ke +' + ownerWa + '.'
-    };
-  }
-  return {
-    ok: true,
-    warning: true,
-    message: 'API Key tersimpan, namun tes kirim gagal (' + (sendRes && sendRes.detail ? sendRes.detail : 'cek nomor kontak & apikey') + ').'
   };
 }
 
