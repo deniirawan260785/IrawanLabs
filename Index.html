@@ -1472,13 +1472,6 @@
               <span class="block w-full h-4 cyber-skeleton mb-1.5"></span>
               <span class="block w-3/4 h-4 cyber-skeleton"></span>
             </p>
-
-            <div class="pt-1 flex flex-wrap gap-2.5">
-              <a id="btn-contact-direct-wa" href="#cek-harga" class="btn-cyan text-xs sm:text-sm">
-                <span data-i18n="contactDirectWa">Diskusikan via WhatsApp</span>
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
-              </a>
-            </div>
           </div>
 
           <!-- Col 2: 3 Contact Metadata Rows -->
@@ -1516,7 +1509,10 @@
 
           <!-- Col 3: Quick Message Form -> WhatsApp -->
           <form id="form-quick-contact" class="lg:col-span-4 space-y-3">
-            <input id="qc-name" type="text" required maxlength="80" class="cyber-input" placeholder="Nama Anda">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <input id="qc-name" type="text" required maxlength="80" class="cyber-input" placeholder="Nama Anda">
+              <input id="qc-contact" type="text" required aria-required="true" maxlength="60" class="cyber-input" placeholder="Kontak / WhatsApp *">
+            </div>
             <input id="qc-subject" type="text" maxlength="120" class="cyber-input" placeholder="Subjek Proyek">
             <textarea id="qc-message" rows="3" required maxlength="600" class="cyber-input" placeholder="Ceritakan kebutuhan aplikasi operasional Anda..."></textarea>
             <button type="submit" class="btn-cyan w-full !min-h-[44px] text-xs sm:text-sm">
@@ -1982,7 +1978,6 @@
           "testiTitle": "Kata Klien Kami",
           "numbersTitle": "Dalam Angka",
           "contactHeading": "Mari Bangun Sistem Anda",
-          "contactDirectWa": "Diskusikan via WhatsApp",
           "btnSendQuickMsg": "Kirim Pesan via WhatsApp",
           "qcNamePh": "Nama Anda",
           "qcSubjectPh": "Subjek Proyek",
@@ -2142,7 +2137,6 @@
           "testiTitle": "What Clients Say",
           "numbersTitle": "By The Numbers",
           "contactHeading": "Let's Build Something Great",
-          "contactDirectWa": "Chat on WhatsApp",
           "btnSendQuickMsg": "Send Message via WhatsApp",
           "qcNamePh": "Your Name",
           "qcSubjectPh": "Project Subject",
@@ -2302,7 +2296,6 @@
           "testiTitle": "客户评价",
           "numbersTitle": "核心数据",
           "contactHeading": "携手打造高效系统",
-          "contactDirectWa": "通过 WhatsApp 沟通",
           "btnSendQuickMsg": "通过 WhatsApp 发送消息",
           "qcNamePh": "您的姓名",
           "qcSubjectPh": "项目主题",
@@ -2462,7 +2455,6 @@
           "testiTitle": "お客様の声",
           "numbersTitle": "実績サマリー",
           "contactHeading": "プロジェクトのご相談",
-          "contactDirectWa": "WhatsApp で相談する",
           "btnSendQuickMsg": "WhatsApp で送信する",
           "qcNamePh": "お名前",
           "qcSubjectPh": "件名・プロジェクト概要",
@@ -2622,7 +2614,6 @@
           "testiTitle": "Khách Hàng Đánh Giá",
           "numbersTitle": "Con Số Nổi Bật",
           "contactHeading": "Cùng Xây Dựng Hệ Thống",
-          "contactDirectWa": "Trao Đổi Qua WhatsApp",
           "btnSendQuickMsg": "Gửi Tin Nhắn Qua WhatsApp",
           "qcNamePh": "Tên của bạn",
           "qcSubjectPh": "Chủ đề dự án",
@@ -2782,7 +2773,6 @@
           "testiTitle": "고객 후기",
           "numbersTitle": "주요 성과 지표",
           "contactHeading": "함께 프로젝트를 시작해 보십시오",
-          "contactDirectWa": "WhatsApp으로 상담하기",
           "btnSendQuickMsg": "WhatsApp으로 메시지 보내기",
           "qcNamePh": "성함",
           "qcSubjectPh": "프로젝트 주제",
@@ -3379,9 +3369,14 @@
         }
 
         var qcName = byId('qc-name');
+        var qcContact = byId('qc-contact');
         var qcSubj = byId('qc-subject');
         var qcMsg = byId('qc-message');
         if (qcName) qcName.setAttribute('placeholder', t('qcNamePh'));
+        if (qcContact) {
+          qcContact.setAttribute('placeholder', t('clientContactPh'));
+          qcContact.setAttribute('aria-label', t('clientContactPh'));
+        }
         if (qcSubj) qcSubj.setAttribute('placeholder', t('qcSubjectPh'));
         if (qcMsg) qcMsg.setAttribute('placeholder', t('qcMessagePh'));
 
@@ -4478,30 +4473,42 @@
 
         var phoneLink = byId('pf-contact-phone-link');
         var webLink = byId('pf-contact-website-link');
-        var directWa = byId('btn-contact-direct-wa');
         var heroWa = byId('hero-icon-wa');
         var heroWeb = byId('hero-icon-web');
 
         if (webLink) webLink.setAttribute('href', webUrl);
         if (heroWeb) heroWeb.setAttribute('href', webUrl);
         applySmartWaAnchor(phoneLink, waDigits, '', '#cek-harga');
-        applySmartWaAnchor(directWa, waDigits, '', '#cek-harga');
         applySmartWaAnchor(heroWa, waDigits, '', '#cek-harga');
       }
 
       function handleQuickContactSubmit(e) {
         e.preventDefault();
         var name = getInputVal('qc-name');
+        var contact = getInputVal('qc-contact');
         var subject = getInputVal('qc-subject');
         var message = getInputVal('qc-message');
-        if (!name || !message) return;
+        if (!name) {
+          var qcNameEl = byId('qc-name');
+          if (qcNameEl) qcNameEl.focus();
+          showToast(t('toastNeedClientInfo'), 'warn');
+          return;
+        }
+        if (!contact) {
+          var qcContactEl = byId('qc-contact');
+          if (qcContactEl) qcContactEl.focus();
+          showToast(t('toastNeedClientInfo'), 'warn');
+          return;
+        }
+        if (!message) return;
 
         var waDigits = getOwnerWaDigits() || '6281234567890';
 
         var lines = [
           t('qcWaIntro'),
           '',
-          t('metaName') + ': ' + name
+          t('metaName') + ': ' + name,
+          t('clientContactPh').replace(/\s*\*$/, '') + ': ' + contact
         ];
         if (subject) lines.push(t('qcSubjectPh') + ': ' + subject);
         lines.push('');

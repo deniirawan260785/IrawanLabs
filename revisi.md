@@ -1,7 +1,8 @@
-# CATATAN PERUBAHAN & REVISI TERKINI (v2.16.0)
+# CATATAN PERUBAHAN & REVISI TERKINI (v2.17.0)
 
 Status: **SELESAI & TERVERIFIKASI** (Clean Context siap untuk sesi berikutnya)
 
-## Ringkasan Perubahan v2.16.0 (2026-12-09)
-- **Penghapusan Bersih Semua Email:** Menghapus `#hero-icon-email`, `#pf-contact-email-link`/`#pf-contact-email`, `#qc-email`, `#ep-kontak-email`, kunci `qcEmailPh` di 6 bahasa `I18N` (`158` kunci), serta `kontak_email` dari `Code.gs` & `setup.gs` (`Beranda` `24` kunci aktif + `kontak_email: true` di `cleanupLegacyDatabaseItems()`).
-- **Menu Karya 1 Baris + Muat Semua Sekaligus (Opsi B):** Memperbarui `pageLimit = 4` di [Code.gs](file:///c:/Users/lenovo/.gemini/antigravity-ide/Project/Irawan%20Labs/Code.gs) & `limit: 4` di [Index.html](file:///c:/Users/lenovo/.gemini/antigravity-ide/Project/Irawan%20Labs/Index.html) (`lg:grid-cols-4` tampil **1 baris awal / 4 karya**), serta mengonfigurasi klik `#btn-pf-load-more` agar sekali klik memuat semua sisa karya (`limit: 100`).
+## Ringkasan Perubahan v2.17.0 (2026-12-09)
+- Pembaruan seksi `#kontak` pada [Index.html](file:///c:/Users/lenovo/.gemini/antigravity-ide/Project/Irawan%20Labs/Index.html):
+  1. Menghapus tombol `#btn-contact-direct-wa` (*Diskusikan via WhatsApp*), referensinya di `renderContactQuickLinks()`, serta kunci `contactDirectWa` (`157` kunci `I18N` × 6 bahasa).
+  2. Menambahkan input wajib **`Kontak / WhatsApp *`** (`#qc-contact`, `required`) di samping `Nama Anda` (`#qc-name`) pada `#form-quick-contact` (`sm:grid-cols-2`), diperbarui di `applyLanguage()` (`clientContactPh`) serta divalidasi & dikirim dalam pesan WhatsApp pada `handleQuickContactSubmit()`.
