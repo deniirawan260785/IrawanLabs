@@ -571,6 +571,9 @@ function getDatabaseSchemas_() {
         ['sla_min_hari', '2', 'Batas minimal estimasi durasi pengerjaan (hari kerja).'],
         ['sla_maks_hari', '5', 'Batas maksimal estimasi durasi pengerjaan paralel agar selaras dengan SLA (dapat diedit Admin).'],
         ['harga_maksimal', '1000000', 'Batas maksimal total estimasi harga Custom Web Apps dalam Rupiah (dapat diedit Admin).'],
+        ['diskon_tipe', 'percent', 'Mode diskon estimasi custom web: percent (%) atau nominal (Rp).'],
+        ['diskon_nilai', '0', 'Besaran diskon yang diatur Admin (isi 0 untuk menonaktifkan diskon).'],
+        ['diskon_min_harga', '200000', 'Syarat minimal total estimasi sebelum diskon berlaku (minimal Rp200.000).'],
         ['garansi_bulan', '3', 'Durasi garansi perbaikan bug dalam bulan.']
       ]
     },

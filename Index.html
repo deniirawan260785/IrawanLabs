@@ -1297,6 +1297,8 @@
                   0
                 </span>
                 <span id="summary-preset-label" class="text-[10.5px] font-bold text-muted">-</span>
+                <span id="summary-discount-hint" class="hidden px-2 py-0.5 rounded-full text-[9.5px] font-bold text-cyan-accent"
+                  style="background: rgba(34, 211, 238, 0.12); border: 1px solid rgba(34, 211, 238, 0.28);"></span>
               </div>
               <p class="text-[10.5px] text-muted leading-tight" data-i18n="calcSubtitle">
                 Aktifkan sakelar modul sesuai kebutuhan alur kerja tim Anda.
@@ -1304,12 +1306,15 @@
             </div>
           </div>
 
-          <!-- Right: Estimasi Harga Inline + Tombol Reset -->
+          <!-- Right: Estimasi Harga Inline + Tombol Reset & Admin Diskon -->
           <div class="flex flex-wrap items-center gap-1.5 shrink-0">
-            <div class="bento-subcard px-2.5 py-0.5 flex flex-wrap items-center gap-x-2.5 gap-y-0.5">
+            <div class="bento-subcard px-2.5 py-0.5 flex flex-wrap items-center gap-x-2 gap-y-0.5">
               <div class="flex items-baseline gap-1.5">
                 <span class="text-[10.5px] font-bold text-muted" data-i18n="startingFrom">Mulai dari</span>
+                <span id="summary-original-price" class="hidden text-[11px] font-bold text-soft line-through tabular-nums leading-none">Rp0</span>
                 <span id="summary-total-price" class="text-base sm:text-lg font-extrabold tracking-tight cyan-gradient-text tabular-nums leading-none">Rp0</span>
+                <span id="summary-discount-badge" class="hidden px-1.5 py-0.5 rounded-full text-[9.5px] font-extrabold text-emerald-300 leading-none"
+                  style="background: rgba(16, 185, 129, 0.16); border: 1px solid rgba(16, 185, 129, 0.40);">-</span>
               </div>
               <span class="hidden sm:inline-block w-px h-3.5 bg-white/15"></span>
               <div class="inline-flex items-center gap-1 text-[10.5px] font-bold text-main">
@@ -1324,6 +1329,11 @@
             <button id="btn-reset-estimator" type="button" class="btn-glass !min-h-[30px] !py-0.5 !px-2.5 text-[11px] font-extrabold">
               <svg class="text-cyan-accent" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"></polyline><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path></svg>
               <span data-i18n="btnResetBase">Reset</span>
+            </button>
+
+            <button id="btn-edit-discount" type="button" class="pf-admin-only hidden btn-glass !min-h-[30px] !py-0.5 !px-2.5 text-[11px] font-extrabold">
+              <svg class="text-cyan-accent" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path><line x1="7" y1="7" x2="7.01" y2="7"></line></svg>
+              <span data-i18n="btnSetDiscount">Atur Diskon</span>
             </button>
           </div>
         </div>
@@ -1850,6 +1860,52 @@
     </div>
   </div>
 
+  <!-- Modal 7: Pengaturan Diskon Estimasi Custom Web Apps (Admin Only) -->
+  <div id="modal-edit-discount" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-panel !max-w-lg animate-fade-up">
+      <div class="flex items-center justify-between gap-2 pb-4 border-b border-soft">
+        <div>
+          <h3 class="text-base font-extrabold text-main">Atur Diskon Estimasi Custom Web</h3>
+          <p class="text-[11px] text-muted">Atur diskon persentase (%) atau nominal (Rp) dengan batas minimal Rp200.000.</p>
+        </div>
+        <button type="button" data-close-modal="modal-edit-discount" class="btn-icon-glass !w-9 !h-9 shrink-0" aria-label="Tutup">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+      <form id="form-edit-discount" class="mt-4 space-y-3.5">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="ed-tipe" class="block text-xs font-bold text-muted mb-1">Mode Diskon</label>
+            <select id="ed-tipe" class="cyber-input">
+              <option value="percent">Persentase (%)</option>
+              <option value="nominal">Nominal Potongan (Rp)</option>
+            </select>
+          </div>
+          <div>
+            <label id="ed-nilai-label" for="ed-nilai" class="block text-xs font-bold text-muted mb-1">Nilai Diskon (%)</label>
+            <div class="flex items-center gap-2">
+              <input id="ed-nilai" type="number" min="0" step="1" class="cyber-input flex-1" placeholder="0" required>
+              <button id="btn-clear-discount" type="button" class="btn-glass !min-h-[42px] !px-3 text-[11px] font-bold shrink-0">Matikan (0)</button>
+            </div>
+          </div>
+        </div>
+        <div>
+          <label for="ed-min-harga" class="block text-xs font-bold text-muted mb-1">Minimal Total Estimasi Sebelum Diskon (Rp — Minimal 200.000)</label>
+          <input id="ed-min-harga" type="number" min="200000" step="25000" class="cyber-input" placeholder="200000" required>
+          <p class="text-[11px] text-soft mt-1">Diskon hanya aktif jika total estimasi mencapai batas minimal ini, dan harga akhir setelah diskon dijaga minimal tetap Rp200.000.</p>
+        </div>
+        <div id="ed-preview-box" class="bento-subcard p-3 text-xs space-y-1">
+          <p class="font-extrabold text-cyan-accent">Simulasi Hitungan</p>
+          <p id="ed-preview-text" class="text-[11.5px] text-muted leading-relaxed">-</p>
+        </div>
+        <div class="flex items-center justify-end gap-2 pt-2">
+          <button type="button" data-close-modal="modal-edit-discount" class="btn-glass !min-h-[40px] !py-2 text-xs" data-i18n="pfBtnCancel">Batal</button>
+          <button id="btn-save-discount" type="submit" class="btn-cyan !min-h-[40px] !py-2 text-xs" data-i18n="pfBtnSave">Simpan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <!-- ====================================================================== -->
   <!-- VANILLA JAVASCRIPT (6-LANG I18N, DARK/LIGHT, BENTO SPA, 21-RPC BRIDGE) -->
   <!-- ====================================================================== -->
@@ -2069,7 +2125,11 @@
           "pfModalAddProcess": "Tambah Langkah Proses Kerja",
           "pfModalEditProcess": "Edit Langkah Proses Kerja",
           "pfBtnCardDemo": "Demo",
-          "pfDemoUnavailable": "Link demo belum tersedia"
+          "pfDemoUnavailable": "Link demo belum tersedia",
+          "btnSetDiscount": "Atur Diskon",
+          "discountSavePrefix": "Hemat",
+          "discountPromoMinPrefix": "Promo mulai",
+          "discountSaved": "Pengaturan diskon estimasi berhasil disimpan."
         },
         "en": {
           "badge": "EN",
@@ -2215,7 +2275,11 @@
           "pfModalAddProcess": "Add Work Process Step",
           "pfModalEditProcess": "Edit Work Process Step",
           "pfBtnCardDemo": "Demo",
-          "pfDemoUnavailable": "Demo link unavailable"
+          "pfDemoUnavailable": "Demo link unavailable",
+          "btnSetDiscount": "Set Discount",
+          "discountSavePrefix": "Save",
+          "discountPromoMinPrefix": "Promo min.",
+          "discountSaved": "Discount settings saved."
         },
         "zh-CN": {
           "badge": "中文",
@@ -2361,7 +2425,11 @@
           "pfModalAddProcess": "新增流程步骤",
           "pfModalEditProcess": "编辑流程步骤",
           "pfBtnCardDemo": "在线演示",
-          "pfDemoUnavailable": "演示链接暂不可用"
+          "pfDemoUnavailable": "演示链接暂不可用",
+          "btnSetDiscount": "设置折扣",
+          "discountSavePrefix": "省",
+          "discountPromoMinPrefix": "满额优惠",
+          "discountSaved": "折扣设置已保存。"
         },
         "ja": {
           "badge": "日本語",
@@ -2507,7 +2575,11 @@
           "pfModalAddProcess": "開発プロセスを追加",
           "pfModalEditProcess": "開発プロセスを編集",
           "pfBtnCardDemo": "デモ",
-          "pfDemoUnavailable": "デモリンクはまだありません"
+          "pfDemoUnavailable": "デモリンクはまだありません",
+          "btnSetDiscount": "割引設定",
+          "discountSavePrefix": "割引",
+          "discountPromoMinPrefix": "特典対象",
+          "discountSaved": "割引設定を保存いたしました。"
         },
         "vi": {
           "badge": "VI",
@@ -2653,7 +2725,11 @@
           "pfModalAddProcess": "Thêm Bước Quy Trình",
           "pfModalEditProcess": "Chỉnh Sửa Bước Quy Trình",
           "pfBtnCardDemo": "Demo",
-          "pfDemoUnavailable": "Chưa có liên kết demo"
+          "pfDemoUnavailable": "Chưa có liên kết demo",
+          "btnSetDiscount": "Cài Đặt Giảm Giá",
+          "discountSavePrefix": "Tiết kiệm",
+          "discountPromoMinPrefix": "Ưu đãi từ",
+          "discountSaved": "Đã lưu cài đặt giảm giá."
         },
         "ko": {
           "badge": "한국어",
@@ -2799,7 +2875,11 @@
           "pfModalAddProcess": "개발 단계 추가",
           "pfModalEditProcess": "개발 단계 편집",
           "pfBtnCardDemo": "데모",
-          "pfDemoUnavailable": "데모 링크가 아직 없습니다"
+          "pfDemoUnavailable": "데모 링크가 아직 없습니다",
+          "btnSetDiscount": "할인 설정",
+          "discountSavePrefix": "할인",
+          "discountPromoMinPrefix": "할인 기준",
+          "discountSaved": "할인 설정이 저장되었습니다."
         }
       };
 
@@ -4005,6 +4085,40 @@
         showToast(t('toastReset'), 'success');
       }
 
+      function computeEstimateDiscountBreakdown(rawTotalCost, cfgOverride) {
+        var cfg = cfgOverride || STATE.pengaturan || {};
+        var maxHargaRaw = String(cfg.harga_maksimal || '').replace(/[^0-9]/g, '');
+        var maxHarga = parseInt(maxHargaRaw, 10);
+        if (isNaN(maxHarga) || maxHarga <= 0) maxHarga = 1000000;
+
+        var basePrice = Math.min(maxHarga, Math.max(0, Number(rawTotalCost) || 0));
+        var floorPrice = 200000;
+        var diskonTipe = String(cfg.diskon_tipe || 'percent').trim().toLowerCase() === 'nominal' ? 'nominal' : 'percent';
+        var diskonNilai = parseInt(String(cfg.diskon_nilai || '0').replace(/[^0-9]/g, ''), 10) || 0;
+        var diskonMinHarga = parseInt(String(cfg.diskon_min_harga || '').replace(/[^0-9]/g, ''), 10);
+        if (isNaN(diskonMinHarga) || diskonMinHarga < floorPrice) diskonMinHarga = floorPrice;
+        if (diskonTipe === 'percent' && diskonNilai > 99) diskonNilai = 99;
+
+        var rawDiscount = 0;
+        var appliedDiscount = 0;
+        if (diskonNilai > 0 && basePrice >= diskonMinHarga) {
+          rawDiscount = diskonTipe === 'nominal'
+            ? diskonNilai
+            : Math.round((basePrice * diskonNilai) / 100);
+          var maxAllowed = Math.max(0, basePrice - floorPrice);
+          appliedDiscount = Math.min(rawDiscount, maxAllowed);
+        }
+
+        return {
+          basePrice: basePrice,
+          finalPrice: basePrice - appliedDiscount,
+          appliedDiscount: appliedDiscount,
+          diskonTipe: diskonTipe,
+          diskonNilai: diskonNilai,
+          diskonMinHarga: diskonMinHarga
+        };
+      }
+
       function recalculateEstimate() {
         var selected = [];
         var totalCost = 0;
@@ -4021,16 +4135,44 @@
         var slaMax = parseInt(STATE.pengaturan.sla_maks_hari || STATE.pengaturan.sla_hari_max, 10) || 5;
         if (slaMax < slaMin) slaMax = slaMin;
 
-        var maxHargaRaw = String(STATE.pengaturan.harga_maksimal || '').replace(/[^0-9]/g, '');
-        var maxHarga = parseInt(maxHargaRaw, 10);
-        if (isNaN(maxHarga) || maxHarga <= 0) maxHarga = 1000000;
-
-        var cappedCost = Math.min(maxHarga, totalCost);
+        var pricing = computeEstimateDiscountBreakdown(totalCost);
         var cappedDays = Math.min(slaMax, Math.max(slaMin, rawDays || slaMin));
 
         setText('summary-preset-label', STATE.activePresetName || t('presetBaseName'));
         setText('summary-module-count', selected.length + ' ' + t('moduleCountUnit'));
-        setText('summary-total-price', formatCurrency(cappedCost));
+        setText('summary-total-price', formatCurrency(pricing.finalPrice));
+
+        var origEl = byId('summary-original-price');
+        var badgeEl = byId('summary-discount-badge');
+        var hintEl = byId('summary-discount-hint');
+        if (pricing.appliedDiscount > 0) {
+          if (origEl) {
+            origEl.textContent = formatCurrency(pricing.basePrice);
+            origEl.classList.remove('hidden');
+          }
+          if (badgeEl) {
+            var badgeVal = pricing.diskonTipe === 'percent' && pricing.appliedDiscount === Math.round((pricing.basePrice * pricing.diskonNilai) / 100)
+              ? (pricing.diskonNilai + '%')
+              : formatCurrency(pricing.appliedDiscount);
+            badgeEl.textContent = t('discountSavePrefix') + ' ' + badgeVal;
+            badgeEl.classList.remove('hidden');
+          }
+          if (hintEl) hintEl.classList.add('hidden');
+        } else {
+          if (origEl) origEl.classList.add('hidden');
+          if (badgeEl) badgeEl.classList.add('hidden');
+          if (hintEl) {
+            if (pricing.diskonNilai > 0) {
+              var promoVal = pricing.diskonTipe === 'percent'
+                ? (pricing.diskonNilai + '%')
+                : formatCurrency(pricing.diskonNilai);
+              hintEl.textContent = t('discountPromoMinPrefix') + ' ' + formatCurrency(pricing.diskonMinHarga) + ' (-' + promoVal + ')';
+              hintEl.classList.remove('hidden');
+            } else {
+              hintEl.classList.add('hidden');
+            }
+          }
+        }
 
         var workText = selected.length > 0
           ? t('estWorkPrefix') + ' ' + cappedDays + ' ' + t('estWorkSuffix')
@@ -4491,6 +4633,93 @@
         var inlineData = getInputVal(prefix + '-data');
         if (inlineData) return inlineData;
         return getInputVal(prefix + '-url');
+      }
+
+      function updateDiscountModalPreview() {
+        var tipeEl = byId('ed-tipe');
+        var nilaiEl = byId('ed-nilai');
+        var minEl = byId('ed-min-harga');
+        var lblEl = byId('ed-nilai-label');
+        var prevEl = byId('ed-preview-text');
+        if (!tipeEl || !nilaiEl || !minEl) return;
+
+        var tipe = tipeEl.value === 'nominal' ? 'nominal' : 'percent';
+        if (lblEl) {
+          lblEl.textContent = tipe === 'nominal' ? 'Nominal Diskon (Rp)' : 'Persentase Diskon (%)';
+        }
+        nilaiEl.max = tipe === 'percent' ? '99' : '';
+        nilaiEl.step = tipe === 'percent' ? '1' : '10000';
+
+        var mockCfg = {
+          harga_maksimal: STATE.pengaturan.harga_maksimal || '1000000',
+          diskon_tipe: tipe,
+          diskon_nilai: nilaiEl.value || '0',
+          diskon_min_harga: minEl.value || '200000'
+        };
+        var ex300 = computeEstimateDiscountBreakdown(300000, mockCfg);
+        var ex500 = computeEstimateDiscountBreakdown(500000, mockCfg);
+        if (prevEl) {
+          if (ex300.diskonNilai <= 0) {
+            prevEl.textContent = 'Diskon nonaktif (0). Harga normal berlaku tanpa potongan.';
+          } else {
+            prevEl.textContent =
+              'Syarat minimal >= ' + formatCurrency(ex300.diskonMinHarga) +
+              ' | Contoh Rp300rb -> ' + formatCurrency(ex300.finalPrice) +
+              ' | Contoh Rp500rb -> ' + formatCurrency(ex500.finalPrice) +
+              ' (lantai minimal tetap Rp200.000).';
+          }
+        }
+      }
+
+      function openEditDiscountModal() {
+        fetchAdminMasterAndRun(function (master) {
+          var p = (master && master.profil) || {};
+          var cfg = STATE.pengaturan || {};
+          var rawTipe = p.diskon_tipe !== undefined ? p.diskon_tipe : cfg.diskon_tipe;
+          var rawNilai = p.diskon_nilai !== undefined ? p.diskon_nilai : cfg.diskon_nilai;
+          var rawMin = p.diskon_min_harga !== undefined ? p.diskon_min_harga : cfg.diskon_min_harga;
+          setInputVal('ed-tipe', String(rawTipe || '').toLowerCase() === 'nominal' ? 'nominal' : 'percent');
+          setInputVal('ed-nilai', String(rawNilai || '0').replace(/[^0-9]/g, '') || '0');
+          var minParsed = parseInt(String(rawMin || '').replace(/[^0-9]/g, ''), 10);
+          setInputVal('ed-min-harga', String(isNaN(minParsed) || minParsed < 200000 ? 200000 : minParsed));
+          updateDiscountModalPreview();
+          openModal('modal-edit-discount');
+        });
+      }
+
+      function handleSaveDiscountSubmit(e) {
+        e.preventDefault();
+        var btn = byId('btn-save-discount');
+        if (btn) { btn.disabled = true; btn.textContent = t('pfSaving'); }
+
+        var tipe = getInputVal('ed-tipe') === 'nominal' ? 'nominal' : 'percent';
+        var nilai = parseInt(String(getInputVal('ed-nilai') || '0').replace(/[^0-9]/g, ''), 10) || 0;
+        if (tipe === 'percent' && nilai > 99) nilai = 99;
+        var minHarga = parseInt(String(getInputVal('ed-min-harga') || '').replace(/[^0-9]/g, ''), 10) || 0;
+        if (minHarga < 200000) minHarga = 200000;
+
+        var payload = {
+          diskon_tipe: tipe,
+          diskon_nilai: String(Math.max(0, nilai)),
+          diskon_min_harga: String(minHarga)
+        };
+
+        window.google.script.run
+          .withSuccessHandler(function (res) {
+            if (btn) { btn.disabled = false; btn.textContent = t('pfBtnSave'); }
+            if (!res || !res.ok) {
+              if (res && res.unauthorized) { handleUnauthorizedAdmin(res.message); return; }
+              showToast((res && res.message) ? res.message : t('errGeneric'), 'error');
+              return;
+            }
+            closeModal('modal-edit-discount');
+            afterAdminMutationSuccess(t('discountSaved'), true);
+          })
+          .withFailureHandler(function (err) {
+            if (btn) { btn.disabled = false; btn.textContent = t('pfBtnSave'); }
+            showToast((err && err.message) ? err.message : t('errConnLost'), 'error');
+          })
+          .savePortfolioProfile(STATE.adminToken, payload);
       }
 
       // === ADMIN CRUD: 1. PROFILE ===
@@ -5211,6 +5440,24 @@
         if (fTesti) fTesti.addEventListener('submit', handleSaveTestiSubmit);
         var fProc = byId('form-edit-process');
         if (fProc) fProc.addEventListener('submit', handleSaveProcessSubmit);
+
+        var btnEditDisc = byId('btn-edit-discount');
+        if (btnEditDisc) btnEditDisc.addEventListener('click', openEditDiscountModal);
+        var btnClearDisc = byId('btn-clear-discount');
+        if (btnClearDisc) {
+          btnClearDisc.addEventListener('click', function () {
+            setInputVal('ed-nilai', '0');
+            updateDiscountModalPreview();
+          });
+        }
+        var edTipe = byId('ed-tipe');
+        if (edTipe) edTipe.addEventListener('change', updateDiscountModalPreview);
+        var edNilai = byId('ed-nilai');
+        if (edNilai) edNilai.addEventListener('input', updateDiscountModalPreview);
+        var edMin = byId('ed-min-harga');
+        if (edMin) edMin.addEventListener('input', updateDiscountModalPreview);
+        var fDisc = byId('form-edit-discount');
+        if (fDisc) fDisc.addEventListener('submit', handleSaveDiscountSubmit);
 
         bindImageUploadInput('ep-foto', 900);
         bindImageUploadInput('ew-gambar', 1200);

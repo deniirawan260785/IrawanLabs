@@ -518,10 +518,8 @@ function saveEstimationLead(payload) {
     if (isNaN(slaMin) || slaMin < 1) slaMin = 2;
     if (isNaN(slaMaks) || slaMaks < slaMin) slaMaks = 5;
 
-    var maxHarga = parseInt(String(baseDataset.pengaturan.harga_maksimal || '').replace(/[^0-9]/g, ''), 10);
-    if (isNaN(maxHarga) || maxHarga <= 0) maxHarga = 1000000;
-
-    totalBiaya = Math.min(maxHarga, totalBiaya);
+    var pricing = calculateEstimationPricing_(baseDataset.pengaturan, totalBiaya);
+    totalBiaya = pricing.finalPrice;
     var estimasiHari = Math.min(slaMaks, Math.max(slaMin, rawHari));
     var presetName = sanitizeTextInput_(input.presetName || 'Kustom', 80) || 'Kustom';
 
@@ -550,6 +548,9 @@ function saveEstimationLead(payload) {
     var idEstimasi = generateNextEstimationId_(leadSheet, now, tz);
     var waktuStr = Utilities.formatDate(now, tz, 'yyyy-MM-dd HH:mm:ss');
     var presetAdminLabel = langCode === 'id' ? presetName : presetName + ' [' + langCode.toUpperCase() + ']';
+    if (pricing.appliedDiscount > 0) {
+      presetAdminLabel += ' [Diskon Rp' + formatNumberId_(pricing.appliedDiscount) + ']';
+    }
 
     var newRow = [
       idEstimasi,
@@ -585,7 +586,8 @@ function saveEstimationLead(payload) {
       estimasiHari,
       clientName,
       clientContact,
-      clientFeature
+      clientFeature,
+      pricing
     );
 
     var waUrl = 'https://wa.me/' + nomorWa + '?text=' + encodeURIComponent(waText);
@@ -595,6 +597,8 @@ function saveEstimationLead(payload) {
       ok: true,
       lang: langCode,
       idEstimasi: idEstimasi,
+      basePrice: pricing.basePrice,
+      diskonNominal: pricing.appliedDiscount,
       totalBiaya: totalBiaya,
       estimasiHari: estimasiHari,
       daftarModulText: clientModulNames.join(', '),
@@ -613,6 +617,45 @@ function saveEstimationLead(payload) {
       lock.releaseLock();
     }
   }
+}
+
+/**
+ * Menghitung harga estimasi setelah batas maksimal, syarat minimal diskon (>= Rp200.000),
+ * serta batas bawah harga akhir minimal Rp200.000 secara seragam di sisi server.
+ */
+function calculateEstimationPricing_(pengaturan, rawTotalCost) {
+  var cfg = pengaturan || {};
+  var maxHarga = parseInt(String(cfg.harga_maksimal || '').replace(/[^0-9]/g, ''), 10);
+  if (isNaN(maxHarga) || maxHarga <= 0) maxHarga = 1000000;
+
+  var basePrice = Math.min(maxHarga, Math.max(0, Number(rawTotalCost) || 0));
+  var floorPrice = 200000;
+  var diskonTipe = String(cfg.diskon_tipe || 'percent').trim().toLowerCase() === 'nominal' ? 'nominal' : 'percent';
+  var diskonNilai = parseInt(String(cfg.diskon_nilai || '0').replace(/[^0-9]/g, ''), 10) || 0;
+  var diskonMinHarga = parseInt(String(cfg.diskon_min_harga || '').replace(/[^0-9]/g, ''), 10);
+  if (isNaN(diskonMinHarga) || diskonMinHarga < floorPrice) diskonMinHarga = floorPrice;
+
+  if (diskonTipe === 'percent' && diskonNilai > 99) diskonNilai = 99;
+
+  var rawDiscount = 0;
+  var appliedDiscount = 0;
+  if (diskonNilai > 0 && basePrice >= diskonMinHarga) {
+    rawDiscount = diskonTipe === 'nominal'
+      ? diskonNilai
+      : Math.round((basePrice * diskonNilai) / 100);
+    var maxAllowedDiscount = Math.max(0, basePrice - floorPrice);
+    appliedDiscount = Math.min(rawDiscount, maxAllowedDiscount);
+  }
+
+  return {
+    basePrice: basePrice,
+    finalPrice: basePrice - appliedDiscount,
+    appliedDiscount: appliedDiscount,
+    diskonTipe: diskonTipe,
+    diskonNilai: diskonNilai,
+    diskonMinHarga: diskonMinHarga,
+    promoEligible: Boolean(diskonNilai > 0 && basePrice >= diskonMinHarga)
+  };
 }
 
 /**
@@ -892,9 +935,14 @@ function unescapeHtmlBasic_(text) {
  * Membentuk teks pesan konsultasi WhatsApp berstandar B2B profesional dalam 6 bahasa
  * (nominal tetap Rp / IDR untuk akurasi tanpa selisih kurs).
  */
-function buildLocalizedWhatsAppText_(langCode, brand, idEst, modulText, totalBiaya, hari, nama, kontak, fiturOpsional) {
+function buildLocalizedWhatsAppText_(langCode, brand, idEst, modulText, totalBiaya, hari, nama, kontak, fiturOpsional, pricing) {
   var priceId = 'Rp' + formatNumberId_(totalBiaya);
   var priceIntl = 'IDR ' + formatNumberIntl_(totalBiaya) + ' (' + priceId + ')';
+  var hasDisc = Boolean(pricing && pricing.appliedDiscount > 0);
+  var discId = hasDisc ? 'Rp' + formatNumberId_(pricing.appliedDiscount) : '';
+  var baseId = hasDisc ? 'Rp' + formatNumberId_(pricing.basePrice) : '';
+  var discIntl = hasDisc ? ('IDR ' + formatNumberIntl_(pricing.appliedDiscount) + ' (' + discId + ')') : '';
+  var baseIntl = hasDisc ? ('IDR ' + formatNumberIntl_(pricing.basePrice) + ' (' + baseId + ')') : '';
   var lines = [];
 
   if (langCode === 'en') {
@@ -902,7 +950,7 @@ function buildLocalizedWhatsAppText_(langCode, brand, idEst, modulText, totalBia
       'Hello ' + brand + ' Team, I would like to discuss developing a custom operational web application based on the following estimate:',
       '- Reference Code: ' + idEst,
       '- Selected Modules: ' + modulText,
-      '- Estimated Investment: ' + priceIntl,
+      '- Estimated Investment: ' + priceIntl + (hasDisc ? ' [Promo Discount -' + discIntl + ' from ' + baseIntl + ']' : ''),
       '- Estimated Delivery: ' + hari + ' Working Days'
     ];
     if (nama) lines.push('- Name: ' + nama);
@@ -914,7 +962,7 @@ function buildLocalizedWhatsAppText_(langCode, brand, idEst, modulText, totalBia
       '您好 ' + brand + ' 团队，我希望根据以下预算估算结果，与贵方沟通定制企业运营网页系统的事宜：',
       '- 参考编号：' + idEst,
       '- 已选功能模块：' + modulText,
-      '- 预估一次性费用：' + priceIntl,
+      '- 预估一次性费用：' + priceIntl + (hasDisc ? '（已享优惠减免 ' + discIntl + '，原价 ' + baseIntl + '）' : ''),
       '- 预计交付周期：' + hari + ' 个工作日'
     ];
     if (nama) lines.push('- 姓名：' + nama);
@@ -927,7 +975,7 @@ function buildLocalizedWhatsAppText_(langCode, brand, idEst, modulText, totalBia
       'お世話になっております。お見積りシミュレーターの結果をもとに、業務Webアプリ開発についてご相談させていただきたくご連絡いたしました。',
       '- 参照コード：' + idEst,
       '- 選択モジュール：' + modulText,
-      '- 概算費用（参考）：' + priceIntl,
+      '- 概算費用（参考）：' + priceIntl + (hasDisc ? '（割引 -' + discIntl + '／通常価格 ' + baseIntl + '）' : ''),
       '- 納期目安：' + hari + ' 営業日'
     ];
     if (nama) lines.push('- お名前：' + nama);
@@ -939,7 +987,7 @@ function buildLocalizedWhatsAppText_(langCode, brand, idEst, modulText, totalBia
       'Kính chào đội ngũ ' + brand + ', tôi mong muốn trao đổi về việc phát triển ứng dụng web vận hành tùy chỉnh theo bảng ước tính sau:',
       '- Mã tham chiếu: ' + idEst,
       '- Các mô-đun đã chọn: ' + modulText,
-      '- Chi phí đầu tư dự kiến: ' + priceIntl,
+      '- Chi phí đầu tư dự kiến: ' + priceIntl + (hasDisc ? ' (Đã giảm ' + discIntl + ' từ ' + baseIntl + ')' : ''),
       '- Thời gian triển khai dự kiến: ' + hari + ' ngày làm việc'
     ];
     if (nama) lines.push('- Họ và tên: ' + nama);
@@ -951,7 +999,7 @@ function buildLocalizedWhatsAppText_(langCode, brand, idEst, modulText, totalBia
       '안녕하세요, ' + brand + ' 담당자님. 견적 계산기 결과를 바탕으로 맞춤형 운영 웹 애플리케이션 구축에 대해 상담을 요청드립니다.',
       '- 참조 코드: ' + idEst,
       '- 선택된 모듈: ' + modulText,
-      '- 예상 구축 비용: ' + priceIntl,
+      '- 예상 구축 비용: ' + priceIntl + (hasDisc ? ' (프로모션 할인 -' + discIntl + ', 정상가 ' + baseIntl + ')' : ''),
       '- 예상 제작 기간: ' + hari + ' 영업일'
     ];
     if (nama) lines.push('- 성함: ' + nama);
@@ -963,7 +1011,7 @@ function buildLocalizedWhatsAppText_(langCode, brand, idEst, modulText, totalBia
       'Halo Tim ' + brand + ', saya ingin berdiskusi mengenai pengembangan aplikasi web operasional sesuai simulasi estimasi berikut:',
       '- Kode Referensi: ' + idEst,
       '- Paket / Modul Dipilih: ' + modulText,
-      '- Estimasi Investasi: ' + priceId,
+      '- Estimasi Investasi: ' + priceId + (hasDisc ? ' (Diskon Promo -' + discId + ' dari harga normal ' + baseId + ')' : ''),
       '- Target Waktu Pengerjaan: ' + hari + ' Hari Kerja'
     ];
     if (nama) lines.push('- Nama: ' + nama);
@@ -1482,6 +1530,7 @@ function savePortfolioProfile(token, profileObj) {
     var allowedKeys = [
       'sapaan', 'nama_lengkap', 'jabatan', 'headline_hero', 'bio_singkat', 'foto_profil_url',
       'ketersediaan', 'badge_kode', 'sla_maks_hari', 'harga_maksimal',
+      'diskon_tipe', 'diskon_nilai', 'diskon_min_harga',
       'stat1_angka', 'stat1_label', 'stat2_angka', 'stat2_label',
       'stat3_angka', 'stat3_label', 'stat4_angka', 'stat4_label',
       'kontak_intro', 'kontak_telepon', 'kontak_website'
@@ -1499,6 +1548,9 @@ function savePortfolioProfile(token, profileObj) {
       }
     }
 
+    var incomingType = profileObj.diskon_tipe !== undefined
+      ? (String(profileObj.diskon_tipe || '').trim().toLowerCase() === 'nominal' ? 'nominal' : 'percent')
+      : '';
     var incomingKeys = Object.keys(profileObj);
     var rowsToAppend = [];
     for (var j = 0; j < incomingKeys.length; j++) {
@@ -1511,9 +1563,20 @@ function savePortfolioProfile(token, profileObj) {
           ? sanitizeUrlInput_(profileObj[key])
           : guardSpreadsheetFormula_(sanitizeTextInput_(profileObj[key], maxLen)));
 
+      if (key === 'diskon_tipe') {
+        cleanVal = String(cleanVal || '').trim().toLowerCase() === 'nominal' ? 'nominal' : 'percent';
+      } else if (key === 'diskon_nilai') {
+        var discNum = parseInt(String(cleanVal || '0').replace(/[^0-9]/g, ''), 10) || 0;
+        if (incomingType !== 'nominal' && discNum > 99) discNum = 99;
+        cleanVal = String(Math.max(0, discNum));
+      } else if (key === 'diskon_min_harga') {
+        var minOrderNum = parseInt(String(cleanVal || '').replace(/[^0-9]/g, ''), 10) || 0;
+        cleanVal = String(Math.max(200000, minOrderNum));
+      }
+
       if (keyToRow[key]) {
         var targetCell = sheet.getRange(keyToRow[key], COL_P_PROFIL.NILAI + 1);
-        if (/^(stat[1-4]_angka|kontak_telepon)$/.test(key) && typeof targetCell.setNumberFormat === 'function') {
+        if (/^(stat[1-4]_angka|kontak_telepon|diskon_nilai|diskon_min_harga)$/.test(key) && typeof targetCell.setNumberFormat === 'function') {
           targetCell.setNumberFormat('@');
         }
         targetCell.setValue(cleanVal);
