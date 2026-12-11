@@ -3519,19 +3519,44 @@
         bar.innerHTML = html;
       }
 
-      function getWorkVisualSrc(item) {
-        if (!item) return '';
-        if (isSafeImageSrc(item.gambarUrl)) return String(item.gambarUrl).trim();
+      function buildWorkScreenshotPair(demoUrl) {
+        var cleanDemo = String(demoUrl || '').trim();
+        if (!cleanDemo || !/^https?:\/\//i.test(cleanDemo)) return { primary: '', backup: '' };
+        var isGas = /^https?:\/\/script\.google\.com\//i.test(cleanDemo);
+        var wpShot = 'https://s0.wp.com/mshots/v1/' + encodeURIComponent(cleanDemo) + '?w=1200&h=675';
+        var thumShot = 'https://image.thum.io/get/width/1200/crop/675/noanimate/' + cleanDemo;
+        return {
+          primary: isGas ? wpShot : thumShot,
+          backup: isGas ? thumShot : wpShot
+        };
+      }
+
+      function getWorkVisualCandidates(item) {
+        if (!item) return { primary: '', backup: '' };
+        var rawImg = isSafeImageSrc(item.gambarUrl) ? String(item.gambarUrl).trim() : '';
         var demo = String(item.tautanDemo || '').trim();
-        if (demo && /^https?:\/\//i.test(demo)) {
-          return 'https://s0.wp.com/mshots/v1/' + encodeURIComponent(demo) + '?w=1200&h=675';
-        }
-        return '';
+        var hasDemo = Boolean(demo && /^https?:\/\//i.test(demo));
+        var shots = hasDemo ? buildWorkScreenshotPair(demo) : { primary: '', backup: '' };
+        var isLegacyMshotsForWeb = Boolean(
+          rawImg &&
+          /^https?:\/\/s0\.wp\.com\/mshots\/v1\//i.test(rawImg) &&
+          hasDemo &&
+          !/^https?:\/\/script\.google\.com\//i.test(demo)
+        );
+        if (isLegacyMshotsForWeb) return shots;
+        if (rawImg) return { primary: rawImg, backup: shots.primary !== rawImg ? shots.primary : '' };
+        return shots;
+      }
+
+      function getWorkVisualSrc(item) {
+        return getWorkVisualCandidates(item).primary;
       }
 
       function buildWorkVisualHtml(item, isModalPreview) {
         var title = item && item.judul ? String(item.judul) : '';
-        var visualSrc = getWorkVisualSrc(item);
+        var candidates = getWorkVisualCandidates(item);
+        var visualSrc = candidates.primary;
+        var backupSrc = (candidates.backup && candidates.backup !== visualSrc) ? candidates.backup : '';
         var fallbackClasses = isModalPreview
           ? 'w-full min-h-[220px] p-10 flex-col items-center justify-center text-center relative overflow-hidden'
           : 'w-full h-full p-3.5 flex-col items-center justify-center text-center relative overflow-hidden';
@@ -3551,9 +3576,10 @@
         var imgClass = isModalPreview
           ? 'w-full max-h-[360px] object-contain'
           : 'w-full h-full object-cover transition-transform duration-300 group-hover:scale-105';
+        var backupAttr = backupSrc ? (' data-fallback-src="' + escapeHtml(backupSrc) + '"') : '';
         return '<img src="' + escapeHtml(visualSrc) + '" alt="' + escapeHtml(title) + '" loading="lazy" ' +
-          'class="' + imgClass + '" ' +
-          'onerror="this.style.display=\'none\';if(this.nextElementSibling){this.nextElementSibling.classList.remove(\'hidden\');this.nextElementSibling.classList.add(\'flex\');}">' +
+          backupAttr + ' class="' + imgClass + '" ' +
+          'onerror="var fb=this.getAttribute(\'data-fallback-src\');if(fb){this.removeAttribute(\'data-fallback-src\');this.src=fb;return;}this.style.display=\'none\';if(this.nextElementSibling){this.nextElementSibling.classList.remove(\'hidden\');this.nextElementSibling.classList.add(\'flex\');}">' +
           fallbackHtml;
       }
 

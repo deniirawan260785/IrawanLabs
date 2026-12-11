@@ -1828,7 +1828,8 @@ function uploadPortfolioImage(token, payload) {
 
 /**
  * Mengambil gambar terbaik dari tautan web karya (Opsi B: prioritas og:image / twitter:image resmi,
- * lalu fallback screenshot 16:9 halaman web) dan menyimpannya ke Google Drive bila tersedia.
+ * Microlink JSON API, lalu screenshot thum.io / s0.wp.com dengan guard ukuran anti-layar-kosong)
+ * dan menyimpannya ke Google Drive bila tersedia.
  */
 function resolveBestWebPreviewImage_(targetUrl, titleHint) {
   var cleanUrl = sanitizeUrlInput_(targetUrl);
@@ -1840,7 +1841,7 @@ function resolveBestWebPreviewImage_(targetUrl, titleHint) {
       var html = String(htmlResp.getContentText() || '');
       var metaImgUrl = extractBestMetaImageUrl_(html, cleanUrl);
       if (metaImgUrl) {
-        var cachedMeta = cacheRemoteImageToDriveOrUrl_(metaImgUrl, (titleHint || 'web-og') + '-og', true);
+        var cachedMeta = cacheRemoteImageToDriveOrUrl_(metaImgUrl, (titleHint || 'web-og') + '-og', true, 4096);
         if (cachedMeta) return cachedMeta;
       }
     }
@@ -1849,15 +1850,48 @@ function resolveBestWebPreviewImage_(targetUrl, titleHint) {
   }
 
   try {
-    var microlinkUrl = 'https://api.microlink.io/?url=' + encodeURIComponent(cleanUrl) +
-      '&screenshot=true&meta=false&embed=screenshot.url&adblock=true';
-    var cachedShot = cacheRemoteImageToDriveOrUrl_(microlinkUrl, (titleHint || 'web-shot') + '-shot', false);
-    if (cachedShot) return cachedShot;
+    var mlApiUrl = 'https://api.microlink.io/?url=' + encodeURIComponent(cleanUrl) +
+      '&screenshot=true&adblock=true&viewport.width=1280&viewport.height=720';
+    var mlResp = UrlFetchApp.fetch(mlApiUrl, { muteHttpExceptions: true, followRedirects: true });
+    if (mlResp.getResponseCode() >= 200 && mlResp.getResponseCode() < 300) {
+      var mlData = JSON.parse(mlResp.getContentText() || '{}');
+      if (mlData && mlData.status === 'success' && mlData.data) {
+        var mlCandidates = [
+          mlData.data.screenshot && mlData.data.screenshot.url,
+          mlData.data.image && mlData.data.image.url
+        ];
+        for (var mIdx = 0; mIdx < mlCandidates.length; mIdx++) {
+          var candUrl = resolveAbsoluteUrl_(mlCandidates[mIdx], cleanUrl);
+          if (!candUrl) continue;
+          var cachedMl = cacheRemoteImageToDriveOrUrl_(candUrl, (titleHint || 'web-ml') + '-ml', true, 45000);
+          if (cachedMl) return cachedMl;
+        }
+      }
+    }
   } catch (eShot) {
-    Logger.log('Web preview screenshot skip: ' + eShot.message);
+    Logger.log('Web preview microlink skip: ' + eShot.message);
   }
 
-  return 'https://s0.wp.com/mshots/v1/' + encodeURIComponent(cleanUrl) + '?w=1200&h=675';
+  var isGasUrl = /^https?:\/\/script\.google\.com\//i.test(cleanUrl);
+  var thumShot = 'https://image.thum.io/get/width/1200/crop/675/noanimate/' + cleanUrl;
+  var wpShot = 'https://s0.wp.com/mshots/v1/' + encodeURIComponent(cleanUrl) + '?w=1200&h=675';
+  var engineOrder = isGasUrl ? [wpShot, thumShot] : [thumShot, wpShot];
+
+  for (var eIdx = 0; eIdx < engineOrder.length; eIdx++) {
+    var cachedShot = cacheRemoteImageToDriveOrUrl_(engineOrder[eIdx], (titleHint || 'web-shot') + '-shot', true, 45000);
+    if (cachedShot) return cachedShot;
+  }
+
+  return engineOrder[0];
+}
+
+function isUsablePreviewImageUrl_(url) {
+  var s = String(url || '').trim();
+  if (!/^https?:\/\//i.test(s)) return false;
+  if (/^https?:\/\/(localhost|127\.0\.0\.1|0\.0\.0\.0|\[::1\]|[^/?#]+\.local)(:|\/|$)/i.test(s)) return false;
+  var pathOnly = s.split(/[?#]/)[0];
+  if (/\.(svg|ico)$/i.test(pathOnly)) return false;
+  return true;
 }
 
 function extractBestMetaImageUrl_(html, baseUrl) {
@@ -1873,8 +1907,8 @@ function extractBestMetaImageUrl_(html, baseUrl) {
     var contM = tag.match(/\bcontent\s*=\s*["']([^"']+)["']/i);
     if (!propM || !contM) continue;
     var key = String(propM[1] || '').toLowerCase().trim();
-    var val = String(contM[1] || '').trim().replace(/&amp;/g, '&');
-    if (!val || /favicon|\.ico(\?|$)/i.test(val)) continue;
+    var val = resolveAbsoluteUrl_(String(contM[1] || '').trim().replace(/&amp;/g, '&'), baseUrl);
+    if (!val) continue;
     if (key === 'og:image:secure_url' && !ogSecure) ogSecure = val;
     else if (key === 'og:image' && !ogImg) ogImg = val;
     else if ((key === 'twitter:image:src' || key === 'twitter:image') && !twImg) twImg = val;
@@ -1883,34 +1917,42 @@ function extractBestMetaImageUrl_(html, baseUrl) {
   var picked = ogSecure || ogImg || twImg;
   if (!picked) {
     var appleMatch = html.match(/<link\s+[^>]*rel\s*=\s*["'][^"']*apple-touch-icon[^"']*["'][^>]*href\s*=\s*["']([^"']+)["']/i);
-    if (appleMatch && appleMatch[1]) picked = String(appleMatch[1]).trim().replace(/&amp;/g, '&');
+    if (appleMatch && appleMatch[1]) {
+      picked = resolveAbsoluteUrl_(String(appleMatch[1]).trim().replace(/&amp;/g, '&'), baseUrl);
+    }
   }
-  return resolveAbsoluteUrl_(picked, baseUrl);
+  return picked;
 }
 
 function resolveAbsoluteUrl_(rawUrl, baseUrl) {
   var u = String(rawUrl || '').trim();
   if (!u || /^data:/i.test(u)) return '';
-  if (/^https?:\/\//i.test(u)) return sanitizeUrlInput_(u);
-  var originM = String(baseUrl || '').match(/^(https?:\/\/[^/?#]+)/i);
-  if (!originM) return '';
-  var origin = originM[1];
-  if (u.indexOf('//') === 0) return sanitizeUrlInput_('https:' + u);
-  if (u.indexOf('/') === 0) return sanitizeUrlInput_(origin + u);
-  return sanitizeUrlInput_(origin + '/' + u.replace(/^\.?\//, ''));
+  var resolved = '';
+  if (/^https?:\/\//i.test(u)) {
+    resolved = sanitizeUrlInput_(u);
+  } else {
+    var originM = String(baseUrl || '').match(/^(https?:\/\/[^/?#]+)/i);
+    if (!originM) return '';
+    var origin = originM[1];
+    if (u.indexOf('//') === 0) resolved = sanitizeUrlInput_('https:' + u);
+    else if (u.indexOf('/') === 0) resolved = sanitizeUrlInput_(origin + u);
+    else resolved = sanitizeUrlInput_(origin + '/' + u.replace(/^\.?\//, ''));
+  }
+  return isUsablePreviewImageUrl_(resolved) ? resolved : '';
 }
 
-function cacheRemoteImageToDriveOrUrl_(imgUrl, namePrefix, allowDirectFallback) {
+function cacheRemoteImageToDriveOrUrl_(imgUrl, namePrefix, allowDirectFallbackOnDriveErr, minBytes) {
   var cleanImg = sanitizeUrlInput_(imgUrl);
   if (!cleanImg) return '';
+  var requiredBytes = typeof minBytes === 'number' ? minBytes : 4096;
   try {
     var resp = UrlFetchApp.fetch(cleanImg, { muteHttpExceptions: true, followRedirects: true });
     var code = resp.getResponseCode();
-    if (code < 200 || code >= 300) return allowDirectFallback ? cleanImg : '';
+    if (code < 200 || code >= 300) return '';
     var blob = resp.getBlob();
     var ctype = String(blob.getContentType() || '').toLowerCase();
     var bytes = blob.getBytes();
-    if (ctype.indexOf('image/') !== 0 || ctype.indexOf('svg') !== -1 || !bytes || bytes.length < 2048) {
+    if (ctype.indexOf('image/') !== 0 || ctype.indexOf('svg') !== -1 || !bytes || bytes.length < requiredBytes) {
       return '';
     }
     try {
@@ -1923,10 +1965,10 @@ function cacheRemoteImageToDriveOrUrl_(imgUrl, namePrefix, allowDirectFallback) 
       file.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
       return 'https://lh3.googleusercontent.com/d/' + file.getId();
     } catch (driveErr) {
-      return allowDirectFallback ? cleanImg : '';
+      return allowDirectFallbackOnDriveErr ? cleanImg : '';
     }
   } catch (err) {
-    return allowDirectFallback ? cleanImg : '';
+    return '';
   }
 }
 
