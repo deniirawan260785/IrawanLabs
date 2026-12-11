@@ -1612,15 +1612,11 @@
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
         </button>
       </div>
-      <div id="preview-work-media-tabs" class="hidden mt-4 flex flex-wrap items-center gap-2"></div>
-      <div id="preview-work-image-wrap" class="mt-3 rounded-2xl overflow-hidden bento-subcard flex items-center justify-center min-h-[200px]"></div>
+      <div id="preview-work-image-wrap" class="mt-4 rounded-2xl overflow-hidden bento-subcard flex items-center justify-center min-h-[200px]"></div>
       <p id="preview-work-desc" class="mt-4 text-sm text-muted leading-relaxed">-</p>
       <div class="mt-5 flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-soft">
         <span id="preview-work-year" class="text-xs font-bold text-soft">-</span>
         <div class="flex flex-wrap items-center gap-2">
-          <a id="preview-work-video-ext" href="#" target="_blank" rel="noopener noreferrer" class="hidden btn-glass !min-h-[38px] !py-1.5 !px-3.5 text-xs" data-i18n="pfBtnOpenVideo">
-            Buka Video
-          </a>
           <a id="preview-work-link" href="#" target="_blank" rel="noopener noreferrer" class="hidden btn-cyan !min-h-[38px] !py-1.5 !px-4 text-xs" data-i18n="pfBtnOpenDemo">
             Buka Tautan Proyek
           </a>
@@ -1747,28 +1743,7 @@
             <button id="ew-gambar-clear" type="button" class="text-[11px] font-extrabold bg-transparent border-0 cursor-pointer shrink-0 hover:underline" style="color: var(--rose);" data-i18n="pfBtnRemovePhoto">Hapus Foto</button>
           </div>
           <p id="ew-gambar-status" class="text-[11px] font-semibold text-muted"></p>
-        </div>
-        <div class="bento-subcard p-3.5 space-y-2.5">
-          <label for="ew-video" class="block text-xs font-bold text-main">Video Demo Proyek (Upload Laptop / HP maks. 15 MB atau Tempel URL)</label>
-          <div class="flex flex-col sm:flex-row gap-2">
-            <input id="ew-video" type="url" class="cyber-input flex-1" placeholder="https://youtu.be/... atau klik Upload Laptop / HP">
-            <label class="btn-glass !min-h-[42px] shrink-0 cursor-pointer text-xs">
-              <svg class="text-cyan-accent" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="23 7 16 12 23 17 23 7"></polygon><rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect></svg>
-              <span data-i18n="pfUploadBtn">Upload Laptop / HP</span>
-              <input id="ew-video-file" type="file" accept="video/mp4,video/webm,video/quicktime,.mp4,.webm,.mov" class="hidden">
-            </label>
-          </div>
-          <div id="ew-video-info-wrap" class="hidden items-center justify-between gap-3 p-2.5 rounded-xl border border-soft">
-            <div class="flex items-center gap-2.5 min-w-0">
-              <span class="w-8 h-8 rounded-lg flex items-center justify-center shrink-0 text-cyan-accent" style="background: var(--cyan-soft);">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" stroke="none"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
-              </span>
-              <span id="ew-video-mode-label" class="text-[11px] font-bold text-main truncate"></span>
-            </div>
-            <button id="ew-video-clear" type="button" class="text-[11px] font-extrabold bg-transparent border-0 cursor-pointer shrink-0 hover:underline" style="color: var(--rose);" data-i18n="pfBtnRemoveVideo">Hapus Video</button>
-          </div>
-          <p id="ew-video-status" class="text-[11px] font-semibold text-muted"></p>
-          <p class="text-[11px] text-soft">Kosongkan jika hanya menampilkan gambar. Upload langsung dari Laptop/HP (MP4/WEBM/MOV maks. 15 MB) otomatis tersimpan di Google Drive.</p>
+          <p class="text-[11px] text-soft">Kosongkan agar otomatis mengambil gambar terbaik (OG Banner / Screenshot) dari Tautan Demo Web saat disimpan.</p>
         </div>
         <div><label class="block text-xs font-bold text-muted mb-1">Tautan Demo / Web (Opsional)</label><input id="ew-demo" type="url" class="cyber-input" placeholder="https://..."></div>
         <div><label class="block text-xs font-bold text-muted mb-1">Deskripsi Proyek</label><textarea id="ew-desc" rows="3" class="cyber-input"></textarea></div>
@@ -1901,7 +1876,7 @@
           'savePortfolioWorkItem', 'deletePortfolioWorkItem',
           'savePortfolioTestimonialItem', 'deletePortfolioTestimonialItem',
           'savePortfolioProcessItem', 'deletePortfolioProcessItem',
-          'uploadPortfolioImage', 'uploadPortfolioVideo'
+          'uploadPortfolioImage'
         ];
 
         function createRunner(successFn, failureFn) {
@@ -2093,21 +2068,8 @@
           "pfModalEditTesti": "Edit Testimoni Klien",
           "pfModalAddProcess": "Tambah Langkah Proses Kerja",
           "pfModalEditProcess": "Edit Langkah Proses Kerja",
-          "pfBadgeVideo": "Video",
-          "pfTabPlayVideo": "Putar Video",
-          "pfTabViewImage": "Lihat Gambar",
-          "pfBtnOpenVideo": "Buka Video",
-          "pfBtnRemoveVideo": "Hapus Video",
-          "pfVideoUploading": "Mengunggah video ke Google Drive...",
-          "pfVideoUploadDone": "Video berhasil diunggah ke Google Drive.",
-          "pfVideoUploadInvalid": "Pilih file video valid (MP4, WEBM, atau MOV, maks. 15 MB).",
-          "pfVideoNoBackend": "Upload video membutuhkan koneksi backend Google Apps Script.",
           "pfBtnCardDemo": "Demo",
-          "pfDemoUnavailable": "Link demo belum tersedia",
-          "pfAudioMuted": "Bisu",
-          "pfAudioOn": "Suara",
-          "pfBtnMute": "Matikan Suara",
-          "pfBtnUnmute": "Hidupkan Suara"
+          "pfDemoUnavailable": "Link demo belum tersedia"
         },
         "en": {
           "badge": "EN",
@@ -2252,21 +2214,8 @@
           "pfModalEditTesti": "Edit Client Testimonial",
           "pfModalAddProcess": "Add Work Process Step",
           "pfModalEditProcess": "Edit Work Process Step",
-          "pfBadgeVideo": "Video",
-          "pfTabPlayVideo": "Play Video",
-          "pfTabViewImage": "View Image",
-          "pfBtnOpenVideo": "Open Video",
-          "pfBtnRemoveVideo": "Remove Video",
-          "pfVideoUploading": "Uploading video to Google Drive...",
-          "pfVideoUploadDone": "Video uploaded to Google Drive successfully.",
-          "pfVideoUploadInvalid": "Please select a valid video file (MP4, WEBM, or MOV, max 15 MB).",
-          "pfVideoNoBackend": "Video upload requires an active Google Apps Script backend connection.",
           "pfBtnCardDemo": "Demo",
-          "pfDemoUnavailable": "Demo link unavailable",
-          "pfAudioMuted": "Muted",
-          "pfAudioOn": "Sound",
-          "pfBtnMute": "Mute Sound",
-          "pfBtnUnmute": "Unmute Sound"
+          "pfDemoUnavailable": "Demo link unavailable"
         },
         "zh-CN": {
           "badge": "中文",
@@ -2411,21 +2360,8 @@
           "pfModalEditTesti": "编辑客户评价",
           "pfModalAddProcess": "新增流程步骤",
           "pfModalEditProcess": "编辑流程步骤",
-          "pfBadgeVideo": "视频演示",
-          "pfTabPlayVideo": "播放视频",
-          "pfTabViewImage": "查看图片",
-          "pfBtnOpenVideo": "打开视频",
-          "pfBtnRemoveVideo": "移除视频",
-          "pfVideoUploading": "正在将视频上传至 Google Drive...",
-          "pfVideoUploadDone": "视频已成功上传至 Google Drive。",
-          "pfVideoUploadInvalid": "请选择有效的视频文件（MP4、WEBM 或 MOV，最大 15 MB）。",
-          "pfVideoNoBackend": "视频上传需要连接 Google Apps Script 后端。",
           "pfBtnCardDemo": "在线演示",
-          "pfDemoUnavailable": "演示链接暂不可用",
-          "pfAudioMuted": "静音",
-          "pfAudioOn": "声音",
-          "pfBtnMute": "关闭声音",
-          "pfBtnUnmute": "开启声音"
+          "pfDemoUnavailable": "演示链接暂不可用"
         },
         "ja": {
           "badge": "日本語",
@@ -2570,21 +2506,8 @@
           "pfModalEditTesti": "お客様の声を編集",
           "pfModalAddProcess": "開発プロセスを追加",
           "pfModalEditProcess": "開発プロセスを編集",
-          "pfBadgeVideo": "動画",
-          "pfTabPlayVideo": "動画を再生",
-          "pfTabViewImage": "画像を見る",
-          "pfBtnOpenVideo": "動画を開く",
-          "pfBtnRemoveVideo": "動画を削除",
-          "pfVideoUploading": "Google Drive に動画をアップロードしています...",
-          "pfVideoUploadDone": "Google Drive への動画アップロードが完了いたしました。",
-          "pfVideoUploadInvalid": "有効な動画ファイル（MP4・WEBM・MOV、最大15MB）をご選択ください。",
-          "pfVideoNoBackend": "動画アップロードには Google Apps Script バックエンド接続が必要です。",
           "pfBtnCardDemo": "デモ",
-          "pfDemoUnavailable": "デモリンクはまだありません",
-          "pfAudioMuted": "消音",
-          "pfAudioOn": "音声",
-          "pfBtnMute": "ミュートにする",
-          "pfBtnUnmute": "音声をオンにする"
+          "pfDemoUnavailable": "デモリンクはまだありません"
         },
         "vi": {
           "badge": "VI",
@@ -2729,21 +2652,8 @@
           "pfModalEditTesti": "Chỉnh Sửa Đánh Giá Khách Hàng",
           "pfModalAddProcess": "Thêm Bước Quy Trình",
           "pfModalEditProcess": "Chỉnh Sửa Bước Quy Trình",
-          "pfBadgeVideo": "Video",
-          "pfTabPlayVideo": "Phát Video",
-          "pfTabViewImage": "Xem Hình Ảnh",
-          "pfBtnOpenVideo": "Mở Video",
-          "pfBtnRemoveVideo": "Xóa Video",
-          "pfVideoUploading": "Đang tải video lên Google Drive...",
-          "pfVideoUploadDone": "Đã tải video lên Google Drive thành công.",
-          "pfVideoUploadInvalid": "Vui lòng chọn tệp video hợp lệ (MP4, WEBM hoặc MOV, tối đa 15 MB).",
-          "pfVideoNoBackend": "Tải video lên yêu cầu kết nối máy chủ Google Apps Script.",
           "pfBtnCardDemo": "Demo",
-          "pfDemoUnavailable": "Chưa có liên kết demo",
-          "pfAudioMuted": "Tắt tiếng",
-          "pfAudioOn": "Âm thanh",
-          "pfBtnMute": "Tắt âm thanh",
-          "pfBtnUnmute": "Bật âm thanh"
+          "pfDemoUnavailable": "Chưa có liên kết demo"
         },
         "ko": {
           "badge": "한국어",
@@ -2888,21 +2798,8 @@
           "pfModalEditTesti": "고객 후기 편집",
           "pfModalAddProcess": "개발 단계 추가",
           "pfModalEditProcess": "개발 단계 편집",
-          "pfBadgeVideo": "영상",
-          "pfTabPlayVideo": "영상 재생",
-          "pfTabViewImage": "이미지 보기",
-          "pfBtnOpenVideo": "영상 열기",
-          "pfBtnRemoveVideo": "영상 삭제",
-          "pfVideoUploading": "Google Drive에 영상을 업로드하는 중...",
-          "pfVideoUploadDone": "영상이 Google Drive에 업로드되었습니다.",
-          "pfVideoUploadInvalid": "유효한 영상 파일(MP4, WEBM 또는 MOV, 최대 15MB)을 선택해 주십시오.",
-          "pfVideoNoBackend": "영상 업로드에는 Google Apps Script 백엔드 연결이 필요합니다.",
           "pfBtnCardDemo": "데모",
-          "pfDemoUnavailable": "데모 링크가 아직 없습니다",
-          "pfAudioMuted": "음소거",
-          "pfAudioOn": "소리",
-          "pfBtnMute": "음소거",
-          "pfBtnUnmute": "음소거 해제"
+          "pfDemoUnavailable": "데모 링크가 아직 없습니다"
         }
       };
 
@@ -2934,8 +2831,6 @@
         portfolioWorks: [],
         portfolioWorksMeta: { total: 0, offset: 0, limit: 4, hasMore: false },
         previewWorkItem: null,
-        previewWorkMediaMode: 'image',
-        previewWorkMuted: false,
         adminToken: '',
         adminUsername: '',
         adminMasterData: null
@@ -3015,11 +2910,7 @@
       var LOCK_ICON_SM = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>';
       var CHECK_ICON_SM = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><polyline points="20 6 9 17 4 12"></polyline></svg>';
       var SHIELD_ICON_SM = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><path d="M9 12l2 2 4-4"></path></svg>';
-      var PLAY_ICON_SM = '<svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" stroke="none"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>';
-      var IMAGE_ICON_SM = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>';
       var EXT_LINK_ICON_SM = '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>';
-      var SOUND_ON_ICON_SM = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>';
-      var SOUND_OFF_ICON_SM = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line></svg>';
 
       function byId(id) { return document.getElementById(id); }
 
@@ -3059,71 +2950,6 @@
         if (/^https?:\/\//i.test(s)) return true;
         if (/^data:image\/(jpeg|jpg|png|webp);base64,[A-Za-z0-9+/=]+$/i.test(s)) return true;
         return false;
-      }
-
-      function resolvePortfolioVideo(rawUrl) {
-        var url = String(rawUrl || '').trim();
-        if (!url || !/^https?:\/\//i.test(url)) return null;
-
-        var ytMatch = url.match(/(?:youtube\.com\/(?:watch\?(?:[^#]*&)?v=|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/);
-        if (ytMatch && ytMatch[1]) {
-          return {
-            type: 'iframe',
-            provider: 'youtube',
-            videoId: ytMatch[1],
-            cardEmbedUrl: 'https://www.youtube-nocookie.com/embed/' + ytMatch[1] + '?autoplay=1&mute=1&loop=1&playlist=' + ytMatch[1] + '&controls=0&modestbranding=1&rel=0&playsinline=1&enablejsapi=1',
-            embedUrl: 'https://www.youtube-nocookie.com/embed/' + ytMatch[1] + '?autoplay=1&mute=0&rel=0&playsinline=1&enablejsapi=1',
-            posterUrl: 'https://i.ytimg.com/vi/' + ytMatch[1] + '/hqdefault.jpg',
-            canControlAudio: true,
-            originalUrl: url
-          };
-        }
-
-        var gdMatch = url.match(/drive\.google\.com\/(?:file\/d\/|open\?(?:[^#]*&)?id=|uc\?(?:[^#]*&)?id=)([A-Za-z0-9_-]{10,})/);
-        if (gdMatch && gdMatch[1]) {
-          return {
-            type: 'video',
-            provider: 'gdrive',
-            streamUrl: 'https://drive.google.com/uc?export=download&id=' + gdMatch[1],
-            embedUrl: 'https://drive.google.com/file/d/' + gdMatch[1] + '/preview',
-            posterUrl: '',
-            canControlAudio: true,
-            originalUrl: url
-          };
-        }
-
-        var vmMatch = url.match(/(?:vimeo\.com\/(?:video\/)?|player\.vimeo\.com\/video\/)(\d{6,})/);
-        if (vmMatch && vmMatch[1]) {
-          return {
-            type: 'iframe',
-            provider: 'vimeo',
-            embedUrl: 'https://player.vimeo.com/video/' + vmMatch[1] + '?autoplay=1',
-            posterUrl: '',
-            canControlAudio: false,
-            originalUrl: url
-          };
-        }
-
-        if (/\.(mp4|webm|ogg|m4v)(\?[^#]*)?(#.*)?$/i.test(url)) {
-          return {
-            type: 'video',
-            provider: 'direct',
-            streamUrl: url,
-            embedUrl: url,
-            posterUrl: '',
-            canControlAudio: true,
-            originalUrl: url
-          };
-        }
-
-        return {
-          type: 'link',
-          provider: 'external',
-          embedUrl: '',
-          posterUrl: '',
-          canControlAudio: false,
-          originalUrl: url
-        };
       }
 
       function getOfficialLogoSrc() {
@@ -3693,108 +3519,42 @@
         bar.innerHTML = html;
       }
 
-      function syncCardVideoMuteButton(btn, isMuted) {
-        if (!btn) return;
-        btn.setAttribute('data-muted', isMuted ? '1' : '0');
-        btn.setAttribute('aria-label', isMuted ? t('pfBtnUnmute') : t('pfBtnMute'));
-        btn.innerHTML =
-          (isMuted ? SOUND_OFF_ICON_SM : SOUND_ON_ICON_SM) +
-          '<span>' + escapeHtml(isMuted ? t('pfAudioMuted') : t('pfAudioOn')) + '</span>';
-        if (isMuted) {
-          btn.style.background = 'rgba(4, 14, 34, 0.84)';
-          btn.style.borderColor = 'rgba(34, 211, 238, 0.45)';
-          btn.style.color = '#E2E8F0';
-        } else {
-          btn.style.background = 'rgba(34, 211, 238, 0.94)';
-          btn.style.borderColor = 'rgba(103, 232, 249, 0.9)';
-          btn.style.color = '#02111F';
+      function getWorkVisualSrc(item) {
+        if (!item) return '';
+        if (isSafeImageSrc(item.gambarUrl)) return String(item.gambarUrl).trim();
+        var demo = String(item.tautanDemo || '').trim();
+        if (demo && /^https?:\/\//i.test(demo)) {
+          return 'https://s0.wp.com/mshots/v1/' + encodeURIComponent(demo) + '?w=1200&h=675';
         }
+        return '';
       }
 
-      function muteAllCardVideos(exceptId) {
-        var grid = byId('pf-works-grid');
-        if (!grid) return;
-        var vids = grid.querySelectorAll('video[data-card-video]');
-        for (var i = 0; i < vids.length; i++) {
-          var vid = vids[i];
-          var id = vid.getAttribute('data-card-video');
-          if (exceptId && id === exceptId) continue;
-          vid.muted = true;
-        }
-        var yts = grid.querySelectorAll('iframe[data-card-yt]');
-        for (var j = 0; j < yts.length; j++) {
-          var yt = yts[j];
-          var ytId = yt.getAttribute('data-card-yt');
-          if (exceptId && ytId === exceptId) continue;
-          try {
-            if (yt.contentWindow) {
-              yt.contentWindow.postMessage(JSON.stringify({ event: 'command', func: 'mute', args: [] }), '*');
-            }
-          } catch (ignore) {}
-        }
-        var btns = grid.querySelectorAll('button[data-card-video-mute]');
-        for (var k = 0; k < btns.length; k++) {
-          var b = btns[k];
-          if (exceptId && b.getAttribute('data-card-video-mute') === exceptId) continue;
-          syncCardVideoMuteButton(b, true);
-        }
-      }
+      function buildWorkVisualHtml(item, isModalPreview) {
+        var title = item && item.judul ? String(item.judul) : '';
+        var visualSrc = getWorkVisualSrc(item);
+        var fallbackClasses = isModalPreview
+          ? 'w-full min-h-[220px] p-10 flex-col items-center justify-center text-center relative overflow-hidden'
+          : 'w-full h-full p-3.5 flex-col items-center justify-center text-center relative overflow-hidden';
+        var fallbackHtml =
+          '<div class="' + (visualSrc ? 'hidden ' : 'flex ') + fallbackClasses + '" ' +
+          'style="background: radial-gradient(circle at 30% 25%, rgba(34,211,238,0.22), rgba(7,18,38,0.95) 75%);">' +
+          '<span class="w-9 h-9 rounded-xl flex items-center justify-center text-cyan-accent mb-2" ' +
+          'style="background: rgba(34,211,238,0.14); border: 1px solid rgba(34,211,238,0.34);">' +
+          '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>' +
+          '</span>' +
+          '<span class="' + (isModalPreview ? 'text-sm font-bold text-cyan-accent' : 'text-[11px] font-extrabold text-white/90 line-clamp-2 max-w-[90%]') + '">' +
+          escapeHtml(title) + '</span>' +
+          '</div>';
 
-      function toggleCardVideoMute(workId, btn) {
-        var grid = byId('pf-works-grid');
-        if (!grid || !workId) return;
-        var currentlyMuted = !btn || btn.getAttribute('data-muted') !== '0';
-        var nextMuted = !currentlyMuted;
+        if (!visualSrc) return fallbackHtml;
 
-        if (!nextMuted) {
-          muteAllCardVideos(workId);
-        }
-
-        var vid = grid.querySelector('video[data-card-video="' + workId + '"]');
-        if (vid) {
-          vid.muted = nextMuted;
-          if (!nextMuted && vid.paused) {
-            try { vid.play().catch(function () {}); } catch (ignore) {}
-          }
-        }
-
-        var yt = grid.querySelector('iframe[data-card-yt="' + workId + '"]');
-        if (yt && yt.contentWindow) {
-          try {
-            yt.contentWindow.postMessage(
-              JSON.stringify({ event: 'command', func: nextMuted ? 'mute' : 'unMute', args: [] }),
-              '*'
-            );
-          } catch (ignore) {}
-        }
-
-        syncCardVideoMuteButton(btn, nextMuted);
-      }
-
-      function bindCardVideoElements() {
-        var grid = byId('pf-works-grid');
-        if (!grid) return;
-        var vids = grid.querySelectorAll('video[data-card-video]');
-        for (var i = 0; i < vids.length; i++) {
-          (function (vid) {
-            vid.muted = true;
-            try {
-              var playPromise = vid.play();
-              if (playPromise && typeof playPromise.catch === 'function') {
-                playPromise.catch(function () {});
-              }
-            } catch (ignore) {}
-            var workId = vid.getAttribute('data-card-video');
-            var handleStreamErr = function () {
-              vid.style.display = 'none';
-              var muteBtn = grid.querySelector('button[data-card-video-mute="' + workId + '"]');
-              if (muteBtn) muteBtn.classList.add('hidden');
-            };
-            var srcEl = vid.querySelector('source');
-            if (srcEl) srcEl.addEventListener('error', handleStreamErr);
-            vid.addEventListener('error', handleStreamErr);
-          })(vids[i]);
-        }
+        var imgClass = isModalPreview
+          ? 'w-full max-h-[360px] object-contain'
+          : 'w-full h-full object-cover transition-transform duration-300 group-hover:scale-105';
+        return '<img src="' + escapeHtml(visualSrc) + '" alt="' + escapeHtml(title) + '" loading="lazy" ' +
+          'class="' + imgClass + '" ' +
+          'onerror="this.style.display=\'none\';if(this.nextElementSibling){this.nextElementSibling.classList.remove(\'hidden\');this.nextElementSibling.classList.add(\'flex\');}">' +
+          fallbackHtml;
       }
 
       function renderWorksGrid() {
@@ -3814,58 +3574,8 @@
         var html = '';
         for (var i = 0; i < items.length; i++) {
           var item = items[i];
-          var videoInfo = resolvePortfolioVideo(item.videoUrl);
-          var hasCustomImg = isSafeImageSrc(item.gambarUrl);
           var hasDemoLink = Boolean(item.tautanDemo && /^https?:\/\//i.test(item.tautanDemo));
-          var visualHtml = '';
-          if (hasCustomImg) {
-            visualHtml = '<img src="' + escapeHtml(item.gambarUrl) + '" alt="' + escapeHtml(item.judul) +
-              '" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105">';
-          } else if (videoInfo && videoInfo.posterUrl) {
-            visualHtml = '<img src="' + escapeHtml(videoInfo.posterUrl) + '" alt="' + escapeHtml(item.judul) +
-              '" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105">';
-          } else {
-            visualHtml =
-              '<div class="w-full h-full flex flex-col items-center justify-center p-3.5 text-center relative overflow-hidden" ' +
-              'style="background: radial-gradient(circle at 30% 25%, rgba(34,211,238,0.22), rgba(7,18,38,0.95) 75%);">' +
-              '<span class="w-9 h-9 rounded-xl flex items-center justify-center text-cyan-accent mb-2" ' +
-              'style="background: rgba(34,211,238,0.14); border: 1px solid rgba(34,211,238,0.34);">' +
-              (videoInfo
-                ? '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" stroke="none"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>'
-                : '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>') +
-              '</span>' +
-              '<span class="text-[11px] font-extrabold text-white/90 line-clamp-2 max-w-[90%]">' + escapeHtml(item.judul) + '</span>' +
-              '</div>';
-          }
-
-          var videoPlayerOverlayHtml = '';
-          var posterAttr = hasCustomImg ? (' poster="' + escapeHtml(item.gambarUrl) + '"') : '';
-          if (videoInfo && videoInfo.streamUrl) {
-            videoPlayerOverlayHtml =
-              '<video data-card-video="' + escapeHtml(item.id) + '" autoplay muted loop playsinline preload="metadata" ' +
-              'class="absolute inset-0 w-full h-full object-cover z-[1]"' + posterAttr + '>' +
-              '<source src="' + escapeHtml(videoInfo.streamUrl) + '">' +
-              '</video>';
-          } else if (videoInfo && videoInfo.provider === 'youtube' && videoInfo.cardEmbedUrl) {
-            videoPlayerOverlayHtml =
-              '<iframe data-card-yt="' + escapeHtml(item.id) + '" src="' + escapeHtml(videoInfo.cardEmbedUrl) + '" ' +
-              'title="' + escapeHtml(item.judul) + '" class="absolute inset-0 w-full h-full border-0 z-[1] pointer-events-none" ' +
-              'allow="autoplay; encrypted-media; picture-in-picture" tabindex="-1" loading="lazy"></iframe>';
-          }
-
-          var videoBadgeHtml = videoInfo
-            ? '<span class="absolute top-2 left-2 z-10 inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-extrabold backdrop-blur-md" ' +
-              'style="background: rgba(34, 211, 238, 0.92); color: #02111F; box-shadow: 0 6px 18px rgba(34, 211, 238, 0.35);">' +
-              PLAY_ICON_SM + '<span>' + escapeHtml(t('pfBadgeVideo')) + '</span></span>'
-            : '';
-
-          var cardMuteBtnHtml = (videoInfo && videoInfo.canControlAudio)
-            ? '<button type="button" data-card-video-mute="' + escapeHtml(item.id) + '" data-muted="1" ' +
-              'aria-label="' + escapeHtml(t('pfBtnUnmute')) + '" ' +
-              'class="absolute bottom-2 right-2 z-10 inline-flex items-center gap-1 px-2 py-1 rounded-full text-[10px] font-extrabold backdrop-blur-md transition-all border cursor-pointer" ' +
-              'style="background: rgba(4, 14, 34, 0.84); border-color: rgba(34, 211, 238, 0.45); color: #E2E8F0;">' +
-              SOUND_OFF_ICON_SM + '<span>' + escapeHtml(t('pfAudioMuted')) + '</span></button>'
-            : '';
+          var visualHtml = buildWorkVisualHtml(item, false);
 
           var demoBtnHtml = hasDemoLink
             ? '<a href="' + escapeHtml(item.tautanDemo) + '" target="_blank" rel="noopener noreferrer" data-pf-demo-link="1" ' +
@@ -3888,9 +3598,6 @@
             '<article class="bento-subcard bento-card-hover overflow-hidden flex flex-col group">' +
             '<div data-pf-preview-work="' + escapeHtml(item.id) + '" class="relative aspect-[16/9] w-full overflow-hidden cursor-pointer border-b border-soft bg-slate-950">' +
             visualHtml +
-            videoPlayerOverlayHtml +
-            videoBadgeHtml +
-            cardMuteBtnHtml +
             '<span class="absolute top-2 right-2 z-10 px-2 py-0.5 rounded-full text-[10px] font-extrabold backdrop-blur-md" ' +
             'style="background: rgba(4, 14, 34, 0.78); border: 1px solid rgba(34, 211, 238, 0.45); color: #67E8F9;">' +
             escapeHtml(item.kategori) + '</span>' +
@@ -3920,7 +3627,6 @@
             '</article>';
         }
         grid.innerHTML = html;
-        bindCardVideoElements();
 
         if (moreWrap) {
           if (STATE.portfolioWorksMeta && STATE.portfolioWorksMeta.hasMore) moreWrap.classList.remove('hidden');
@@ -4525,11 +4231,6 @@
       function stopWorkPreviewMedia() {
         var imgWrap = byId('preview-work-image-wrap');
         if (imgWrap) imgWrap.innerHTML = '';
-        var tabsEl = byId('preview-work-media-tabs');
-        if (tabsEl) {
-          tabsEl.innerHTML = '';
-          tabsEl.classList.add('hidden');
-        }
         STATE.previewWorkItem = null;
       }
 
@@ -4550,146 +4251,6 @@
         stopWorkPreviewMedia();
       }
 
-      function updatePreviewWorkMuteButton() {
-        var btn = byId('btn-preview-work-mute');
-        if (!btn) return;
-        var isMuted = Boolean(STATE.previewWorkMuted);
-        btn.innerHTML =
-          (isMuted ? SOUND_OFF_ICON_SM : SOUND_ON_ICON_SM) +
-          '<span>' + escapeHtml(isMuted ? t('pfBtnUnmute') : t('pfBtnMute')) + '</span>';
-        if (isMuted) {
-          btn.classList.remove('is-active');
-        } else {
-          btn.classList.add('is-active');
-        }
-      }
-
-      function togglePreviewWorkMute() {
-        STATE.previewWorkMuted = !STATE.previewWorkMuted;
-        var vid = byId('preview-work-video-el');
-        if (vid) {
-          vid.muted = STATE.previewWorkMuted;
-          if (!STATE.previewWorkMuted && vid.paused) {
-            try { vid.play().catch(function () {}); } catch (ignore) {}
-          }
-        }
-        var yt = byId('preview-work-yt-iframe');
-        if (yt && yt.contentWindow) {
-          try {
-            yt.contentWindow.postMessage(
-              JSON.stringify({ event: 'command', func: STATE.previewWorkMuted ? 'mute' : 'unMute', args: [] }),
-              '*'
-            );
-          } catch (ignore) {}
-        }
-        updatePreviewWorkMuteButton();
-      }
-
-      function renderWorkPreviewMedia() {
-        var found = STATE.previewWorkItem;
-        var imgWrap = byId('preview-work-image-wrap');
-        var tabsEl = byId('preview-work-media-tabs');
-        if (!found || !imgWrap) return;
-
-        var videoInfo = resolvePortfolioVideo(found.videoUrl);
-        var hasCustomImg = isSafeImageSrc(found.gambarUrl);
-        var hasAnyImg = hasCustomImg || Boolean(videoInfo && videoInfo.posterUrl);
-        var showAudioBtn = Boolean(STATE.previewWorkMediaMode === 'video' && videoInfo && videoInfo.canControlAudio);
-
-        if (tabsEl) {
-          if ((videoInfo && hasAnyImg) || showAudioBtn) {
-            var isVid = STATE.previewWorkMediaMode === 'video';
-            var tabsHtml = '';
-            if (videoInfo && hasAnyImg) {
-              tabsHtml +=
-                '<button type="button" data-preview-media-mode="video" class="filter-pill inline-flex items-center gap-1.5 !py-1.5 !px-3.5 text-xs' + (isVid ? ' is-active' : '') + '">' +
-                PLAY_ICON_SM + '<span>' + escapeHtml(t('pfTabPlayVideo')) + '</span></button>' +
-                '<button type="button" data-preview-media-mode="image" class="filter-pill inline-flex items-center gap-1.5 !py-1.5 !px-3.5 text-xs' + (!isVid ? ' is-active' : '') + '">' +
-                IMAGE_ICON_SM + '<span>' + escapeHtml(t('pfTabViewImage')) + '</span></button>';
-            }
-            if (showAudioBtn) {
-              tabsHtml +=
-                '<button type="button" id="btn-preview-work-mute" data-preview-toggle-mute="1" class="filter-pill inline-flex items-center gap-1.5 !py-1.5 !px-3.5 text-xs ml-auto' + (!STATE.previewWorkMuted ? ' is-active' : '') + '">' +
-                (STATE.previewWorkMuted ? SOUND_OFF_ICON_SM : SOUND_ON_ICON_SM) +
-                '<span>' + escapeHtml(STATE.previewWorkMuted ? t('pfBtnUnmute') : t('pfBtnMute')) + '</span></button>';
-            }
-            tabsEl.innerHTML = tabsHtml;
-            tabsEl.classList.remove('hidden');
-          } else {
-            tabsEl.innerHTML = '';
-            tabsEl.classList.add('hidden');
-          }
-        }
-
-        if (STATE.previewWorkMediaMode === 'video' && videoInfo) {
-          if (videoInfo.type === 'video' && videoInfo.streamUrl) {
-            var posterAttr = hasCustomImg ? (' poster="' + escapeHtml(found.gambarUrl) + '"') : '';
-            imgWrap.innerHTML =
-              '<video id="preview-work-video-el" controls autoplay playsinline preload="metadata" class="w-full max-h-[380px] bg-black"' + posterAttr + '>' +
-              '<source src="' + escapeHtml(videoInfo.streamUrl) + '">' +
-              '</video>';
-            var modalVid = byId('preview-work-video-el');
-            if (modalVid) {
-              modalVid.muted = Boolean(STATE.previewWorkMuted);
-              modalVid.addEventListener('volumechange', function () {
-                STATE.previewWorkMuted = Boolean(modalVid.muted || modalVid.volume === 0);
-                updatePreviewWorkMuteButton();
-              });
-              var onStreamFallback = function () {
-                if (videoInfo.provider === 'gdrive' && videoInfo.embedUrl) {
-                  imgWrap.innerHTML =
-                    '<div class="w-full aspect-video bg-black">' +
-                    '<iframe src="' + escapeHtml(videoInfo.embedUrl) + '" title="' + escapeHtml(found.judul || 'Video Demo') + '" ' +
-                    'class="w-full h-full border-0" allow="autoplay; fullscreen" allowfullscreen></iframe>' +
-                    '</div>';
-                  var mBtn = byId('btn-preview-work-mute');
-                  if (mBtn) mBtn.classList.add('hidden');
-                }
-              };
-              var modalSrc = modalVid.querySelector('source');
-              if (modalSrc) modalSrc.addEventListener('error', onStreamFallback);
-              modalVid.addEventListener('error', onStreamFallback);
-              try {
-                var p = modalVid.play();
-                if (p && typeof p.catch === 'function') {
-                  p.catch(function () {});
-                }
-              } catch (ignore) {}
-            }
-          } else if (videoInfo.type === 'iframe') {
-            var ytAttr = videoInfo.provider === 'youtube' ? ' id="preview-work-yt-iframe"' : '';
-            var embedSrc = videoInfo.embedUrl;
-            if (videoInfo.provider === 'youtube' && videoInfo.videoId) {
-              embedSrc = 'https://www.youtube-nocookie.com/embed/' + videoInfo.videoId +
-                '?autoplay=1&mute=' + (STATE.previewWorkMuted ? '1' : '0') + '&rel=0&playsinline=1&enablejsapi=1';
-            }
-            imgWrap.innerHTML =
-              '<div class="w-full aspect-video bg-black">' +
-              '<iframe' + ytAttr + ' src="' + escapeHtml(embedSrc) + '" title="' + escapeHtml(found.judul || 'Video Demo') + '" ' +
-              'class="w-full h-full border-0" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" ' +
-              'allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe>' +
-              '</div>';
-          } else {
-            imgWrap.innerHTML =
-              '<div class="p-8 text-center space-y-3">' +
-              '<span class="w-12 h-12 rounded-2xl mx-auto flex items-center justify-center text-cyan-accent" style="background: var(--cyan-soft); border: 1px solid rgba(34,211,238,0.34);">' + PLAY_ICON_SM + '</span>' +
-              '<p class="text-xs font-bold text-muted">' + escapeHtml(found.judul || '') + '</p>' +
-              '<a href="' + escapeHtml(videoInfo.originalUrl) + '" target="_blank" rel="noopener noreferrer" class="btn-cyan !min-h-[38px] !py-1.5 !px-4 text-xs inline-flex items-center gap-1.5">' +
-              PLAY_ICON_SM + '<span>' + escapeHtml(t('pfBtnOpenVideo')) + '</span></a>' +
-              '</div>';
-          }
-          return;
-        }
-
-        if (hasCustomImg) {
-          imgWrap.innerHTML = '<img src="' + escapeHtml(found.gambarUrl) + '" alt="' + escapeHtml(found.judul) + '" class="w-full max-h-[360px] object-contain">';
-        } else if (videoInfo && videoInfo.posterUrl) {
-          imgWrap.innerHTML = '<img src="' + escapeHtml(videoInfo.posterUrl) + '" alt="' + escapeHtml(found.judul) + '" class="w-full max-h-[360px] object-contain">';
-        } else {
-          imgWrap.innerHTML = '<div class="p-10 text-center text-sm font-bold text-cyan-accent">' + escapeHtml(found.judul) + '</div>';
-        }
-      }
-
       function openWorkPreviewModal(workId) {
         var found = null;
         for (var i = 0; i < STATE.portfolioWorks.length; i++) {
@@ -4697,27 +4258,15 @@
         }
         if (!found) return;
 
-        muteAllCardVideos();
         STATE.previewWorkItem = found;
-        STATE.previewWorkMuted = false;
-        var videoInfo = resolvePortfolioVideo(found.videoUrl);
-        STATE.previewWorkMediaMode = videoInfo ? 'video' : 'image';
-
         setText('preview-work-cat', found.kategori || 'Portfolio');
         setText('preview-work-title', found.judul || '');
         setText('preview-work-desc', found.deskripsi || '');
         setText('preview-work-year', found.tahun ? ('Tahun: ' + found.tahun) : '');
 
-        renderWorkPreviewMedia();
-
-        var vidExtEl = byId('preview-work-video-ext');
-        if (vidExtEl) {
-          if (videoInfo && videoInfo.originalUrl) {
-            vidExtEl.setAttribute('href', videoInfo.originalUrl);
-            vidExtEl.classList.remove('hidden');
-          } else {
-            vidExtEl.classList.add('hidden');
-          }
+        var imgWrap = byId('preview-work-image-wrap');
+        if (imgWrap) {
+          imgWrap.innerHTML = buildWorkVisualHtml(found, true);
         }
 
         var linkEl = byId('preview-work-link');
@@ -4998,7 +4547,6 @@
       // === ADMIN CRUD: 2. SELECTED WORK ===
       function openEditWorkModal(id) {
         setText('ew-gambar-status', '');
-        setText('ew-video-status', '');
         if (!id) {
           setText('modal-work-heading', t('pfModalAddWork'));
           setInputVal('ew-id', '');
@@ -5007,7 +4555,6 @@
           setInputVal('ew-tahun', String(new Date().getFullYear()));
           setInputVal('ew-urutan', '1');
           setImageFieldValue('ew-gambar', '');
-          setVideoFieldState('', '');
           setInputVal('ew-demo', '');
           setInputVal('ew-desc', '');
           openModal('modal-edit-work');
@@ -5027,7 +4574,6 @@
           setInputVal('ew-tahun', found.tahun || '');
           setInputVal('ew-urutan', found.urutan || 1);
           setImageFieldValue('ew-gambar', found.gambarUrl || '');
-          setVideoFieldState(found.videoUrl || '', '');
           setInputVal('ew-demo', found.tautanDemo || '');
           setInputVal('ew-desc', found.deskripsi || '');
           openModal('modal-edit-work');
@@ -5045,7 +4591,6 @@
           tahun: getInputVal('ew-tahun'),
           urutan: parseInt(getInputVal('ew-urutan'), 10) || 1,
           gambarUrl: getImageFieldValue('ew-gambar'),
-          videoUrl: getInputVal('ew-video'),
           tautanDemo: getInputVal('ew-demo'),
           deskripsi: getInputVal('ew-desc')
         };
@@ -5390,131 +4935,6 @@
         });
       }
 
-      // === HYBRID UPLOAD VIDEO (LAPTOP / HP -> GOOGLE DRIVE) ===
-      function setVideoFieldState(val, customLabel) {
-        var clean = String(val || '').trim();
-        var urlEl = byId('ew-video');
-        var wrapEl = byId('ew-video-info-wrap');
-        var lblEl = byId('ew-video-mode-label');
-        if (urlEl) urlEl.value = clean;
-        if (wrapEl && lblEl) {
-          if (clean && /^https?:\/\//i.test(clean)) {
-            lblEl.textContent = customLabel || clean.replace(/^https?:\/\//i, '');
-            wrapEl.classList.remove('hidden');
-            wrapEl.classList.add('flex');
-          } else {
-            lblEl.textContent = '';
-            wrapEl.classList.add('hidden');
-            wrapEl.classList.remove('flex');
-          }
-        }
-      }
-
-      function bindVideoUploadInput() {
-        var urlEl = byId('ew-video');
-        var fileEl = byId('ew-video-file');
-        var clearBtn = byId('ew-video-clear');
-        var statusId = 'ew-video-status';
-
-        if (urlEl) {
-          urlEl.addEventListener('input', function () {
-            var typed = String(urlEl.value || '').trim();
-            var wrapEl = byId('ew-video-info-wrap');
-            var lblEl = byId('ew-video-mode-label');
-            if (wrapEl && lblEl) {
-              if (typed && /^https?:\/\//i.test(typed)) {
-                lblEl.textContent = typed.replace(/^https?:\/\//i, '');
-                wrapEl.classList.remove('hidden');
-                wrapEl.classList.add('flex');
-              } else {
-                lblEl.textContent = '';
-                wrapEl.classList.add('hidden');
-                wrapEl.classList.remove('flex');
-              }
-            }
-          });
-        }
-
-        if (clearBtn) {
-          clearBtn.addEventListener('click', function () {
-            setVideoFieldState('', '');
-            setText(statusId, '');
-          });
-        }
-
-        if (!fileEl) return;
-        fileEl.addEventListener('change', function () {
-          var file = fileEl.files && fileEl.files[0];
-          fileEl.value = '';
-          if (!file) return;
-          if (!STATE.adminToken) {
-            handleUnauthorizedAdmin(t('pfToastSessionExpired'));
-            return;
-          }
-
-          var fname = String(file.name || '');
-          var ftype = String(file.type || '').toLowerCase();
-          var isVideoType = (ftype === 'video/mp4' || ftype === 'video/webm' || ftype === 'video/quicktime' || ftype === 'video/x-m4v') ||
-            /\.(mp4|webm|mov|m4v)$/i.test(fname);
-          if (!isVideoType || file.size > 15 * 1024 * 1024) {
-            setText(statusId, t('pfVideoUploadInvalid'));
-            showToast(t('pfVideoUploadInvalid'), 'warn');
-            return;
-          }
-
-          if (!hasAppsScriptRuntime()) {
-            setText(statusId, t('pfVideoNoBackend'));
-            showToast(t('pfVideoNoBackend'), 'warn');
-            return;
-          }
-
-          setText(statusId, t('pfVideoUploading'));
-          var reader = new FileReader();
-          reader.onload = function (ev) {
-            var dataUrl = ev && ev.target ? String(ev.target.result || '') : '';
-            if (!dataUrl) {
-              setText(statusId, t('pfVideoUploadInvalid'));
-              showToast(t('pfVideoUploadInvalid'), 'error');
-              return;
-            }
-            var cleanName = fname.replace(/\.[^.]+$/, '') || 'portfolio-video';
-            var saveBtn = byId('btn-save-work');
-            if (saveBtn) saveBtn.disabled = true;
-
-            window.google.script.run
-              .withSuccessHandler(function (res) {
-                if (saveBtn) saveBtn.disabled = false;
-                if (!res || !res.ok) {
-                  if (res && res.unauthorized) { handleUnauthorizedAdmin(res.message); return; }
-                  var errMsg = (res && res.message) ? res.message : t('errGeneric');
-                  setText(statusId, errMsg);
-                  showToast(errMsg, 'error');
-                  return;
-                }
-                setVideoFieldState(res.url || '', res.fileName || fname);
-                setText(statusId, t('pfVideoUploadDone'));
-                showToast(t('pfVideoUploadDone'), 'success');
-              })
-              .withFailureHandler(function (err) {
-                if (saveBtn) saveBtn.disabled = false;
-                var msg = (err && err.message) ? err.message : t('errConnLost');
-                setText(statusId, msg);
-                showToast(msg, 'error');
-              })
-              .uploadPortfolioVideo(STATE.adminToken, {
-                base64Data: dataUrl,
-                mimeType: ftype || 'video/mp4',
-                fileName: cleanName + (/\.(mp4|webm|mov|m4v)$/i.test(fname) ? fname.match(/\.(mp4|webm|mov|m4v)$/i)[0] : '.mp4')
-              });
-          };
-          reader.onerror = function () {
-            setText(statusId, t('pfVideoUploadInvalid'));
-            showToast(t('pfVideoUploadInvalid'), 'error');
-          };
-          reader.readAsDataURL(file);
-        });
-      }
-
       // === TOP NAVBAR SCROLL-SPY ===
       function setActiveTopNav(sectionId) {
         var links = document.querySelectorAll('#desktop-nav-list .nav-link');
@@ -5638,8 +5058,6 @@
 
           var demoEl = e.target.closest('[data-pf-demo-link], [data-pf-demo-disabled]');
           if (demoEl) { e.stopPropagation(); return; }
-          var cardMuteBtn = e.target.closest('[data-card-video-mute]');
-          if (cardMuteBtn) { e.stopPropagation(); toggleCardVideoMute(cardMuteBtn.getAttribute('data-card-video-mute'), cardMuteBtn); return; }
           var editWork = e.target.closest('[data-pf-edit-work]');
           if (editWork) { e.stopPropagation(); openEditWorkModal(editWork.getAttribute('data-pf-edit-work')); return; }
           var delWork = e.target.closest('[data-pf-del-work]');
@@ -5661,21 +5079,6 @@
           if (workCat) {
             runPortfolioWorkQuery(workCat.getAttribute('data-pf-work-cat') || 'Semua', 0, false);
             return;
-          }
-
-          var previewMuteBtn = e.target.closest('[data-preview-toggle-mute]');
-          if (previewMuteBtn) {
-            togglePreviewWorkMute();
-            return;
-          }
-
-          var mediaModeBtn = e.target.closest('[data-preview-media-mode]');
-          if (mediaModeBtn) {
-            var nextMode = mediaModeBtn.getAttribute('data-preview-media-mode');
-            if (nextMode === 'video' || nextMode === 'image') {
-              STATE.previewWorkMediaMode = nextMode;
-              renderWorkPreviewMedia();
-            }
           }
         });
 
@@ -5785,7 +5188,6 @@
 
         bindImageUploadInput('ep-foto', 900);
         bindImageUploadInput('ew-gambar', 1200);
-        bindVideoUploadInput();
         bindImageUploadInput('et-foto', 600);
       }
 

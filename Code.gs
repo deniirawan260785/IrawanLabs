@@ -99,8 +99,7 @@ var COL_P_KARYA = {
   DESKRIPSI: 4,        // Kolom E
   TAUTAN_DEMO: 5,      // Kolom F
   TAHUN: 6,            // Kolom G
-  URUTAN: 7,           // Kolom H
-  VIDEO_URL: 8         // Kolom I (YouTube / Google Drive / Vimeo / MP4)
+  URUTAN: 7            // Kolom H
 };
 
 var COL_P_TESTI = {
@@ -187,8 +186,7 @@ function doPost(e) {
       deletePortfolioTestimonialItem: function (a) { return deletePortfolioTestimonialItem(a[0], a[1]); },
       savePortfolioProcessItem: function (a) { return savePortfolioProcessItem(a[0], a[1]); },
       deletePortfolioProcessItem: function (a) { return deletePortfolioProcessItem(a[0], a[1]); },
-      uploadPortfolioImage: function (a) { return uploadPortfolioImage(a[0], a[1]); },
-      uploadPortfolioVideo: function (a) { return uploadPortfolioVideo(a[0], a[1]); }
+      uploadPortfolioImage: function (a) { return uploadPortfolioImage(a[0], a[1]); }
     };
 
     if (!action || typeof rpcMap[action] !== 'function') {
@@ -1553,7 +1551,6 @@ function savePortfolioWorkItem(token, item) {
     var gambarUrl = sanitizeImageSource_(payload.gambarUrl || '');
     var deskripsi = sanitizeTextInput_(payload.deskripsi || '', 700);
     var tautanDemo = sanitizeUrlInput_(payload.tautanDemo || '');
-    var videoUrl = sanitizeUrlInput_(payload.videoUrl || '');
     var tahun = sanitizeTextInput_(payload.tahun || String(new Date().getFullYear()), 20);
     var urutan = parseInt(payload.urutan, 10);
     if (isNaN(urutan) || urutan < 1) urutan = 99;
@@ -1562,17 +1559,17 @@ function savePortfolioWorkItem(token, item) {
       return { ok: false, message: 'Judul karya wajib diisi.' };
     }
 
+    // Jika gambar manual kosong & tautan web diisi -> otomatis ambil gambar terbaik web (og:image / screenshot)
+    if (!gambarUrl && tautanDemo) {
+      gambarUrl = resolveBestWebPreviewImage_(tautanDemo, judul);
+    }
+
     lock.waitLock(15000);
     locked = true;
 
     var ss = SpreadsheetApp.getActiveSpreadsheet();
     var sheet = ss ? getSheetByKey_(ss, 'P_KARYA') : null;
     if (!sheet) return { ok: false, needsSetup: true, message: 'Tab Karya belum tersedia.' };
-
-    // Auto-upgrade header kolom ke-9 (video_url) secara aman jika sheet lama baru punya 8 kolom
-    if (sheet.getLastColumn() < 9) {
-      sheet.getRange(1, 9, 1, 1).setValues([['video_url']]);
-    }
 
     var id = String(payload.id || '').trim();
     var existingRow = id ? findRowIndexById_(sheet, COL_P_KARYA.ID, id) : -1;
@@ -1591,8 +1588,7 @@ function savePortfolioWorkItem(token, item) {
       guardSpreadsheetFormula_(deskripsi),
       tautanDemo,
       guardSpreadsheetFormula_(tahun),
-      urutan,
-      videoUrl
+      urutan
     ];
     sheet.getRange(existingRow, 1, 1, rowValues.length).setValues([rowValues]);
 
@@ -1831,85 +1827,106 @@ function uploadPortfolioImage(token, payload) {
 }
 
 /**
- * Admin Upload Video Demo Karya (Laptop & HP -> Google Drive):
- * Menyimpan file video (.mp4 / .webm / .mov, maks. 15 MB) ke folder Google Drive IrawanLabsPortfolioMedia
- * dengan akses baca publik dan mengembalikan URL Drive agar siap disisipkan ke PortfolioKarya.
+ * Mengambil gambar terbaik dari tautan web karya (Opsi B: prioritas og:image / twitter:image resmi,
+ * lalu fallback screenshot 16:9 halaman web) dan menyimpannya ke Google Drive bila tersedia.
  */
-function uploadPortfolioVideo(token, payload) {
-  var auth = checkAdminToken_(token, true);
-  if (!auth.ok) return { ok: false, unauthorized: true, message: auth.message };
+function resolveBestWebPreviewImage_(targetUrl, titleHint) {
+  var cleanUrl = sanitizeUrlInput_(targetUrl);
+  if (!cleanUrl) return '';
 
   try {
-    var input = payload || {};
-    var rawMime = String(input.mimeType || '').trim().toLowerCase();
-    var rawFileName = String(input.fileName || 'portfolio-video').trim();
-    var allowedMimes = {
-      'video/mp4': 'mp4',
-      'video/webm': 'webm',
-      'video/quicktime': 'mov',
-      'video/x-m4v': 'm4v'
-    };
-    var ext = allowedMimes[rawMime] || '';
-    var mimeType = rawMime;
-
-    if (!ext) {
-      if (/\.webm$/i.test(rawFileName)) { ext = 'webm'; mimeType = 'video/webm'; }
-      else if (/\.mov$/i.test(rawFileName)) { ext = 'mov'; mimeType = 'video/quicktime'; }
-      else if (/\.(mp4|m4v)$/i.test(rawFileName)) { ext = 'mp4'; mimeType = 'video/mp4'; }
+    var htmlResp = UrlFetchApp.fetch(cleanUrl, { muteHttpExceptions: true, followRedirects: true });
+    if (htmlResp.getResponseCode() >= 200 && htmlResp.getResponseCode() < 300) {
+      var html = String(htmlResp.getContentText() || '');
+      var metaImgUrl = extractBestMetaImageUrl_(html, cleanUrl);
+      if (metaImgUrl) {
+        var cachedMeta = cacheRemoteImageToDriveOrUrl_(metaImgUrl, (titleHint || 'web-og') + '-og', true);
+        if (cachedMeta) return cachedMeta;
+      }
     }
-    if (!ext) {
-      return { ok: false, message: 'Format video harus MP4, WEBM, atau MOV.' };
-    }
+  } catch (eMeta) {
+    Logger.log('Web preview meta skip: ' + eMeta.message);
+  }
 
-    var rawInput = String(input.base64Data || '').trim();
-    var base64Raw = rawInput;
-    if (base64Raw.indexOf(',') !== -1) {
-      base64Raw = base64Raw.split(',')[1];
-    }
-    if (!base64Raw) {
-      return { ok: false, message: 'Data video kosong.' };
-    }
+  try {
+    var microlinkUrl = 'https://api.microlink.io/?url=' + encodeURIComponent(cleanUrl) +
+      '&screenshot=true&meta=false&embed=screenshot.url&adblock=true';
+    var cachedShot = cacheRemoteImageToDriveOrUrl_(microlinkUrl, (titleHint || 'web-shot') + '-shot', false);
+    if (cachedShot) return cachedShot;
+  } catch (eShot) {
+    Logger.log('Web preview screenshot skip: ' + eShot.message);
+  }
 
-    var bytes = Utilities.base64Decode(base64Raw);
-    if (bytes.length > 15 * 1024 * 1024) {
-      return { ok: false, message: 'Ukuran video maksimal 15 MB untuk upload langsung. Gunakan link YouTube / Google Drive untuk file lebih besar.' };
+  return 'https://s0.wp.com/mshots/v1/' + encodeURIComponent(cleanUrl) + '?w=1200&h=675';
+}
+
+function extractBestMetaImageUrl_(html, baseUrl) {
+  if (!html) return '';
+  var metaTags = html.match(/<meta\s+[^>]*>/gi) || [];
+  var ogSecure = '';
+  var ogImg = '';
+  var twImg = '';
+
+  for (var i = 0; i < metaTags.length; i++) {
+    var tag = metaTags[i];
+    var propM = tag.match(/\b(?:property|name)\s*=\s*["']([^"']+)["']/i);
+    var contM = tag.match(/\bcontent\s*=\s*["']([^"']+)["']/i);
+    if (!propM || !contM) continue;
+    var key = String(propM[1] || '').toLowerCase().trim();
+    var val = String(contM[1] || '').trim().replace(/&amp;/g, '&');
+    if (!val || /favicon|\.ico(\?|$)/i.test(val)) continue;
+    if (key === 'og:image:secure_url' && !ogSecure) ogSecure = val;
+    else if (key === 'og:image' && !ogImg) ogImg = val;
+    else if ((key === 'twitter:image:src' || key === 'twitter:image') && !twImg) twImg = val;
+  }
+
+  var picked = ogSecure || ogImg || twImg;
+  if (!picked) {
+    var appleMatch = html.match(/<link\s+[^>]*rel\s*=\s*["'][^"']*apple-touch-icon[^"']*["'][^>]*href\s*=\s*["']([^"']+)["']/i);
+    if (appleMatch && appleMatch[1]) picked = String(appleMatch[1]).trim().replace(/&amp;/g, '&');
+  }
+  return resolveAbsoluteUrl_(picked, baseUrl);
+}
+
+function resolveAbsoluteUrl_(rawUrl, baseUrl) {
+  var u = String(rawUrl || '').trim();
+  if (!u || /^data:/i.test(u)) return '';
+  if (/^https?:\/\//i.test(u)) return sanitizeUrlInput_(u);
+  var originM = String(baseUrl || '').match(/^(https?:\/\/[^/?#]+)/i);
+  if (!originM) return '';
+  var origin = originM[1];
+  if (u.indexOf('//') === 0) return sanitizeUrlInput_('https:' + u);
+  if (u.indexOf('/') === 0) return sanitizeUrlInput_(origin + u);
+  return sanitizeUrlInput_(origin + '/' + u.replace(/^\.?\//, ''));
+}
+
+function cacheRemoteImageToDriveOrUrl_(imgUrl, namePrefix, allowDirectFallback) {
+  var cleanImg = sanitizeUrlInput_(imgUrl);
+  if (!cleanImg) return '';
+  try {
+    var resp = UrlFetchApp.fetch(cleanImg, { muteHttpExceptions: true, followRedirects: true });
+    var code = resp.getResponseCode();
+    if (code < 200 || code >= 300) return allowDirectFallback ? cleanImg : '';
+    var blob = resp.getBlob();
+    var ctype = String(blob.getContentType() || '').toLowerCase();
+    var bytes = blob.getBytes();
+    if (ctype.indexOf('image/') !== 0 || ctype.indexOf('svg') !== -1 || !bytes || bytes.length < 2048) {
+      return '';
     }
-
-    var safeBaseName = rawFileName
-      .replace(/\.[^.]+$/, '')
-      .replace(/[^a-zA-Z0-9_-]/g, '-')
-      .substring(0, 48) || 'portfolio-video';
-    var ts = Utilities.formatDate(new Date(), Session.getScriptTimeZone() || 'Asia/Jakarta', 'yyyyMMdd-HHmmss');
-    var finalName = safeBaseName + '-' + ts + '.' + ext;
-
     try {
       var folderInfo = ensurePortfolioMediaFolder_();
       var folder = DriveApp.getFolderById(folderInfo.id);
-      var blob = Utilities.newBlob(bytes, mimeType, finalName);
+      var ext = ctype.indexOf('png') !== -1 ? 'png' : (ctype.indexOf('webp') !== -1 ? 'webp' : 'jpg');
+      var safeName = String(namePrefix || 'web-preview').replace(/[^a-zA-Z0-9_-]/g, '-').substring(0, 48) + '.' + ext;
+      blob.setName(safeName);
       var file = folder.createFile(blob);
       file.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
-
-      var fileId = file.getId();
-      return {
-        ok: true,
-        storage: 'drive',
-        fileId: fileId,
-        fileName: finalName,
-        url: 'https://drive.google.com/file/d/' + fileId + '/view',
-        previewUrl: 'https://drive.google.com/file/d/' + fileId + '/preview'
-      };
+      return 'https://lh3.googleusercontent.com/d/' + file.getId();
     } catch (driveErr) {
-      return {
-        ok: false,
-        needsDriveAuth: true,
-        message: 'Izin Google Drive belum aktif atau gagal unggah (' + driveErr.message + '). Buka Google Sheets -> menu Irawan Labs Admin -> 3. Aktifkan Izin Upload Google Drive, lalu ulangi.'
-      };
+      return allowDirectFallback ? cleanImg : '';
     }
   } catch (err) {
-    return {
-      ok: false,
-      message: 'Gagal memproses video: ' + err.message
-    };
+    return allowDirectFallback ? cleanImg : '';
   }
 }
 
@@ -2152,7 +2169,7 @@ function readPortfolioKaryaRows_(sheet) {
   if (lastRow <= 1) {
     return { items: [], categories: [{ key: 'Semua', label: 'Semua' }] };
   }
-  var vals = sheet.getRange(2, 1, lastRow - 1, Math.max(sheet.getLastColumn(), 9)).getValues();
+  var vals = sheet.getRange(2, 1, lastRow - 1, Math.max(sheet.getLastColumn(), 8)).getValues();
   var items = [];
   var catMap = {};
   var categories = [{ key: 'Semua', label: 'Semua' }];
@@ -2175,8 +2192,7 @@ function readPortfolioKaryaRows_(sheet) {
       deskripsi: String(row[COL_P_KARYA.DESKRIPSI] || '').trim(),
       tautanDemo: String(row[COL_P_KARYA.TAUTAN_DEMO] || '').trim(),
       tahun: String(row[COL_P_KARYA.TAHUN] || '').trim(),
-      urutan: parseNumberSafe_(row[COL_P_KARYA.URUTAN]) || 99,
-      videoUrl: String(row[COL_P_KARYA.VIDEO_URL] || '').trim()
+      urutan: parseNumberSafe_(row[COL_P_KARYA.URUTAN]) || 99
     });
   }
   items.sort(function (a, b) { return a.urutan - b.urutan; });
